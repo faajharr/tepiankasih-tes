@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="id">
 <head>
-<meta name="robots" content="noindex,nofollow,noarchive">
 <meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f6f0e2">
@@ -4632,6 +4632,151 @@ body.landing-v2 .tk-login-pilihan a[aria-current="page"]{background:#123f33;bord
     max-height:none;overflow:visible}
   .ud-cover-photo{width:min(240px,68vw)}
 }
+
+/* Perbaikan uji desktop lebar: pratinjau edit tetap di atas menu
+   edit, lebar penuh tanpa kotak, bisa dilipat, dan tidak menempel.
+   Navigasi dashboard desktop juga tidak melayang, jadi formulir
+   langkah 2 dan 4 serta baris langkah tidak pernah tertimpa saat
+   digulir. Di HP navigasi bawah tetap, dengan ruang aman di akhir
+   halaman edit supaya tombol terakhir tidak tertutup. */
+#dashboardUser .ud-live-preview,
+#udPreviewSlotEditTop .ud-preview-card,
+#udPreviewSlotPage .ud-preview-card{
+  position:static!important;top:auto!important;z-index:auto!important}
+@media (min-width:981px){
+  #dashboardUser .ud-menu{position:static!important;top:auto!important;
+    left:auto!important;bottom:auto!important;transform:none!important}
+  #dashboardUser .ud-menu::before{display:none!important}
+  #dashboardUser [id],#dashboardUser .ud-page{scroll-margin-top:24px}
+  .ud-edit-form input,.ud-edit-form textarea,.ud-edit-form select,
+  .ud-edit-form fieldset,.ud-template-picker{scroll-margin-top:24px}
+}
+@media (max-width:980px){
+  #dashboardUser .ud-page[data-ud-page="edit"]{
+    padding-bottom:calc(104px + max(env(safe-area-inset-bottom,0px),
+      var(--bottom-padding,0px)))}
+  .ud-edit-form input,.ud-edit-form textarea,.ud-edit-form select,
+  .ud-edit-form fieldset,.ud-template-picker{scroll-margin-top:24px}
+}
+
+/* Bulan Bintang: langit malam navy dengan aksen emas di sampul
+   dan isi, sama di pratinjau edit, langkah akhir, demo, dan
+   undangan tamu. Teks krem dan emas di atas navy, tombol dan
+   kolom Kabar Kehadiran tetap terbaca, isi mengalir tanpa kotak. */
+#udPreviewScreen.template-bulan,
+.guest-card.template-bulan{
+  background-color:var(--ud-bg,#101d3a);
+  background-image:radial-gradient(circle at 8% 6%,rgba(255,248,236,.9) 0 1.6px,transparent 2.4px),
+    radial-gradient(circle at 92% 14%,rgba(231,214,174,.85) 0 1.4px,transparent 2.2px),
+    radial-gradient(circle at 14% 42%,rgba(255,248,236,.7) 0 1.3px,transparent 2.1px),
+    radial-gradient(circle at 88% 58%,rgba(231,214,174,.75) 0 1.5px,transparent 2.3px),
+    radial-gradient(circle at 10% 84%,rgba(255,248,236,.7) 0 1.3px,transparent 2.1px),
+    radial-gradient(ellipse 62% 24% at 88% 0%,rgba(217,178,106,.22),transparent 70%),
+    radial-gradient(ellipse 58% 22% at 6% 96%,rgba(63,111,146,.34),transparent 70%),
+    linear-gradient(180deg,var(--ud-bg,#101d3a),var(--ud-bg,#101d3a));
+  color:#fff8ec}
+#udPreviewScreen.template-bulan .ud-screen-body,
+.guest-card.template-bulan .guest-body{background:transparent;color:#fff8ec}
+#udPreviewScreen.template-bulan h3,#udPreviewScreen.template-bulan h4,
+.guest-card.template-bulan h3,.guest-card.template-bulan h4{color:#f7e8c3}
+#udPreviewScreen.template-bulan .inv-sec::before,
+#udPreviewScreen.template-bulan .ud-closing::before,
+#udPreviewScreen.template-bulan .guest-rsvp::before,
+.guest-card.template-bulan .inv-sec::before,
+.guest-card.template-bulan .ud-closing::before,
+.guest-card.template-bulan .guest-rsvp::before{opacity:.95}
+#udPreviewScreen.template-bulan .inv-btn,
+.guest-card.template-bulan .inv-btn{
+  border-color:rgba(217,178,106,.85);color:#fff8ec;background:transparent}
+#udPreviewScreen.template-bulan .inv-btn.solid,
+.guest-card.template-bulan .inv-btn.solid{
+  background:#d9b26a;border-color:#d9b26a;color:#101d3a}
+#udPreviewScreen.template-bulan .ud-music-btn,
+.guest-card.template-bulan .ud-music-btn{
+  border-color:rgba(217,178,106,.85);color:#fff8ec;background:transparent}
+#udPreviewScreen.template-bulan .ud-music-btn[aria-pressed="true"],
+.guest-card.template-bulan .ud-music-btn[aria-pressed="true"]{
+  background:#d9b26a;color:#101d3a}
+#udPreviewScreen.template-bulan .feat-btn,
+.guest-card.template-bulan .feat-btn{
+  border-color:rgba(217,178,106,.8);color:#fff8ec;background:transparent}
+#udPreviewScreen.template-bulan .feat-btn[aria-pressed="true"],
+.guest-card.template-bulan .feat-btn[aria-pressed="true"]{
+  background:#d9b26a;border-color:#d9b26a;color:#101d3a}
+#udPreviewScreen.template-bulan .guest-rsvp .btn,
+.guest-card.template-bulan .guest-rsvp .btn{
+  background:#d9b26a;border-color:#d9b26a;color:#101d3a}
+#udPreviewScreen.template-bulan .field input,
+#udPreviewScreen.template-bulan .field select,
+#udPreviewScreen.template-bulan .field textarea,
+.guest-card.template-bulan .field input,
+.guest-card.template-bulan .field select,
+.guest-card.template-bulan .field textarea{
+  background:rgba(255,248,236,.09);border-color:rgba(217,178,106,.55);
+  color:#fff8ec}
+#udPreviewScreen.template-bulan .field input::placeholder,
+#udPreviewScreen.template-bulan .field textarea::placeholder,
+.guest-card.template-bulan .field input::placeholder,
+.guest-card.template-bulan .field textarea::placeholder{
+  color:#c9d2e8;opacity:1}
+#udPreviewScreen.template-bulan .inv-bubble,
+.guest-card.template-bulan .inv-bubble{
+  background:rgba(217,178,106,.18);color:#fff8ec}
+#udPreviewScreen.template-bulan .ud-preview-watermark,
+.guest-card.template-bulan .guest-watermark{color:#e7d6ae}
+.ud-live-preview:has(#udPreviewScreen.template-bulan) .ud-final-actions,
+.ud-live-preview:has(#udPreviewScreen.template-bulan) .ud-status-text{
+  background:var(--ud-bg,#101d3a);color:#fff8ec}
+.guest-overlay:has(.guest-card.template-bulan){
+  background:radial-gradient(ellipse 62% 36% at 50% 0%,rgba(217,178,106,.2),transparent 64%),
+    linear-gradient(180deg,#101d3a,#081426)}
+.guest-overlay:has(.guest-card.template-bulan) .guest-bar{
+  background:linear-gradient(180deg,rgba(16,29,58,.97),rgba(16,29,58,.9))}
+.guest-overlay:has(.guest-card.template-bulan) .guest-note{color:#c9d2e8}
+.guest-overlay:has(.guest-card.template-bulan) .guest-banner{color:#f0c9a8}
+@media (prefers-color-scheme:dark){
+  #udPreviewScreen.template-bulan .field input,
+  #udPreviewScreen.template-bulan .field select,
+  #udPreviewScreen.template-bulan .field textarea,
+  .guest-card.template-bulan .field input,
+  .guest-card.template-bulan .field select,
+  .guest-card.template-bulan .field textarea{
+    background:rgba(255,248,236,.09);color:#fff8ec}
+  #udPreviewScreen.template-bulan .field input::placeholder,
+  #udPreviewScreen.template-bulan .field textarea::placeholder,
+  .guest-card.template-bulan .field input::placeholder,
+  .guest-card.template-bulan .field textarea::placeholder{color:#c9d2e8}
+}
+
+/* Penanda bagian yang sedang diedit hanya garis bawah emas,
+   tanpa isian persegi dan tanpa lapisan gelap di sampul, supaya
+   pratinjau dan undangan tidak nampak berkotak. */
+#udPreviewScreen [data-preview-section].sedang-diedit,
+#udPreviewScreen [data-preview-photo].sedang-diedit{
+  outline:none!important;
+  box-shadow:inset 0 -3px 0 rgba(199,154,59,.95)!important}
+#udPreviewScreen .ud-cover.ada-foto-sampul.sedang-diedit{
+  box-shadow:inset 0 -3px 0 rgba(199,154,59,.95)!important}
+#udPreviewScreen img.sedang-diedit{
+  box-shadow:0 0 0 3px rgba(199,154,59,.55),
+    0 18px 34px -18px rgba(11,46,37,.55)!important}
+.ud-live-preview.mode-tamu #udPreviewScreen .sedang-diedit{
+  box-shadow:none!important;filter:none}
+
+/* Sampul tamu dan demo: tombol Buka Undangan harus terlihat
+   tanpa gulir di layar pendek dan HP. */
+@media (max-height:980px){
+  .ud-cover{padding-top:34px;padding-bottom:34px}
+  .ud-cover-orn{width:54px;height:54px;margin-bottom:12px}
+  .ud-cover-photo{width:min(238px,62vw);margin-bottom:16px}
+  .ud-cover-names{font-size:clamp(36px,6vw,52px)}
+  .ud-cover-date{margin-top:14px}
+  .ud-cover-guest{margin-top:18px}
+  .ud-open-btn{margin-top:18px}
+}
+@media (max-width:680px){
+  .ud-cover-photo{width:min(216px,60vw)}
+}
 </style>
 </head>
 <body data-page="landing" class="landing-v2">
@@ -8280,6 +8425,8 @@ body.landing-v2 .tk-login-pilihan a[aria-current="page"]{background:#123f33;bord
      tiap slot, galeri, database contoh, dan state dashboard membuat
      penyimpanan perangkat penuh, simpan gagal, dan dialog palsu. */
   function fotoContoh(nama){
+    if(nama==="sakura-pink.webp") nama="sakura-couple.webp";
+    if(nama==="preview-undangan.jpg") nama="contoh-galeri-3.webp";
     return FOTO_CONTOH_DATA[nama] ? "contoh:" + nama : "";
   }
   function segarkanFotoContoh(nilai){
@@ -8382,7 +8529,7 @@ body.landing-v2 .tk-login-pilihan a[aria-current="page"]{background:#123f33;bord
            story3Photo:fotoContoh("contoh-galeri-3.webp"),
            closingPhoto:fotoContoh("sakura-couple.webp"),
            fontStyle:"modern"}),
-         colors:{primary:"#101d3a", accent:"#d9b26a", background:"#fbf3df"},
+         colors:{primary:"#101d3a", accent:"#d9b26a", background:"#101d3a"},
          gallery:[fotoContoh("sakura-couple.webp"),
                   fotoContoh("contoh-kisah-1.webp"),
                   fotoContoh("contoh-galeri-3.webp")],
@@ -8641,7 +8788,7 @@ body.landing-v2 .tk-login-pilihan a[aria-current="page"]{background:#123f33;bord
           u.gallery = galeriContoh.slice();
         var warnaTemplate = {
           "mawar-merah-beludru":{primary:"#5e1224",accent:"#d9a05b",background:"#fff6f0"},
-          "bulan-bintang":{primary:"#101d3a",accent:"#d9b26a",background:"#fbf3df"},
+          "bulan-bintang":{primary:"#101d3a",accent:"#d9b26a",background:"#101d3a"},
           "sakura-pink-manis":{primary:"#fff6f7",accent:"#a63d57",background:"#fff6f7"}
         };
         var warnaSendiri = warnaTemplate[u.template_id];
@@ -8656,6 +8803,17 @@ body.landing-v2 .tk-login-pilihan a[aria-current="page"]{background:#123f33;bord
                return id !== u.template_id && sama(u.colors, warnaTemplate[id]);
              }))
             u.colors = JSON.parse(JSON.stringify(warnaSendiri));
+          /* Bulan Bintang contoh lama: isi krem atau sampul sisa
+             Sakura dikembalikan ke langit malam navy emas. */
+          if(u.template_id === "bulan-bintang"){
+            var primer = String(u.colors.primary || "").toLowerCase();
+            var latar = String(u.colors.background || "").toLowerCase();
+            if(["#fff6f7","#fbf3df","#fff6f0","#fbf7ec"].indexOf(primer) >= 0)
+              u.colors = JSON.parse(JSON.stringify(warnaSendiri));
+            else if(["#fbf3df","#f7efe0","#fbf0ea","#fff6f7","#fff6f0"]
+                    .indexOf(latar) >= 0)
+              u.colors.background = u.colors.primary;
+          }
         }
       }
     });
@@ -8686,7 +8844,12 @@ body.landing-v2 .tk-login-pilihan a[aria-current="page"]{background:#123f33;bord
           Object.keys(nilai).forEach(function(kunci){
             var isi=nilai[kunci];
             if(typeof isi==="string"&&isi.length>1000&&/^data:image\//i.test(isi)){
-              if(terlihat[isi]) nilai[kunci]="";
+              /* slot foto bernama tidak dibuang walau fotonya sama
+                 dengan slot lain, supaya thumbnail dan pratinjau
+                 sampul, berpasangan, dan mempelai tetap tampil */
+              var slotBernama=["coverPhoto","couplePhoto","bridePhoto",
+                "groomPhoto"].indexOf(kunci)>=0;
+              if(terlihat[isi]&&!slotBernama) nilai[kunci]="";
               else terlihat[isi]=true;
             }else jalan(isi);
           });
@@ -9132,6 +9295,19 @@ body.landing-v2 .tk-login-pilihan a[aria-current="page"]{background:#123f33;bord
       if(!samaWarna(inv.colors,tpl.colors)&&TEMPLATES.some(function(t){
         return t.id!==tpl.id&&t.pilihanUser&&samaWarna(inv.colors,t.colors);
       })) inv.colors=clone(tpl.colors);
+      /* Bulan Bintang selalu langit malam navy, sampul dan isi.
+         Warna tersimpan lama bisa krem di isi, atau sisa Sakura
+         krem pink di sampul bila template diganti di tengah jalan.
+         Sampul terang berarti sisa template lain, jadi dikembalikan
+         ke navy emas. Isi terang di atas sampul gelap diganti
+         mengikuti warna sampulnya, aksen emas tetap. */
+      if(tpl.id==="bulan-bintang"&&inv.colors){
+        if(!validHex(inv.colors.primary)||luminance(inv.colors.primary)>.35)
+          inv.colors=clone(tpl.colors);
+        else if(!validHex(inv.colors.background)||
+                luminance(inv.colors.background)>.35)
+          inv.colors.background=inv.colors.primary;
+      }
     }
     return tpl;
   }
@@ -9166,13 +9342,13 @@ body.landing-v2 .tk-login-pilihan a[aria-current="page"]{background:#123f33;bord
       photoSlots:["coverPhoto","bridePhoto","groomPhoto","couplePhoto","story1Photo","story2Photo","story3Photo","gallery","closingPhoto"]},
     {id:"bulan-bintang",name:"Bulan Bintang",package:"Emas",ornament:"bulan",pilot:true,pilihanUser:true,
       desc:"Langit malam navy, bulan sabit emas, dan bintang sebagai elemen template.",
-      colors:{primary:"#101d3a",accent:"#d9b26a",background:"#fbf3df"},fontStyle:"modern",
+      colors:{primary:"#101d3a",accent:"#d9b26a",background:"#101d3a"},fontStyle:"modern",
       sections:["sampul","mempelai","acara","hitungMundur","galeri","kisah","dresscode","amplop","kado","video","live","musik","rsvp","penutup"],
       photoSlots:["coverPhoto","bridePhoto","groomPhoto","couplePhoto","story1Photo","story2Photo","story3Photo","gallery","closingPhoto"],
       presets:[
-        {name:"Navy Emas",desc:"Langit malam bawaan Bulan Bintang.",colors:{primary:"#101d3a",accent:"#d9b26a",background:"#fbf3df"}},
-        {name:"Hitam Emas",desc:"Langit hitam pekat, aksen emas.",colors:{primary:"#0d0f16",accent:"#d9b26a",background:"#f7efe0"}},
-        {name:"Ungu Tua Rose Gold",desc:"Ungu malam lembut, aksen rose gold.",colors:{primary:"#2b1b3d",accent:"#e0a899",background:"#fbf0ea"}}
+        {name:"Navy Emas",desc:"Langit malam bawaan Bulan Bintang.",colors:{primary:"#101d3a",accent:"#d9b26a",background:"#101d3a"}},
+        {name:"Hitam Emas",desc:"Langit hitam pekat, aksen emas.",colors:{primary:"#0d0f16",accent:"#d9b26a",background:"#0d0f16"}},
+        {name:"Ungu Tua Rose Gold",desc:"Ungu malam lembut, aksen rose gold.",colors:{primary:"#2b1b3d",accent:"#e0a899",background:"#2b1b3d"}}
       ]},
     {id:"sakura-pink-manis",name:"Sakura Pink Manis",package:"Emas",ornament:"sakura",pilot:true,pilihanUser:true,
       desc:"Pink sakura manis dengan bunga bergerak dan lengkung foto pasangan.",
@@ -9643,12 +9819,18 @@ body.landing-v2 .tk-login-pilihan a[aria-current="page"]{background:#123f33;bord
       var penanda=t.match(/^contoh:(sakura-couple\.webp|sakura-pink\.webp|preview-undangan\.jpg|contoh-mempelai-wanita\.webp|contoh-mempelai-pria\.webp|contoh-kisah-1\.webp|contoh-galeri-3\.webp)$/i);
       if(penanda){
         var dataPenanda=window.TepianKasihFotoContohData||{};
-        return dataPenanda[penanda[1].toLowerCase()]||"";
+        var berkasPenanda=penanda[1].toLowerCase();
+        if(berkasPenanda==="sakura-pink.webp") berkasPenanda="sakura-couple.webp";
+        if(berkasPenanda==="preview-undangan.jpg") berkasPenanda="contoh-galeri-3.webp";
+        return dataPenanda[berkasPenanda]||"";
       }
       var contoh=t.match(/(?:^|\/)assets\/(sakura-couple\.webp|sakura-pink\.webp|preview-undangan\.jpg|contoh-mempelai-wanita\.webp|contoh-mempelai-pria\.webp|contoh-kisah-1\.webp|contoh-galeri-3\.webp)(?:[?#].*)?$/i);
       if(contoh){
         var dataFoto=window.TepianKasihFotoContohData||{};
-        return dataFoto[contoh[1].toLowerCase()]||"";
+        var berkasContoh=contoh[1].toLowerCase();
+        if(berkasContoh==="sakura-pink.webp") berkasContoh="sakura-couple.webp";
+        if(berkasContoh==="preview-undangan.jpg") berkasContoh="contoh-galeri-3.webp";
+        return dataFoto[berkasContoh]||"";
       }
     }
     return safeUrl(t);
@@ -9677,12 +9859,23 @@ body.landing-v2 .tk-login-pilihan a[aria-current="page"]{background:#123f33;bord
   function penandaFotoContoh(nilai){
     var teks=String(nilai||"");
     if(/^contoh:(sakura-couple\.webp|sakura-pink\.webp|preview-undangan\.jpg|contoh-mempelai-wanita\.webp|contoh-mempelai-pria\.webp|contoh-kisah-1\.webp|contoh-galeri-3\.webp)$/i.test(teks))
-      return teks.toLowerCase();
+      var berkasTeks=teks.slice(7).toLowerCase();
+      if(berkasTeks==="sakura-pink.webp") berkasTeks="sakura-couple.webp";
+      if(berkasTeks==="preview-undangan.jpg") berkasTeks="contoh-galeri-3.webp";
+      return "contoh:"+berkasTeks;
     var dataFoto=window.TepianKasihFotoContohData||{};
     var nama=Object.keys(dataFoto).filter(function(k){ return dataFoto[k]===teks; })[0];
-    if(nama) return "contoh:"+nama;
+    if(nama){
+      if(nama==="sakura-pink.webp") nama="sakura-couple.webp";
+      if(nama==="preview-undangan.jpg") nama="contoh-galeri-3.webp";
+      return "contoh:"+nama;
+    }
     var cocok=teks.match(/(?:^|\/)assets\/(sakura-couple\.webp|sakura-pink\.webp|preview-undangan\.jpg|contoh-mempelai-wanita\.webp|contoh-mempelai-pria\.webp|contoh-kisah-1\.webp|contoh-galeri-3\.webp)(?:[?#].*)?$/i);
-    return cocok?"contoh:"+cocok[1].toLowerCase():"";
+    if(!cocok) return "";
+    var berkasCocok=cocok[1].toLowerCase();
+    if(berkasCocok==="sakura-pink.webp") berkasCocok="sakura-couple.webp";
+    if(berkasCocok==="preview-undangan.jpg") berkasCocok="contoh-galeri-3.webp";
+    return "contoh:"+berkasCocok;
   }
   function normalizeContent(saved,defaults){
     var c=clone(defaults);
@@ -9959,7 +10152,9 @@ body.landing-v2 .tk-login-pilihan a[aria-current="page"]{background:#123f33;bord
           Object.keys(nilai).forEach(function(kunci){
             var isi=nilai[kunci];
             if(typeof isi==="string"&&isi.length>1000&&/^data:image\//i.test(isi)){
-              if(terlihatFoto[isi]) nilai[kunci]="";
+              var slotBernama=["coverPhoto","couplePhoto","bridePhoto",
+                "groomPhoto"].indexOf(kunci)>=0;
+              if(terlihatFoto[isi]&&!slotBernama) nilai[kunci]="";
               else terlihatFoto[isi]=true;
             }else jalan(isi);
           });
@@ -13360,6 +13555,16 @@ window.TkInit.dashboard = function(){
         ?(draft.gallery.length?draft.gallery[draft.gallery.length-1]:"")
         :draft.content[slot];
       src=safeImageSrc(src)||"";
+      if(!src&&slot!=="gallery"){
+        /* thumbnail memakai foto yang sama persis dengan pratinjau:
+           bila alamat di draft lama tidak terbaca, ambil dari foto
+           pratinjau slot itu sendiri */
+        var fotoPrev=slot==="coverPhoto"
+          ?document.getElementById("udPreviewCoverPhoto")
+          :document.querySelector('#udPreviewScreen [data-preview-photo="'+slot+'"]');
+        if(fotoPrev&&!fotoPrev.hidden&&fotoPrev.getAttribute("src"))
+          src=safeImageSrc(fotoPrev.getAttribute("src"))||fotoPrev.getAttribute("src");
+      }
       var kunci=src+"|"+(slot==="gallery"?draft.gallery.length:"");
       var imgAda=el.querySelector("img");
       if(el.getAttribute("data-src")===kunci&&(!src||imgAda)) return;
@@ -13578,6 +13783,7 @@ window.TkInit.dashboard = function(){
     var awal=document.getElementById("udAwalGrid");
     if(awal) awal.hidden=!(n===2||n===3||n===5);
     renderWizard();
+    if(draftStep) renderPhotoThumbs(draftStep);
     var liveCard=document.getElementById("udPreviewCard");
     if(liveCard) liveCard.classList.toggle("langkah-template",n===1);
     setPreviewGuestMode(n>=EDIT_STEPS.length);
