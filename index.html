@@ -4839,6 +4839,32 @@ body.landing-v2 .tk-login-pilihan a[aria-current="page"]{background:#123f33;bord
 @media (max-width:680px){
   .ud-cover-photo{width:min(216px,60vw)}
 }
+
+/* Perbaikan uji desktop lebar dan HP: tombol galeri dan lencana
+   jumlah foto tidak menutupi thumbnail atau label, tombol Kembali
+   edit terbaca di latar navy, header demo tidak lengket menutupi
+   bilah mode tes atau tombol Kabar Kehadiran. */
+#dashboardUser .ud-gallery-grid figure{position:static!important;display:flex;flex-direction:column;gap:8px}
+#dashboardUser .ud-gallery-grid img{position:static!important}
+#dashboardUser .ud-gallery-caption{position:static!important;background:transparent;color:var(--ink);padding:0 2px}
+#dashboardUser .ud-gallery-grid .foto-terkunci{position:static!important;align-self:flex-start}
+#dashboardUser .ud-gallery-actions{position:static!important;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+#dashboardUser .ud-gallery-actions button{position:static!important;min-height:44px}
+#dashboardUser .ud-photo-thumb{height:auto;min-height:58px;display:flex;flex-direction:column;align-items:stretch;justify-content:center;gap:4px;overflow:visible}
+#dashboardUser .ud-photo-thumb img{height:58px;flex:none}
+#dashboardUser .ud-photo-thumb-count{position:static!important;display:block;background:rgba(8,36,29,.92);color:#fff7ec;border-radius:99px;padding:3px 4px;font-size:.62rem;line-height:1.25;text-align:center}
+.ud-live-preview .ud-final-actions .btn.ghost{color:var(--ud-bg-ink,#20261f);border-color:color-mix(in srgb,var(--ud-bg-ink,#20261f) 55%,transparent);background:transparent}
+.ud-live-preview:has(#udPreviewScreen.template-bulan) .ud-final-actions .btn.ghost{color:#f7e8c3;border-color:rgba(231,214,174,.8)}
+.guest-bar{position:static!important;top:auto!important}
+.guest-overlay{top:var(--tk-tes-bar-h,0px)}
+html{scroll-padding-top:calc(var(--tk-tes-bar-h,0px) + 12px)}
+#dashboardUser [id],#dashboardUser .ud-page{scroll-margin-top:calc(var(--tk-tes-bar-h,0px) + 12px)}
+header.v2-header{scroll-margin-top:0}
+.guest-rsvp .btn,#guestSendBtn{position:static!important}
+@media (max-width:680px){
+  #dashboardUser .ud-gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #dashboardUser .ud-gallery-actions{grid-template-columns:1fr 1fr}
+}
 </style>
 </head>
 <body data-page="landing" class="landing-v2">
@@ -5980,7 +6006,8 @@ body.landing-v2 .tk-login-pilihan a[aria-current="page"]{background:#123f33;bord
                     <input id="udEwalletNumber" type="text" inputmode="numeric" autocomplete="off" placeholder="Nomor e-wallet"></div>
                   <div class="field"><label for="udEwalletHolder">Atas nama e-wallet</label>
                     <input id="udEwalletHolder" type="text" autocomplete="off"></div>
-                  <div class="field full"><label for="udQrisImage">Gambar QRIS (boleh kosong)</label>
+                  <div class="field full ud-photo-field" data-photo-slot="qrisImage"><label for="udQrisImage">Gambar QRIS (boleh kosong)</label>
+                    <div class="ud-photo-guide"><span class="ud-photo-map" data-pos="galeri" aria-hidden="true"><i></i></span><span><b>Posisi: bagian Amplop Digital</b><small>Gambar QRIS ini tampil di amplop digital untuk dipindai tamu. Ini bukan foto galeri.</small></span><span class="ud-photo-thumb" data-photo-thumb="qrisImage">Belum ada QRIS</span></div>
                     <input id="udQrisImage" type="url" autocomplete="off" placeholder="Tempel tautan gambar QRIS, atau unggah di bawah">
                     <div class="ud-upload"><input type="file" accept="image/*" data-upload-foto="qrisImage" aria-label="Unggah gambar QRIS"></div>
                     <p class="ud-status-text" data-upload-status="qrisImage" role="status"></p></div>
@@ -7528,7 +7555,7 @@ body.landing-v2 .tk-login-pilihan a[aria-current="page"]{background:#123f33;bord
     if(!document.body || document.getElementById("tkModeTesBar")) return;
     var style = document.createElement("style");
     style.textContent =
-      ".tk-mode-tes-bar{position:relative;z-index:90;background:#0b2e25;" +
+      ".tk-mode-tes-bar{position:sticky;top:0;z-index:300;background:#0b2e25;" +
       "color:#fbf7ec;font-family:inherit;padding:10px 14px;" +
       "border-bottom:3px solid #c9a227}" +
       ".tk-mode-tes-isi{max-width:1180px;margin:0 auto;display:flex;" +
@@ -7587,6 +7614,13 @@ body.landing-v2 .tk-login-pilihan a[aria-current="page"]{background:#123f33;bord
       '<button type="button" id="tkModeTesReset">Reset data contoh</button>' +
       "</nav></div>";
     document.body.insertBefore(bar, document.body.firstChild);
+    function ukurBar(){
+      document.documentElement.style.setProperty(
+        "--tk-tes-bar-h", bar.offsetHeight + "px");
+    }
+    ukurBar();
+    window.addEventListener("resize", ukurBar);
+    window.setTimeout(ukurBar, 60);
 
     bar.querySelectorAll("[data-tes-user]").forEach(function(a){
       a.addEventListener("click", function(){
@@ -8799,6 +8833,79 @@ body.landing-v2 .tk-login-pilihan a[aria-current="page"]{background:#123f33;bord
       if(p.id === "tes-admin") p.role = "admin";
       if(p.id === "tes-mitra") p.role = "mitra";
     });
+    /* Penanda foto contoh versi lama pernah diterapkan ke semua
+       kolom isi, sehingga teks tersimpan menjadi contoh:undefined.
+       Pulihkan kolom teks undangan dan profil contoh dari data
+       contoh yang benar. Penanda foto yang sah di slot foto dan
+       galeri tidak disentuh di sini. */
+    (function pulihkanPenandaRusak(){
+      var rusak = function(v){
+        return typeof v === "string" &&
+          (/^contoh:/i.test(v.trim()) || v.trim() === "undefined" ||
+           v.trim() === "null");
+      };
+      var slotFoto = ["coverPhoto","couplePhoto","bridePhoto",
+        "groomPhoto","story1Photo","story2Photo","story3Photo",
+        "closingPhoto","qrisImage"];
+      ["profiles","undangan","mitra","pesanan"].forEach(function(tabel){
+        if(!Array.isArray(data[tabel])) return;
+        data[tabel].forEach(function(baris){
+          if(!baris || typeof baris !== "object") return;
+          var sehat = awal[tabel].filter(function(r){
+            return String(r.id) === String(baris.id);
+          })[0];
+          if(!sehat) return;
+          Object.keys(sehat).forEach(function(k){
+            if(k === "content" || k === "gallery" || k === "colors")
+              return;
+            if(rusak(baris[k])) baris[k] = salin(sehat[k]);
+          });
+          if(tabel === "undangan" && baris.content &&
+             typeof baris.content === "object"){
+            Object.keys(sehat.content).forEach(function(k){
+              var v = baris.content[k];
+              if(slotFoto.indexOf(k) >= 0){
+                if(rusak(v) &&
+                   !/^contoh:(sakura-couple\.webp|contoh-mempelai-wanita\.webp|contoh-mempelai-pria\.webp|contoh-kisah-1\.webp|contoh-galeri-3\.webp)$/i.test(String(v).trim()))
+                  baris.content[k] = sehat.content[k];
+                return;
+              }
+              if(rusak(v)) baris.content[k] = sehat.content[k];
+            });
+            var c = baris.content;
+            if(!/^\d{4}-\d{2}-\d{2}$/.test(String(c.akadDate || "")))
+              c.akadDate = sehat.content.akadDate;
+            if(!/^\d{4}-\d{2}-\d{2}$/.test(String(c.resepsiDate || "")))
+              c.resepsiDate = sehat.content.resepsiDate;
+            if(!/^\d{2}:\d{2}$/.test(String(c.akadTime || "")))
+              c.akadTime = sehat.content.akadTime;
+            if(!/^\d{2}:\d{2}$/.test(String(c.resepsiTime || "")))
+              c.resepsiTime = sehat.content.resepsiTime;
+            if(["melayu","piano","akustik","tanpa"].indexOf(c.music) < 0)
+              c.music = sehat.content.music;
+            if(isNaN(parseInt(c.musicVolume, 10)))
+              c.musicVolume = sehat.content.musicVolume;
+            if(isNaN(parseInt(c.musicStart, 10)))
+              c.musicStart = sehat.content.musicStart;
+            ["showCountdown","showGallery","showStory","showGift",
+             "showRsvp","showDressCode","showQris","musicOn","noPhoto"]
+            .forEach(function(k){
+              if(c[k] !== "ya" && c[k] !== "tidak")
+                c[k] = sehat.content[k];
+            });
+          }
+          if(tabel === "undangan" && Array.isArray(baris.gallery)){
+            baris.gallery = baris.gallery.filter(function(g){
+              return typeof g === "string" && g && !rusak(g) ||
+                (typeof g === "string" &&
+                 /^contoh:(sakura-couple\.webp|contoh-kisah-1\.webp|contoh-galeri-3\.webp)$/i.test(g.trim()));
+            });
+            if(!baris.gallery.length)
+              baris.gallery = salin(sehat.gallery);
+          }
+        });
+      });
+    })();
     data.mitra.forEach(function(m){
       if(m.id === "tes-mitra-row"){
         m.user_id = "tes-mitra"; m.status = "disetujui";
@@ -9935,7 +10042,11 @@ body.landing-v2 .tk-login-pilihan a[aria-current="page"]{background:#123f33;bord
       .replace(/\s*\u2014\s*/g,", ")
       .replace(/\s*\u2013\s*/g,", ");
   }
-  function cleanStr(v,max){ return typeof v==="string"?tanpaPisahPanjang(v).slice(0,max||600):""; }
+  function cleanStr(v,max){
+    if(typeof v!=="string"||/^contoh:/i.test(v.trim())||
+       v.trim()==="undefined") return "";
+    return tanpaPisahPanjang(v).slice(0,max||600);
+  }
   function penandaFotoContoh(nilai){
     var teks=String(nilai||"");
     if(/^contoh:(sakura-couple\.webp|sakura-pink\.webp|preview-undangan\.jpg|contoh-mempelai-wanita\.webp|contoh-mempelai-pria\.webp|contoh-kisah-1\.webp|contoh-galeri-3\.webp)$/i.test(teks)){
@@ -9974,6 +10085,15 @@ body.landing-v2 .tk-login-pilihan a[aria-current="page"]{background:#123f33;bord
     }
     Object.keys(c).forEach(function(k){
       if(typeof saved[k]!=="string") return;
+      /* Penanda foto contoh tidak pernah sah di kolom teks. Data
+         lama yang rusak contoh:undefined diabaikan supaya nilai
+         bawaan yang benar yang tampil, bukan penandanya. */
+      var slotFotoAwal=["coverPhoto","bridePhoto","groomPhoto","couplePhoto","story1Photo","story2Photo","story3Photo","closingPhoto","qrisImage"].indexOf(k)>=0;
+      if(/^contoh:/i.test(saved[k].trim())||saved[k].trim()==="undefined"){
+        if(!slotFotoAwal) return;
+        if(!/^contoh:(sakura-couple\.webp|sakura-pink\.webp|preview-undangan\.jpg|contoh-mempelai-wanita\.webp|contoh-mempelai-pria\.webp|contoh-kisah-1\.webp|contoh-galeri-3\.webp)$/i.test(saved[k].trim()))
+          return;
+      }
       /* foto unggahan tersimpan sebagai data gambar yang panjang: jangan
          dipotong, nanti foto sampul rusak setelah halaman dimuat ulang */
       var isImageField=["coverPhoto","bridePhoto","groomPhoto","couplePhoto","story1Photo","story2Photo","story3Photo","closingPhoto","qrisImage"].indexOf(k)>=0;
@@ -9982,7 +10102,7 @@ body.landing-v2 .tk-login-pilihan a[aria-current="page"]{background:#123f33;bord
         if(penandaFoto){ c[k]=penandaFoto; return; }
       }
       c[k]=isImageField&&saved[k].length<900000&&safeImageSrc(saved[k])
-        ?safeImageSrc(saved[k]):tanpaPisahPanjang(saved[k]).slice(0,1200);
+        ?saved[k]:tanpaPisahPanjang(saved[k]).slice(0,1200);
     });
     /* Isian kisah dan kado bawaan lama bukan data mempelai, jadi tidak
        ikut tampil di undangan user yang belum menulisnya sendiri. */
@@ -9996,6 +10116,12 @@ body.landing-v2 .tk-login-pilihan a[aria-current="page"]{background:#123f33;bord
     c.musicStart=String(Math.min(3600,Math.max(0,parseInt(c.musicStart,10)||0)));
     c.musicVolume=String(Math.min(100,Math.max(0,isNaN(parseInt(c.musicVolume,10))?70:parseInt(c.musicVolume,10))));
     if(!PHOTOS[c.photo]) c.photo="ornamen";
+    ["akadDate","resepsiDate"].forEach(function(k){
+      if(c[k]&&!parseDate(c[k])) c[k]=defaults[k]||"";
+    });
+    ["akadTime","resepsiTime","resepsiEnd"].forEach(function(k){
+      if(c[k]&&!/^\d{2}:\d{2}$/.test(c[k])) c[k]=defaults[k]||"";
+    });
     if(c.showQris!=="tidak") c.showQris="ya";
     if(c.noPhoto!=="ya") c.noPhoto="tidak";
     ["showCountdown","showGallery","showStory","showGift","showRsvp","showDressCode"].forEach(function(k){ if(c[k]!=="tidak") c[k]="ya"; });
@@ -10212,6 +10338,20 @@ body.landing-v2 .tk-login-pilihan a[aria-current="page"]{background:#123f33;bord
       if(saved.settings&&typeof saved.settings.adminWhatsapp==="string"&&saved.settings.adminWhatsapp)
         state.settings.adminWhatsapp=normalizeWhatsapp(saved.settings.adminWhatsapp)||"6281200000000";
     }
+    if(MODE_TES){
+      var slotFotoState=["coverPhoto","bridePhoto","groomPhoto","couplePhoto",
+        "story1Photo","story2Photo","story3Photo","closingPhoto","qrisImage"];
+      Object.keys(state.accounts||{}).forEach(function(id){
+        var d=state.accounts[id]; if(!d) return;
+        if(d.content) slotFotoState.forEach(function(k){
+          var penanda=penandaFotoContoh(d.content[k]);
+          if(penanda) d.content[k]=penanda;
+        });
+        if(Array.isArray(d.gallery)) d.gallery=d.gallery.map(function(g){
+          return penandaFotoContoh(g)||g;
+        });
+      });
+    }
     mergePendingFormOrders(state);
     return state;
   }
@@ -10228,18 +10368,6 @@ body.landing-v2 .tk-login-pilihan a[aria-current="page"]{background:#123f33;bord
         }
       });
     }catch(e){}
-    if(MODE_TES){
-      Object.keys(state.accounts||{}).forEach(function(id){
-        var d=state.accounts[id]; if(!d) return;
-        if(d.content) Object.keys(d.content).forEach(function(k){
-          var penanda=penandaFotoContoh(d.content[k]);
-          if(penanda) d.content[k]=penanda;
-        });
-        if(Array.isArray(d.gallery)) d.gallery=d.gallery.map(function(g){
-          return penandaFotoContoh(g)||g;
-        });
-      });
-    }
     try{
       localStorage.setItem(STORAGE_KEY,JSON.stringify(state));
       saveFailed=false;
@@ -10689,7 +10817,7 @@ body.landing-v2 .tk-login-pilihan a[aria-current="page"]{background:#123f33;bord
     /* hitung mundur mengikuti tanggal dan jam acara yang diatur user,
        tanpa pengaturan terpisah: tanggal atau jam acara diubah, hitung
        mundurnya otomatis ikut berubah */
-    if(c.akadDate&&c.showCountdown!=="tidak"){
+    if(c.akadDate&&parseDate(c.akadDate)&&c.showCountdown!=="tidak"){
       var jamAcara=/^\d{2}:\d{2}$/.test(c.akadTime)?c.akadTime:"08:00";
       html+='<div class="inv-sec" data-preview-section="hitungMundur"><h4>'+esc(c.countdownTitle||"Menghitung hari")+'</h4>'+
         '<p class="inv-count-target">Menuju akad nikah, '+esc(formatDate(c.akadDate,true))+
@@ -10809,7 +10937,9 @@ body.landing-v2 .tk-login-pilihan a[aria-current="page"]{background:#123f33;bord
   function tickCountdowns(){
     document.querySelectorAll("[data-countdown]").forEach(function(el){
       var target=new Date(el.getAttribute("data-countdown"));
+      if(isNaN(target.getTime())) return;
       var diff=Math.max(0,target-new Date());
+      if(!isFinite(diff)) diff=0;
       var vals={d:Math.floor(diff/864e5),h:Math.floor(diff/36e5)%24,m:Math.floor(diff/6e4)%60,s:Math.floor(diff/1e3)%60};
       Object.keys(vals).forEach(function(k){
         var node=el.querySelector('[data-cd="'+k+'"]');
@@ -11552,7 +11682,7 @@ body.landing-v2 .tk-login-pilihan a[aria-current="page"]{background:#123f33;bord
       stopMusic(); setText(statusId,"Musik dijeda."); return;
     }
     stopMusic();
-    var music=MUSIC[kind]||MUSIC.tanpa;
+    var music=MUSIC[kind]||MUSIC.melayu;
     if(!music.notes.length){ setText(statusId,"Undangan ini dipilih tanpa musik."); return; }
     var AudioContextClass=window.AudioContext||window.webkitAudioContext;
     if(!AudioContextClass){ setText(statusId,"Perangkat ini belum bisa memutar musik."); return; }
@@ -13576,7 +13706,7 @@ window.TkInit.dashboard = function(){
     card.classList.toggle("mode-tamu",previewGuestMode);
     if(previewGuestMode){
       card.classList.remove("terbuka");
-      setLivePreviewCollapsed(false);
+      setLivePreviewCollapsed(false,false);
       setLivePreviewExpanded(false);
       setText("udLivePreviewTitle","Pratinjau undanganmu");
       setText("udLivePreviewSection",
@@ -13584,6 +13714,10 @@ window.TkInit.dashboard = function(){
     }else{
       if(berubah) stopMusic();
       card.classList.remove("terbuka");
+      try{
+        if(localStorage.getItem("tepiankasih-pratinjau-terlipat")==="1")
+          setLivePreviewCollapsed(true,false);
+      }catch(e){}
       setText("udLivePreviewTitle","Pratinjau langsung undanganmu");
       setText("udLivePreviewSection","Sedang diedit: "+livePreviewLabel);
     }
@@ -13592,10 +13726,14 @@ window.TkInit.dashboard = function(){
       if(btn) btn.hidden=!previewGuestMode;
     });
   }
-  function setLivePreviewCollapsed(collapsed){
+  function setLivePreviewCollapsed(collapsed,simpan){
     var card=document.getElementById("udPreviewCard");
     var btn=document.getElementById("udLivePreviewToggle");
     if(card) card.classList.toggle("terlipat",!!collapsed);
+    if(simpan!==false){
+      try{ localStorage.setItem("tepiankasih-pratinjau-terlipat",
+        collapsed?"1":"0"); }catch(e){}
+    }
     if(btn){
       btn.textContent=collapsed?"Buka":"Lipat";
       btn.setAttribute("aria-expanded",collapsed?"false":"true");
@@ -13720,7 +13858,7 @@ window.TkInit.dashboard = function(){
       /* masuk menu Edit selalu mulai dari langkah pertama, kecuali
          diarahkan ke langkah tertentu, misalnya kolom yang masih kosong */
       showUdPage("edit",{scroll:false,editStep:options.editStep||(id==="udColorCard"?7:1)});
-      var tujuan=id==="udColorCard"?document.getElementById(id):document.getElementById("udWizardCard");
+      var tujuan=id==="udColorCard"?document.getElementById(id):document.getElementById("udPreviewCard");
       if(tujuan) tujuan.scrollIntoView({behavior:behavior,block:"start"});
       return;
     }
@@ -13751,7 +13889,13 @@ window.TkInit.dashboard = function(){
   ];
   var currentEditStep=1,wizardSummaryHTML="";
   function editStepStatus(draft,n){
-    var c=draft?draft.content:{};
+    var c={};
+    if(draft&&draft.content) Object.keys(draft.content).forEach(function(k){
+      var v=draft.content[k];
+      c[k]=typeof v==="string"&&/^contoh:/i.test(v.trim())&&
+        ["coverPhoto","couplePhoto","bridePhoto","groomPhoto","story1Photo","story2Photo","story3Photo","closingPhoto","qrisImage"].indexOf(k)<0
+        ?"":v;
+    });
     function done(note){ return {done:true,optional:false,note:note}; }
     function kurang(note){ return {done:false,optional:false,note:note}; }
     function lewati(note){ return {done:false,optional:true,note:note}; }
@@ -13898,7 +14042,10 @@ window.TkInit.dashboard = function(){
     if(options.scroll!==false){
       /* langkah akhir langsung menampilkan sampul undangan seperti
          yang dibuka tamu, bukan ringkasan datar */
-      var card=n>=EDIT_STEPS.length?liveCard:document.getElementById("udWizardCard");
+      /* pratinjau tepat di atas kartu langkah dan menu edit:
+         langkah dibuka dengan pratinjau terlihat dulu, kartu
+         langkah 1 sampai 8 dan formulir tepat di bawahnya */
+      var card=liveCard||document.getElementById("udWizardCard");
       if(card) card.scrollIntoView({behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});
     }
     if(options.focus){
@@ -14660,23 +14807,33 @@ window.TkInit.dashboard = function(){
       var el=document.getElementById(id);
       if(!el||document.activeElement===el) return;
       var v=draft.content[FIELD_MAP[id]]||"";
-      if(/^data:image\//i.test(v)||/^contoh:/i.test(v)){
-        /* Kolom tautan dikosongkan tampilannya saja, thumbnail di
-           panduan posisi menunjukkan foto yang sedang dipakai dan
-           sama dengan pratinjau. Foto tetap dipakai sampai tautan
-           baru ditempel. */
+      if(el.dataset.placeholderAwal===undefined)
+        el.dataset.placeholderAwal=el.placeholder||"";
+      var kolomFoto=["coverPhoto","bridePhoto","groomPhoto","couplePhoto","story1Photo","story2Photo","story3Photo","closingPhoto","qrisImage"].indexOf(FIELD_MAP[id])>=0;
+      if(kolomFoto&&(/^data:image\//i.test(v)||/^contoh:/i.test(v)||
+         /(?:^|\/)assets\/(sakura-couple|contoh-)/i.test(v))){
+        /* foto contoh atau unggahan: kolom tautan dikosongkan
+           tampilannya saja, thumbnail panduan posisi menunjukkan
+           foto yang sedang dipakai. Hanya kolom foto yang begitu,
+           kolom nama dan tanggal tetap terisi teksnya. */
         el.value="";
-        el.placeholder=/^contoh:/i.test(v)
-          ?"Foto contoh sedang dipakai, lihat thumbnail di atas. Tempel tautan untuk mengganti."
-          :"Foto unggahan sedang dipakai, lihat thumbnail di atas. Tempel tautan untuk mengganti.";
+        el.placeholder=/^contoh:/i.test(v)||/assets\//i.test(v)
+          ?"Foto contoh sedang dipakai. Tempel tautan untuk mengganti."
+          :"Foto unggahan sedang dipakai. Tempel tautan untuk mengganti.";
         return;
       }
-      el.value=v;
+      el.placeholder=el.dataset.placeholderAwal;
+      el.value=/^contoh:/i.test(String(v).trim())?"":v;
     });
     var volOut=document.getElementById("udMusicVolumeOut");
-    if(volOut) volOut.textContent=(draft.content.musicVolume||"70")+"%";
+    if(volOut){
+      var vol=parseInt(draft.content.musicVolume,10);
+      volOut.textContent=(isNaN(vol)?70:Math.min(100,Math.max(0,vol)))+"%";
+    }
     document.querySelectorAll('input[name="udMusic"]').forEach(function(input){
-      input.checked=input.value===draft.content.music;
+      input.checked=input.value===
+        (["melayu","piano","akustik","tanpa"].indexOf(draft.content.music)>=0
+          ?draft.content.music:"melayu");
     });
     document.querySelectorAll('input[name="udPaymentMethod"]').forEach(function(input){
       input.checked=input.value===draft.paymentMethod;
@@ -15652,6 +15809,10 @@ window.TkInit.dashboard = function(){
   });
   window.addEventListener("resize",function(){ placePreviewCard(currentUdPage); });
   showUdPage(currentUdPage,{scroll:false});
+  try{
+    if(localStorage.getItem("tepiankasih-pratinjau-terlipat")==="1"&&
+       !previewGuestMode) setLivePreviewCollapsed(true,false);
+  }catch(e){}
   document.getElementById("udPreviewPanelClose").addEventListener("click",function(){ setPreviewPanel(false,true); });
   document.addEventListener("keydown",function(e){
     if(e.key==="Escape"&&!previewPanel.hidden&&!dashboard.hidden) setPreviewPanel(false,true);
