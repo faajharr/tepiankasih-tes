@@ -7,6 +7,7 @@ Isi folder
 2. melati-tepian/gambar-sampul.jpg adalah gambar sampul contoh yang sudah dipisahkan.
 3. melati-tepian/elemen-bunga.jpg adalah elemen bunga contoh yang sudah dipisahkan.
 4. melati-tepian/foto-kisah.jpg adalah foto kisah contoh yang sudah dipisahkan.
+5. bunga-putih-perak.html adalah file template Bunga Putih Perak dari demo yang sudah ada, sudah diberi tag fitur dan penanda bagian isi. Tulisan GANTI_LINK_CLOUDINARY di dalamnya wajib diganti link Cloudinary asli sebelum file lulus unggah admin, dan web melaporkan barisnya satu per satu.
 
 Cara membuat template baru
 1. Buat template dan demonya sampai fiks dulu.
