@@ -20377,6 +20377,29 @@ window.TkInit.admin = function(){
     var b=barisKeFile(teks,"tepiankasih-template");
     return b||1;
   }
+  /* Penanda link Cloudinary yang belum diganti diperiksa lagi
+     khusus di form manual, terpisah dari pemeriksaan tag dan
+     pemeriksaan file. Jadi tempelan pendek, tempelan utuh, baris
+     keterangan gambar-sampul, baris img, gaya tampilan, dan lagu
+     semuanya kena, termasuk kalau sebelumnya ada hasil periksa
+     contoh valid atau file valid yang masih tersimpan di form. */
+  function barisPenandaCloudinary(teks){
+    var mentah=String(teks||"");
+    var pola=/ganti[\s_-]*link[\s_-]*cloudinary[^\s"'<>) ]*/gi;
+    var cocok,baris=[];
+    while((cocok=pola.exec(mentah))!==null){
+      var b=barisKeFile(mentah,cocok.index);
+      if(b&&baris.indexOf(b)<0) baris.push(b);
+      if(cocok.index===pola.lastIndex) pola.lastIndex++;
+    }
+    return baris;
+  }
+  function galatPenandaCloudinary(teks){
+    var baris=barisPenandaCloudinary(teks);
+    if(!baris.length) return "";
+    return galatBanyakBaris(baris,
+      "masih ada tulisan GANTI_LINK_CLOUDINARY. Unggah gambar dan lagunya ke Cloudinary dulu, lalu ganti tulisan itu di semua baris ini dengan link Cloudinary asli yang diawali https://res.cloudinary.com/. Template belum bisa disimpan sebelum diganti.");
+  }
   function kunciMetaFile(kunci){
     var k=String(kunci||"").trim().toLowerCase()
       .replace(/^tepiankasih[:_-]/,"").replace(/_/g,"-");
@@ -20920,6 +20943,11 @@ window.TkInit.admin = function(){
        hanya berisi keterangan tag tetap diperiksa tag, kode, dan
        penanda linknya di periksaTagTemplate. */
     var teksTempel=elTpl("tplIsi").value;
+    if(!Array.isArray(periksa.galat)) periksa.galat=[];
+    var galatPenanda=galatPenandaCloudinary(teksTempel);
+    if(galatPenanda&&!periksa.galat.some(function(x){
+      return String(x).indexOf("GANTI_LINK_CLOUDINARY")>=0;
+    })) periksa.galat.unshift(galatPenanda);
     var tempelPenuh=!tplDariFile&&
       /tepiankasih-template|data-bagian\s*=|<!doctype\s+html|<html\b/i
         .test(teksTempel);
@@ -21321,6 +21349,44 @@ window.TkInit.admin = function(){
         elTpl("tplSimpanBtn").disabled=true;
       });
     });
+    /* Perubahan apa pun di form membatalkan hasil periksa lama,
+       supaya contoh valid yang sudah lulus tidak bisa dipakai
+       menyimpan tempelan baru yang belum diperiksa. */
+    ["input","change"].forEach(function(namaAcara){
+      elTpl("templateTambahForm").addEventListener(namaAcara,function(e){
+        if(e.target&&e.target.id==="tplPrompt") return;
+        tplHasilPeriksa=null;
+        elTpl("tplSimpanBtn").disabled=true;
+      });
+    });
+    /* Penanda Cloudinary langsung diperingatkan begitu ditempel,
+       tidak menunggu tombol Periksa ditekan. Peringatan lengkap
+       per baris tetap dibuat lagi saat Periksa dan saat Simpan. */
+    var penandaTempelTerlihat=false;
+    function peringatkanPenandaTempel(){
+      var galatPenanda=galatPenandaCloudinary(elTpl("tplIsi").value);
+      if(galatPenanda){
+        penandaTempelTerlihat=true;
+        tplHasilPeriksa=null;
+        elTpl("tplSimpanBtn").disabled=true;
+        elTpl("tplPeringatan").innerHTML=
+          '<div class="tpl-peringatan"><b>Periksa dulu ya</b><div>'+
+          esc(galatPenanda)+"</div></div>";
+        elTpl("tplStatus").textContent=
+          "Isi tempelan belum lulus pemeriksaan. "+galatPenanda+
+          " Tombol Simpan dikunci sampai semuanya benar.";
+      }else if(penandaTempelTerlihat){
+        penandaTempelTerlihat=false;
+        elTpl("tplPeringatan").innerHTML="";
+        elTpl("tplStatus").textContent=
+          "Isi tempelan berubah. Tekan Periksa dan pratinjau dulu sebelum menyimpan.";
+      }
+    }
+    ["input","change","paste"].forEach(function(namaAcara){
+      elTpl("tplIsi").addEventListener(namaAcara,function(){
+        window.setTimeout(peringatkanPenandaTempel,0);
+      });
+    });
     elTpl("tplFile").addEventListener("change",function(){
       var file=elTpl("tplFile").files&&elTpl("tplFile").files[0];
       if(file) bacaFileTemplate(file);
@@ -21358,7 +21424,11 @@ window.TkInit.admin = function(){
     });
     elTpl("templateTambahForm").addEventListener("submit",function(e){
       e.preventDefault();
-      var hasil=tplHasilPeriksa||periksaTemplateAdmin();
+      /* Selalu periksa isi form terbaru saat Simpan ditekan.
+         Hasil periksa lama tidak pernah dipakai, jadi penanda
+         Cloudinary yang baru ditempel tetap mengunci simpan
+         walaupun contoh sebelumnya sudah lulus. */
+      var hasil=periksaTemplateAdmin();
       if(!hasil||!hasil.tpl) return;
       var daftar=daftarTemplateTambahan();
       var tpl=hasil.tpl;
