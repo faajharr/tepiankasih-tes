@@ -4908,6 +4908,39 @@ header.v2-header{scroll-margin-top:0}
     padding:20px 16px}
   #dashboardUser .ud-wizard-nav{padding-inline:16px}
 }
+
+/* Halaman Edit dan Pratinjau selebar viewport penuh tanpa kotak.
+   Bukan cuma pratinjau dan formulirnya: bilah atas, header
+   dashboard, dan menu dashboard ikut melebar penuh dan lepas dari
+   bentuk kartu, jadi tidak ada lagi kotak terpusat separuh layar
+   dengan margin krem kiri kanan di desktop lebar. Halaman
+   dashboard lain tetap seperti semula. */
+#dashboardUser:has(>.wrap>.ud-page:is([data-ud-page="edit"],[data-ud-page="preview"]):not([hidden])) .app-bar.wrap,
+#dashboardUser:has(>.wrap>.ud-page:is([data-ud-page="edit"],[data-ud-page="preview"]):not([hidden])) .ud-head{
+  width:100vw;max-width:none;margin-left:calc(50% - 50vw);margin-right:0;
+  padding-inline:clamp(20px,4vw,72px);box-sizing:border-box;
+  background:transparent;border:0;border-radius:0;box-shadow:none}
+#dashboardUser:has(>.wrap>.ud-page:is([data-ud-page="edit"],[data-ud-page="preview"]):not([hidden])) .ud-account{
+  background:transparent;border:0;border-radius:0;box-shadow:none;padding:0}
+#dashboardUser:has(>.wrap>.ud-page:is([data-ud-page="edit"],[data-ud-page="preview"]):not([hidden])) .ud-menu{
+  width:100vw;max-width:none;margin-left:calc(50% - 50vw);margin-right:0;
+  margin-bottom:24px;padding:6px clamp(20px,4vw,72px);box-sizing:border-box;
+  background:transparent;border:0;border-radius:0;box-shadow:none;
+  backdrop-filter:none;-webkit-backdrop-filter:none}
+#dashboardUser .ud-page[data-ud-page="edit"] .ud-main-grid,
+#dashboardUser .ud-page[data-ud-page="edit"] .ud-edit-stack,
+#dashboardUser .ud-page[data-ud-page="edit"] #udContentForm{
+  width:100%;max-width:none;margin-inline:0;box-sizing:border-box}
+@media (max-width:980px){
+  #dashboardUser:has(>.wrap>.ud-page:is([data-ud-page="edit"],[data-ud-page="preview"]):not([hidden])) .app-bar.wrap,
+  #dashboardUser:has(>.wrap>.ud-page:is([data-ud-page="edit"],[data-ud-page="preview"]):not([hidden])) .ud-head{
+    padding-inline:16px}
+  #dashboardUser:has(>.wrap>.ud-page:is([data-ud-page="edit"],[data-ud-page="preview"]):not([hidden])) .ud-menu{
+    left:0;right:0;transform:none;width:100vw;margin:0;bottom:0;
+    padding:6px 8px calc(6px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    background:var(--krem);border:0;border-top:1px solid var(--line);
+    border-radius:0;box-shadow:none}
+}
 </style>
 </head>
 <body data-page="landing" class="landing-v2">
@@ -7487,6 +7520,34 @@ header.v2-header{scroll-margin-top:0}
   </div>
 </div>
 
+<!-- tanggal contoh satu sumber -->
+<script>
+(function(){
+  "use strict";
+  /* Satu satunya sumber tanggal contoh: 45 hari dari hari ini.
+     Hero, katalog, demo, editor contoh, pratinjau, dan ringkasan
+     pembayaran semuanya mengambil dari sini, jadi tanggalnya
+     selalu sama persis di semua tempat. Dihitung dari tanggal
+     setempat, bukan UTC, supaya tidak bergeser sehari. */
+  var HARI=["Minggu","Senin","Selasa","Rabu","Kamis","Jumat","Sabtu"];
+  var BULAN=["Januari","Februari","Maret","April","Mei","Juni","Juli",
+    "Agustus","September","Oktober","November","Desember"];
+  var t=new Date();
+  t.setDate(t.getDate()+45);
+  function pad(n){ return (n<10?"0":"")+n; }
+  var iso=t.getFullYear()+"-"+pad(t.getMonth()+1)+"-"+pad(t.getDate());
+  var singkat=t.getDate()+" "+BULAN[t.getMonth()]+" "+t.getFullYear();
+  window.TepianKasihTanggalContoh={
+    iso:iso,
+    singkat:singkat,
+    panjang:HARI[t.getDay()]+", "+singkat,
+    katalog:singkat.toUpperCase(),
+    angka:pad(t.getDate())+" · "+pad(t.getMonth()+1)+" · "+t.getFullYear(),
+    target:new Date(t.getFullYear(),t.getMonth(),t.getDate(),8,0,0,0)
+  };
+})();
+</script>
+
 <!-- mode tes -->
 <script>
 (function(){
@@ -8600,9 +8661,13 @@ header.v2-header{scroll-margin-top:0}
       coverLabel: "Undangan pernikahan",
       guestGreeting: "Kepada Yth. Bapak/Ibu/Saudara/i",
       openButtonText: "Buka Undangan",
-      akadTitle: "Akad Nikah", akadDate: tanggalHari(45), akadTime: "08:00",
+      akadTitle: "Akad Nikah",
+      akadDate: (window.TepianKasihTanggalContoh||{}).iso||tanggalHari(45),
+      akadTime: "08:00",
       akadVenue: "Gedung Contoh", akadCity: "Pontianak",
-      resepsiTitle: "Resepsi", resepsiDate: tanggalHari(45),
+      resepsiTitle: "Resepsi",
+      resepsiDate: (window.TepianKasihTanggalContoh||{}).iso||tanggalHari(45),
+      tanggalContoh: (window.TepianKasihTanggalContoh||{}).iso||tanggalHari(45),
       resepsiTime: "11:00", resepsiEnd: "13:00",
       resepsiVenue: "Gedung Contoh", resepsiCity: "Pontianak",
       mapUrl: "", eventNote: "",
@@ -8928,6 +8993,25 @@ header.v2-header{scroll-margin-top:0}
               c.akadDate = sehat.content.akadDate;
             if(!/^\d{4}-\d{2}-\d{2}$/.test(String(c.resepsiDate || "")))
               c.resepsiDate = sehat.content.resepsiDate;
+            /* Tanggal contoh yang tersimpan dari hari sebelumnya
+               disegarkan ke tanggal contoh hari ini, supaya editor
+               contoh selalu sama dengan hero, katalog, dan demo.
+               Tanggal yang sudah diubah sendiri dari tanggal
+               contohnya tidak disentuh. Data lama tanpa penanda
+               dianggap masih tanggal contoh bila akad dan resepsi
+               masih sama persis seperti bawaan contoh. */
+            var masihContoh = c.tanggalContoh
+              ? c.akadDate === c.tanggalContoh
+              : c.akadDate === c.resepsiDate;
+            if(masihContoh){
+              c.akadDate = sehat.content.akadDate;
+              c.resepsiDate = sehat.content.resepsiDate;
+              c.tanggalContoh = sehat.content.tanggalContoh ||
+                sehat.content.akadDate;
+            }else if(!c.tanggalContoh){
+              c.tanggalContoh = sehat.content.tanggalContoh ||
+                sehat.content.akadDate;
+            }
             if(!/^\d{2}:\d{2}$/.test(String(c.akadTime || "")))
               c.akadTime = sehat.content.akadTime;
             if(!/^\d{2}:\d{2}$/.test(String(c.resepsiTime || "")))
@@ -10770,11 +10854,9 @@ header.v2-header{scroll-margin-top:0}
      template, bukan akun dan tidak pernah masuk dashboard user. */
   function exampleDraft(templateId){
     var tpl=templateById(templateId);
-    /* Tanggal demo sama persis dengan tanggal contoh di editor:
-       45 hari dari hari ini, dihitung dengan cara yang sama. */
-    var tglContoh=new Date();
-    tglContoh.setDate(tglContoh.getDate()+45);
-    var tanggalContoh=tglContoh.toISOString().slice(0,10);
+    /* Tanggal demo dari satu sumber tanggal contoh yang sama
+       dengan hero, katalog, dan editor contoh. */
+    var tanggalContoh=(window.TepianKasihTanggalContoh||{}).iso||"";
     var base=blankDraft();
     base.templateId=tpl.id; base.package=tpl.package; base.colors=clone(tpl.colors);
     base.content=baseContent({bride:"Aisyah Putri",groom:"Rizky Pratama",
@@ -12307,24 +12389,24 @@ header.v2-header{scroll-margin-top:0}
     if(!input||!out)return;
     input.addEventListener("input",function(){out.textContent=input.value.trim()||fallback;});
   }
-  /* Tanggal contoh landing, demo, dan editor satu sumber:
-     45 hari dari hari ini, dihitung dengan cara yang sama
-     seperti data contoh editor. */
-  var tglContoh=new Date();
-  tglContoh.setDate(tglContoh.getDate()+45);
-  var isoContoh=tglContoh.toISOString().slice(0,10).split("-");
-  var tglObj=new Date(+isoContoh[0],+isoContoh[1]-1,+isoContoh[2]);
-  var HARI_C=["Minggu","Senin","Selasa","Rabu","Kamis","Jumat","Sabtu"];
-  var BULAN_C=["Januari","Februari","Maret","April","Mei","Juni","Juli",
-    "Agustus","September","Oktober","November","Desember"];
-  var tglSingkat=isoContoh[2].replace(/^0/,"")+" "+BULAN_C[tglObj.getMonth()]+" "+isoContoh[0];
+  /* Tanggal contoh landing, katalog, demo, dan editor satu
+     sumber dari TepianKasihTanggalContoh. Semua tempat yang
+     menampilkan tanggal contoh diisi dari sini, termasuk
+     ringkasan pembayaran dan sampul tamu awal, jadi tidak ada
+     tanggal contoh lama yang tertinggal di mana pun. */
+  var tglContoh=window.TepianKasihTanggalContoh||{};
+  var tglSingkat=tglContoh.singkat||"";
   var heroTgl=document.getElementById("heroTanggal");
-  if(heroTgl) heroTgl.textContent=HARI_C[tglObj.getDay()]+", "+tglSingkat;
+  if(heroTgl&&tglContoh.panjang) heroTgl.textContent=tglContoh.panjang;
   document.querySelectorAll(".v2-template-date").forEach(function(el){
-    el.textContent=tglSingkat.toUpperCase();
+    if(tglContoh.katalog) el.textContent=tglContoh.katalog;
   });
   var heroSingkat=document.getElementById("heroTanggalSingkat");
-  if(heroSingkat) heroSingkat.textContent=isoContoh[2]+" · "+isoContoh[1]+" · "+isoContoh[0];
+  if(heroSingkat&&tglContoh.angka) heroSingkat.textContent=tglContoh.angka;
+  var payTgl=document.getElementById("udPayDate");
+  if(payTgl&&tglSingkat) payTgl.textContent=tglSingkat;
+  var guestTgl=document.getElementById("guestDate");
+  if(guestTgl&&tglContoh.panjang) guestTgl.textContent=tglContoh.panjang;
   var edTgl=document.getElementById("edTanggal");
   if(edTgl) edTgl.value=tglSingkat;
   var edTampil=document.getElementById("edTanggalTampil");
@@ -12439,17 +12521,13 @@ header.v2-header{scroll-margin-top:0}
   var inv = document.getElementById("inv");
   var currentTpl = 3, lastFocus = null, cdTimer = null;
 
-  /* tanggal peraga yang sama dengan demo dan editor contoh:
-     45 hari dari hari ini pukul 08.00 */
-  var tglTarget=new Date();
-  tglTarget.setDate(tglTarget.getDate()+45);
-  var isoTarget=tglTarget.toISOString().slice(0,10).split("-");
-  var target = new Date(+isoTarget[0],+isoTarget[1]-1,+isoTarget[2],8,0,0,0);
-  var HARI=["Minggu","Senin","Selasa","Rabu","Kamis","Jumat","Sabtu"];
-  var BULAN=["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
-  var tglPanjang = HARI[target.getDay()]+", "+target.getDate()+" "+BULAN[target.getMonth()]+" "+target.getFullYear();
+  /* tanggal peraga dari satu sumber tanggal contoh yang sama
+     dengan hero, katalog, demo, dan editor contoh */
+  var tglContohInv=window.TepianKasihTanggalContoh||{};
+  var target = tglContohInv.target||new Date();
+  var tglPanjang = tglContohInv.panjang||"";
   document.getElementById("invDate").textContent =
-    (HARI[target.getDay()]+" · "+target.getDate()+" "+BULAN[target.getMonth()]+" "+target.getFullYear()).toUpperCase();
+    (tglPanjang.replace(", "," · ")).toUpperCase();
   document.getElementById("invAkad").textContent = tglPanjang+" · 08.00 WIB";
   document.getElementById("invResepsi").textContent = tglPanjang+" · 11.00 sampai 13.00 WIB";
   function tickCountdown(){
