@@ -3854,11 +3854,11 @@ font-size:12px;font-weight:800;letter-spacing:.04em}
 
 /* menu admin tambah template manual */
 .tpl-fitur-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
-.tpl-fitur-pilih{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border:1.5px solid var(--line);border-radius:14px;background:#fffdf6;cursor:pointer}
+.tpl-fitur-pilih{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border:1.5px solid var(--line);border-radius:14px;background:#fffdf6;color:#20261f;cursor:pointer}
 .tpl-fitur-pilih input{margin-top:3px;flex:none}
 .tpl-fitur-pilih b{display:block}
 .tpl-fitur-pilih small{color:var(--muted);line-height:1.45}
-.tpl-peringatan{margin-top:16px;padding:14px 16px;border:1.5px solid #d9a05b;border-radius:14px;background:#fff8ec;line-height:1.6}
+.tpl-peringatan{margin-top:16px;padding:14px 16px;border:1.5px solid #d9a05b;border-radius:14px;background:#fff8ec;color:#3d2f16;line-height:1.6}
 .tpl-peringatan b{display:block;margin-bottom:4px}
 .tpl-pratinjau-grid{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:20px;align-items:start;margin-top:12px}
 .tpl-pratinjau-cover{border-radius:20px;padding:34px 24px;text-align:center;border:1px solid var(--line)}
@@ -3867,22 +3867,33 @@ font-size:12px;font-weight:800;letter-spacing:.04em}
 .tpl-pratinjau-cover .tpl-orn{width:54px;height:54px;margin:8px auto}
 .tpl-pratinjau-cover .tpl-orn svg{width:100%;height:100%}
 .tpl-menu-edit{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}
-.tpl-menu-edit li{padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:#fffdf6;line-height:1.5}
-.tpl-tambahan-item{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:16px;border:1px solid var(--line);border-radius:16px;background:#fffdf6;margin-top:12px}
+.tpl-menu-edit li{padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:#fffdf6;color:#20261f;line-height:1.5}
+.tpl-tambahan-item{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:16px;border:1px solid var(--line);border-radius:16px;background:#fffdf6;color:#20261f;margin-top:12px}
 .tpl-tambahan-item p{margin:4px 0 0;color:var(--muted);line-height:1.55}
-.tpl-unggah{margin:18px 0 22px;padding:18px;border:1.5px dashed #b9924c;border-radius:18px;background:#fffaf0}
+.tpl-unggah{margin:18px 0 22px;padding:18px;border:1.5px dashed #b9924c;border-radius:18px;background:#fffaf0;color:#20261f}
 .tpl-unggah h4{margin:0 0 6px;font-size:1.08rem}
 .tpl-unggah p{margin:0;color:var(--muted);line-height:1.6}
 .tpl-unggah-aksi{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
 .tpl-unggah-aksi input[type=file]{max-width:100%}
 .tpl-unggah-aksi a.mini-btn{flex:0 1 auto;white-space:normal;text-align:center}
 .tpl-file-status{margin-top:12px;font-weight:700;line-height:1.55}
-.tpl-panduan{margin-top:14px;padding:13px 16px;border:1px solid var(--line);border-radius:14px;background:#fffdf6}
+.tpl-panduan{margin-top:14px;padding:13px 16px;border:1px solid var(--line);border-radius:14px;background:#fffdf6;color:#20261f}
 .tpl-panduan summary{cursor:pointer;font-weight:700;line-height:1.5}
 .tpl-panduan ol{margin:10px 0 2px;padding-left:22px;color:var(--muted);line-height:1.65}
 .tpl-panduan li+li{margin-top:6px}
 .tpl-error-list{margin:10px 0 0;padding-left:22px;line-height:1.65;overflow-wrap:anywhere}
 .tpl-peringatan{overflow-wrap:anywhere}
+/* Mode gelap admin template: kotak peringatan dan permukaan krem
+   di sekitarnya jadi gelap supaya teksnya tetap terbaca. */
+@media (prefers-color-scheme:dark){
+  .tpl-peringatan{background:rgba(217,160,91,.15);border-color:#d9a05b;color:#f5e7c8}
+  .tpl-peringatan b{color:#eec27f}
+  .tpl-unggah,.tpl-panduan,.tpl-fitur-pilih,.tpl-menu-edit li,
+  .tpl-tambahan-item{background:var(--krem2);color:var(--ink)}
+  .tpl-unggah p,.tpl-panduan ol,.tpl-fitur-pilih small,
+  .tpl-tambahan-item p{color:var(--muted)}
+  .tpl-file-status{color:var(--ink)}
+}
 .tpl-error-list li+li{margin-top:5px}
 .tpl-demo-frame,.guest-demo-frame{display:block;width:100%;border:0;background:#fffdf6}
 .tpl-demo-frame{height:min(68dvh,640px);border:1px solid var(--line);border-radius:20px}
@@ -7546,14 +7557,14 @@ header.v2-header{scroll-margin-top:0}
         <div class="pantau-head">
           <div>
             <h3>Tambah template dari file</h3>
-            <p>Unggah file template yang sudah ada tag fiturnya. Web membaca nama, paket, tag, penanda bagian isi, gambar, dan lagu dari file itu, lalu memeriksa yang kurang atau salah sebelum disimpan. Setelah lulus, template muncul di katalog, demonya bisa dibuka user dari landing page, dan menu edit user menyesuaikan sendiri, misalnya template yang kisahnya berfoto langsung ada tambahkan foto di bagian Kisah.</p>
+            <p>Unggah file template yang sudah ada tag fiturnya. Web memeriksa isinya, lalu template masuk katalog dan menu edit user menyesuaikan sendiri.</p>
             <p class="sub" id="templateAdminModeNote" role="status"></p>
           </div>
         </div>
         <form id="templateTambahForm" novalidate>
           <section class="tpl-unggah" aria-labelledby="tplUnggahJudul">
             <h4 id="tplUnggahJudul">Unggah file template</h4>
-            <p>Buat templatenya sampai fiks dulu. Setelah itu pisahkan gambar, elemen, dan lagunya, unggah ke Cloudinary, lalu ganti gambar dan lagu di file template dengan link Cloudinary. Terakhir beri tag fitur dan penanda bagian isi, baru unggah filenya di sini. Kalau ada yang salah, web menunjukkan baris dan bagian yang harus diperbaiki.</p>
+            <p>Gambar dan lagu di file harus sudah berupa link Cloudinary. Kalau ada yang salah, web menunjukkan barisnya.</p>
             <div class="tpl-unggah-aksi">
               <label for="tplFile"><b>Pilih file template (.html)</b></label>
               <input id="tplFile" type="file" accept=".html,.htm,text/html" aria-label="Pilih file template HTML">
@@ -7564,17 +7575,15 @@ header.v2-header{scroll-margin-top:0}
             <details class="tpl-panduan">
               <summary>Panduan format file template</summary>
               <ol>
-                <li>Buat template dan demonya sampai fiks dulu, pakai template yang sudah ada juga boleh.</li>
-                <li>Pisahkan gambar sampul, elemen, foto contoh, dan lagunya dari file, lalu unggah ke Cloudinary.</li>
-                <li>Ganti semua gambar dan lagu di file dengan link Cloudinary yang diawali https://res.cloudinary.com/. Gambar yang diterima cuma PNG, JPG, dan WebP, jadi link gambar harus berakhir .jpg, .jpeg, .png, atau .webp. Format SVG ditolak.</li>
-                <li>Di awal file beri keterangan tepiankasih-template berisi nama, paket, keterangan, warna-utama, warna-aksen, warna-latar, ornamen, gaya-huruf, gambar-sampul, gambar-elemen, lagu, judul-lagu, dan tag-fitur. Sesuaikan tag-fitur dengan bagian yang benar benar ada.</li>
-                <li>Beri penanda bagian dengan data-bagian, misalnya sampul, mempelai, acara, kisah, galeri, amplop, kabar-kehadiran, dan penutup. Beri penanda isi dengan data-isi, misalnya nama-wanita, nama-pria, tanggal-acara, nama-tamu, foto-sampul, foto-mempelai, foto-kisah, dan foto-penutup.</li>
-                <li>File tidak boleh berisi script, iframe, form, perintah klik, pengalihan halaman, atau file luar selain link gambar dan lagu Cloudinary. Isi file tidak dijalankan sebagai kode, demo tampil di bingkai terpisah tanpa izin menjalankan kode.</li>
-                <li>Unggah filenya di sini. Kalau ada yang salah, web menunjukkan baris dan bagian yang harus diperbaiki. Tulisan GANTI_LINK_CLOUDINARY di file contoh dan template Bunga Putih wajib diganti link Cloudinary asli dulu sebelum file lulus.</li>
-                <li>Kalau lulus, periksa pratinjau demo, lalu simpan. Template muncul di katalog, demonya bisa dibuka user dari landing page, Pilih Template dan menu edit user menyesuaikan sendiri dari tagnya.</li>
+                <li>Selesaikan template dan demonya dulu.</li>
+                <li>Unggah gambar dan lagunya ke Cloudinary, lalu ganti di file dengan link https://res.cloudinary.com/. Gambar cuma PNG, JPG, atau WebP. SVG ditolak.</li>
+                <li>Di awal file beri keterangan tepiankasih-template: nama, paket, keterangan, warna, ornamen, gaya-huruf, gambar, lagu, dan tag-fitur sesuai isi template.</li>
+                <li>Beri penanda data-bagian dan data-isi pada tiap bagian, misalnya sampul, mempelai, acara, kisah, galeri, amplop, dan penutup.</li>
+                <li>File tidak boleh berisi script, iframe, form, atau file luar selain link Cloudinary. Tulisan GANTI_LINK_CLOUDINARY wajib diganti link asli.</li>
+                <li>Unggah filenya di sini, periksa pratinjaunya, lalu simpan.</li>
               </ol>
             </details>
-            <p class="tpl-file-status" id="tplFileStatus" role="status">Belum ada file yang dipilih. Form manual di bawah tetap bisa dipakai kalau belum punya file.</p>
+            <p class="tpl-file-status" id="tplFileStatus" role="status">Belum ada file dipilih. Form manual di bawah juga bisa dipakai.</p>
             <div id="tplFileHasil" role="status"></div>
           </section>
           <div class="atur-grid">
@@ -7634,24 +7643,24 @@ header.v2-header{scroll-margin-top:0}
           </div>
           <fieldset class="ud-fieldset" style="margin-top:18px">
             <legend>Fitur yang ada di template ini</legend>
-            <p class="sub">Centang yang memang ada. Yang tidak dicentang tidak tampil di menu edit user.</p>
+            <p class="sub">Centang yang memang ada di template ini.</p>
             <div class="tpl-fitur-grid" id="tplFiturGrid"></div>
           </fieldset>
           <div class="field full" style="margin-top:16px">
             <label for="tplIsi">Atau tempel isi template beserta keterangan fiturnya</label>
-            <textarea id="tplIsi" rows="6" placeholder="Tempel isi template di sini. Keterangan fiturnya ditulis seperti contoh di bawah ini, web yang membacanya."></textarea>
-            <p class="atur-hint">Contoh keterangan di dalam template: &lt;!-- tag-fitur: sampul-foto, foto-mempelai, kisah, kisah-foto, galeri, lagu, unggah-lagu, amplop, qris, kabar-kehadiran, ucapan, hitung-mundur, peta, dress-code --&gt;. Isi tempelan diperiksa sama ketatnya dengan unggah file dan tidak dijalankan sebagai kode. Tag yang salah, script, dan tulisan GANTI_LINK_CLOUDINARY ditunjukkan barisnya dan mengunci tombol Simpan sampai diperbaiki.</p>
+            <textarea id="tplIsi" rows="6" placeholder="Tempel isi template di sini, lengkap dengan keterangan tag fiturnya."></textarea>
+            <p class="atur-hint">Contoh keterangan di dalam template: &lt;!-- tag-fitur: sampul-foto, foto-mempelai, kisah, kisah-foto, galeri, lagu, unggah-lagu, amplop, qris, kabar-kehadiran, ucapan, hitung-mundur, peta, dress-code --&gt;. Yang salah ditunjukkan barisnya, dan tombol Simpan terkunci sampai diperbaiki.</p>
             <div class="oi-actions">
               <button class="mini-btn" type="button" id="tplContohBtn">Isi contoh template kisah berfoto</button>
             </div>
           </div>
           <div id="tplPeringatan" role="status"></div>
           <h4 class="atur-pratinjau-judul">Pratinjau sebelum disimpan</h4>
-          <div id="tplPratinjau"><p class="sub">Tekan Periksa dan pratinjau dulu. Di sini terlihat tampilan katalognya dan menu edit user yang akan muncul.</p></div>
+          <div id="tplPratinjau"><p class="sub">Tekan Periksa dan pratinjau dulu.</p></div>
           <div class="field full" style="margin-top:18px">
             <label for="tplPrompt">Prompt siap salin untuk jet</label>
-            <textarea id="tplPrompt" rows="9" readonly placeholder="Tekan Periksa dan pratinjau dulu. Prompt berisi nama template, paket, tag fitur yang terbaca, tag yang kurang atau salah, hasil pratinjau, dan langkah memperbaikinya akan muncul di sini, siap disalin dan dikirim ke jet."></textarea>
-            <p class="atur-hint">Kalau ada yang salah, salin prompt ini lalu kirim ke jet. Isinya hanya keterangan template ini, tanpa kata sandi, kunci, atau data user.</p>
+            <textarea id="tplPrompt" rows="9" readonly placeholder="Prompt untuk jet muncul di sini setelah diperiksa."></textarea>
+            <p class="atur-hint">Kalau ada yang salah, salin prompt ini dan kirim ke jet.</p>
             <div class="oi-actions">
               <button class="btn ghost" type="button" id="tplSalinPromptBtn" disabled>Salin prompt</button>
               <span class="admin-status" id="tplPromptStatus" role="status"></span>
@@ -7665,7 +7674,7 @@ header.v2-header{scroll-margin-top:0}
           </div>
         </form>
         <h4 style="margin:26px 0 10px">Template tambahan yang sudah masuk</h4>
-        <p class="sub">Template bawaan web tidak diubah dari sini. Template tambahan bisa diubah, dinonaktifkan supaya tidak bisa dipilih user baru, atau dihapus.</p>
+        <p class="sub">Template tambahan bisa diubah, dinonaktifkan, atau dihapus dari sini.</p>
         <div class="admin-list" id="tplTambahanList"></div>
       </div>
       </div>
@@ -20713,7 +20722,7 @@ window.TkInit.admin = function(){
     var status=elTpl("tplFileStatus"),hasil=elTpl("tplFileHasil");
     if(!status||!hasil) return;
     if(!tplNamaFile){
-      status.textContent="Belum ada file yang dipilih. Form manual di bawah tetap bisa dipakai kalau belum punya file.";
+      status.textContent="Belum ada file dipilih. Form manual di bawah juga bisa dipakai.";
       hasil.innerHTML="";
       return;
     }
@@ -20728,12 +20737,12 @@ window.TkInit.admin = function(){
     var raw=tplDariFile||{};
     var jumlahGambar=(raw.aset||[]).filter(function(a){ return a.jenis==="gambar"; }).length;
     var jumlahLagu=(raw.aset||[]).filter(function(a){ return a.jenis==="lagu"; }).length;
-    status.textContent="File "+tplNamaFile+" lulus pemeriksaan. Nama, paket, tag, gambar, dan lagu sudah terbaca. Periksa pratinjau demo di bawah, lalu simpan template.";
+    status.textContent="File "+tplNamaFile+" lulus pemeriksaan. Periksa pratinjau di bawah, lalu simpan.";
     hasil.innerHTML='<div class="tpl-peringatan"><b>File siap disimpan</b><div>'+
       esc(raw.name||"Template")+" · Paket "+esc(raw.package||"")+" · "+
       (raw.fitur?raw.fitur.length:0)+" tag fitur terbaca · "+
       jumlahGambar+" gambar Cloudinary"+(jumlahLagu?" · "+jumlahLagu+" lagu Cloudinary":"")+
-      ". Demo file tampil di pratinjau dan nanti bisa dibuka user dari katalog.</div></div>";
+      ".</div></div>";
   }
   function isiFormDariFile(raw){
     if(raw.name) elTpl("tplNama").value=raw.name;
@@ -21335,8 +21344,8 @@ window.TkInit.admin = function(){
     if(!elTpl("templateTambahForm")) return;
     bangunPilihanFiturAdmin();
     elTpl("templateAdminModeNote").textContent=TK.modeTes
-      ?"Mode tes: template tambahan tersimpan lokal sebagai data contoh di perangkat ini dan tidak menyentuh database asli."
-      :"Menu ini hanya untuk admin. Di preview ini template dari file tersimpan di perangkat admin dan langsung tersinkron ke katalog, demo, Pilih Template, dan menu edit di web ini. Supaya tampil ke semua pengunjung di web asli, tabel template di database perlu disiapkan dan disambungkan dulu.";
+      ?"Mode tes: template tersimpan di perangkat ini saja."
+      :"Template tersimpan di perangkat admin. Supaya tampil ke semua pengunjung, sambungan database template perlu disiapkan dulu.";
     hintPaketAdmin();
     renderTemplateTambahanAdmin();
     elTpl("tplPaket").addEventListener("change",function(){
