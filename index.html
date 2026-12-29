@@ -5072,6 +5072,55 @@ header.v2-header{scroll-margin-top:0}
 .template-delima-emas .guest-body,#udPreviewScreen.template-delima-emas .ud-screen-body{background-image:linear-gradient(rgba(251,243,230,.96),rgba(251,243,230,.96)),var(--tkbg-delima-bunga-sudut-webp);background-size:cover}
 .template-anggrek-emas .guest-body,#udPreviewScreen.template-anggrek-emas .ud-screen-body{background-image:linear-gradient(rgba(248,244,236,.96),rgba(248,244,236,.96)),var(--tkbg-anggrek-sudut-webp);background-size:cover}
 .template-pendopo-taman .guest-body,#udPreviewScreen.template-pendopo-taman .ud-screen-body{background-image:linear-gradient(rgba(248,243,231,.96),rgba(248,243,231,.96)),var(--tkbg-pendopo-taman-webp);background-size:cover}
+/* Tombol ringkas di HP: tinggi wajar, teks pendek, sejajar rapi.
+   Status panjang tampil sebagai teks, bukan isi tombol, supaya
+   tidak ada kotak raksasa atau oval kosong di sebelahnya. */
+.ud-pay-state{flex:1 1 100%;margin:0;font-weight:800;color:var(--zamrud);line-height:1.45}
+@media (prefers-color-scheme:dark){.ud-pay-state{color:#e7d6ae}}
+@media (max-width:760px){
+  .btn,.mini-btn,.v2-btn,.feat-btn,.filter,.sc-open,.inv-btn,
+  .ud-template-category-btn,.pantau-filter button,.ud-kabar-filter .mini-btn,
+  #dashboardUser.dashboard-user-v2 .btn,.mitra-page .btn,.login-v2 .btn,
+  .ud-wizard-nav .btn,.ud-next .btn,.plan .btn,.admin-gate .btn,
+  .mitra-gate-submit,#mitraGate .mitra-gate-submit,.tk-hasil-actions .btn,
+  .ud-template-choice-actions .btn,.guest-rsvp .btn{
+    min-height:44px;padding:9px 14px;font-size:.92rem;line-height:1.25;
+    border-radius:12px;text-align:center;white-space:normal}
+  .mini-btn.kecil,.v2-btn-sm{min-height:40px;padding:7px 11px;font-size:.86rem;border-radius:10px}
+  .ud-actions,.ud-tools-row,.oi-actions,.pantau-actions,.tpl-unggah-aksi,
+  .mitra-saldo-actions,.mitra-cair-aksi,.ud-final-actions,.tk-popup-actions,
+  .lupa-aksi,.hero-cta,.tpl-actions,.preview-foot,.ud-link-actions,
+  .guest-rsvp-actions,.ud-live-preview-actions,.mitra-gate-cepat{
+    display:flex;flex-wrap:wrap;gap:8px;align-items:stretch}
+  .ud-actions>.btn,.ud-actions>.mini-btn,.ud-tools-row>.btn,.ud-tools-row>.mini-btn,
+  .oi-actions>.btn,.oi-actions>.mini-btn,.pantau-actions>.mini-btn,
+  .mitra-saldo-actions>.btn,.mitra-cair-aksi>.btn,.ud-final-actions>.btn,
+  .tk-popup-actions>.btn,.lupa-aksi>.btn,.hero-cta>.btn,.tpl-actions>.btn,
+  .preview-foot>.btn,.ud-link-actions>.mini-btn,.guest-rsvp-actions>.feat-btn,
+  .mitra-gate-cepat>.btn,.login-card form .ud-actions>.btn,
+  .login-v2 .lupa-aksi>.btn{flex:1 1 132px;min-width:0;width:auto}
+  .tpl-unggah-aksi>label,.tpl-unggah-aksi>input[type=file]{flex:1 1 100%}
+  .tpl-unggah-aksi>a.mini-btn{flex:1 1 132px;min-width:0}
+  .ud-live-preview-actions>.mini-btn{flex:1 1 auto}
+  .pantau-filter,.ud-kabar-filter,.ud-template-categories{
+    display:flex;flex-wrap:wrap;gap:6px}
+  .pantau-filter button,.ud-kabar-filter .mini-btn,.ud-template-category-btn{
+    flex:1 1 30%;min-width:0;padding-inline:8px}
+  .v2-template-actions{grid-template-columns:1fr 1fr;gap:8px}
+  .ud-wizard-nav{padding:12px;gap:8px}
+  .ud-wizard-nav .btn{flex:1 1 120px;padding-inline:14px}
+  .ud-menu button,.mitra-menu button{min-height:52px;border-radius:14px}
+  .ud-menu button svg,.mitra-menu button svg{width:20px;height:20px}
+  .admin-menu{border-radius:16px;padding:5px;gap:2px}
+  .admin-menu button{min-height:48px;padding:8px 0;font-size:.66rem;letter-spacing:-.02em;border-radius:11px}
+  .pantau-head .mini-btn,.mitra-card-head .mini-btn{width:auto;flex:1 1 160px}
+  .ud-preview-fab{min-height:46px;padding:10px 16px;border-radius:12px}
+  .nav .btn,.v2-nav-actions .v2-btn{min-height:42px;padding:8px 14px}
+  .v2-wa-float{min-height:44px;padding:9px 14px;font-size:.9rem;border-radius:12px}
+  .v2-wa-float svg{width:19px;height:19px}
+  .mitra-page .mitra-saldo-actions>.btn,.mitra-page .ud-tools-row>.btn{
+    flex:1 1 132px;min-width:0}
+}
 </style>
 </head>
 <body data-page="landing" class="landing-v2">
@@ -5104,7 +5153,7 @@ header.v2-header{scroll-margin-top:0}
     <div>
       <h1>Undangan yang terasa seperti <em>pulang ke tepian.</em></h1>
       <p class="v2-lead">TepianKasih membuat undangan pernikahan digital yang bisa diubah sendiri kapan saja. Lengkap dengan Link Khusus nama tamu, Kabar Kehadiran, dan galeri foto. Tamu membuka, langsung merasa disambut.</p>
-      <div class="v2-hero-cta"><a class="v2-btn v2-btn-brand" href="#daftar">Mulai Buat Undangan</a><a class="v2-btn v2-btn-ghost" href="#katalog-template">Lihat Template</a></div>
+      <div class="v2-hero-cta"><a class="v2-btn v2-btn-brand" href="#daftar">Buat Undangan</a><a class="v2-btn v2-btn-ghost" href="#katalog-template">Lihat Template</a></div>
       <p class="v2-hero-note">Mulai Rp49.000 · Tanpa perlu paham teknis · Dibantu sampai undangan siap dibagikan</p>
       <ul class="v2-hero-points">
         <li><span class="v2-tick">✓</span> Link Khusus nama tamu di paket Perak dan Emas</li>
@@ -5168,7 +5217,7 @@ header.v2-header{scroll-margin-top:0}
           <ul class="v2-template-features"><li>Link undangan polosan setelah pembayaran lunas</li><li>Hingga 8 foto galeri</li><li>Kisah berfoto, lagu bisa diunggah, amplop digital dan QRIS</li></ul>
           <div class="v2-template-actions">
             <a class="v2-btn v2-btn-ghost" href="#demo?template=zamrud-bunga-kecil" aria-label="Coba template Zamrud Bunga Kecil paket Perunggu">Coba Template</a>
-            <a class="v2-btn v2-btn-brand" href="#dashboard?pilih=zamrud-bunga-kecil" aria-label="Pilih template Zamrud Bunga Kecil paket Perunggu">Pilih Template Ini</a>
+            <a class="v2-btn v2-btn-brand" href="#dashboard?pilih=zamrud-bunga-kecil" aria-label="Pilih template Zamrud Bunga Kecil paket Perunggu">Pilih template</a>
           </div>
         </div>
       </article>
@@ -5189,7 +5238,7 @@ header.v2-header{scroll-margin-top:0}
           <ul class="v2-template-features"><li>Link undangan polosan setelah pembayaran lunas</li><li>Hingga 8 foto galeri</li><li>Kisah berfoto, lagu bisa diunggah, amplop digital dan QRIS</li></ul>
           <div class="v2-template-actions">
             <a class="v2-btn v2-btn-ghost" href="#demo?template=pegunungan-kabut" aria-label="Coba template Pegunungan Kabut paket Perunggu">Coba Template</a>
-            <a class="v2-btn v2-btn-brand" href="#dashboard?pilih=pegunungan-kabut" aria-label="Pilih template Pegunungan Kabut paket Perunggu">Pilih Template Ini</a>
+            <a class="v2-btn v2-btn-brand" href="#dashboard?pilih=pegunungan-kabut" aria-label="Pilih template Pegunungan Kabut paket Perunggu">Pilih template</a>
           </div>
         </div>
       </article>
@@ -5210,7 +5259,7 @@ header.v2-header{scroll-margin-top:0}
           <ul class="v2-template-features"><li>Hingga 600 Link Khusus nama tamu</li><li>Hingga 16 foto galeri</li><li>Kisah berfoto, lagu bisa diunggah, amplop digital dan QRIS</li></ul>
           <div class="v2-template-actions">
             <a class="v2-btn v2-btn-ghost" href="#demo?template=bunga-putih" aria-label="Coba template Bunga Putih paket Perak">Coba Template</a>
-            <a class="v2-btn v2-btn-brand" href="#dashboard?pilih=bunga-putih" aria-label="Pilih template Bunga Putih paket Perak">Pilih Template Ini</a>
+            <a class="v2-btn v2-btn-brand" href="#dashboard?pilih=bunga-putih" aria-label="Pilih template Bunga Putih paket Perak">Pilih template</a>
           </div>
         </div>
       </article>
@@ -5236,7 +5285,7 @@ header.v2-header{scroll-margin-top:0}
           </ul>
           <div class="v2-template-actions">
             <a class="v2-btn v2-btn-ghost" href="#demo?template=mawar-merah-beludru" aria-label="Coba template Mawar Merah Beludru paket Perak">Coba Template</a>
-            <a class="v2-btn v2-btn-brand" href="#dashboard?pilih=mawar-merah-beludru" aria-label="Pilih template Mawar Merah Beludru paket Perak">Pilih Template Ini</a>
+            <a class="v2-btn v2-btn-brand" href="#dashboard?pilih=mawar-merah-beludru" aria-label="Pilih template Mawar Merah Beludru paket Perak">Pilih template</a>
           </div>
         </div>
       </article>
@@ -5263,7 +5312,7 @@ header.v2-header{scroll-margin-top:0}
           </ul>
           <div class="v2-template-actions">
             <a class="v2-btn v2-btn-ghost" href="#demo?template=bulan-bintang" aria-label="Coba template Bulan Bintang paket Emas">Coba Template</a>
-            <a class="v2-btn v2-btn-brand" href="#dashboard?pilih=bulan-bintang" aria-label="Pilih template Bulan Bintang paket Emas">Pilih Template Ini</a>
+            <a class="v2-btn v2-btn-brand" href="#dashboard?pilih=bulan-bintang" aria-label="Pilih template Bulan Bintang paket Emas">Pilih template</a>
           </div>
         </div>
       </article>
@@ -5294,7 +5343,7 @@ header.v2-header{scroll-margin-top:0}
           </ul>
           <div class="v2-template-actions">
             <a class="v2-btn v2-btn-ghost" href="#demo?template=sakura-pink-manis" aria-label="Coba template Sakura Pink Manis paket Emas">Coba Template</a>
-            <a class="v2-btn v2-btn-brand" href="#dashboard?pilih=sakura-pink-manis" aria-label="Pilih template Sakura Pink Manis paket Emas">Pilih Template Ini</a>
+            <a class="v2-btn v2-btn-brand" href="#dashboard?pilih=sakura-pink-manis" aria-label="Pilih template Sakura Pink Manis paket Emas">Pilih template</a>
           </div>
         </div>
       </article>
@@ -5315,7 +5364,7 @@ header.v2-header{scroll-margin-top:0}
           <ul class="v2-template-features"><li>Link undangan polosan setelah pembayaran lunas</li><li>Hingga 8 foto galeri</li><li>Kisah berfoto, lagu bisa diunggah, amplop digital dan QRIS</li></ul>
           <div class="v2-template-actions">
             <a class="v2-btn v2-btn-ghost" href="#demo?template=pantai-pasir-putih" aria-label="Coba template Pantai Pasir Putih paket Perunggu">Coba Template</a>
-            <a class="v2-btn v2-btn-brand" href="#dashboard?pilih=pantai-pasir-putih" aria-label="Pilih template Pantai Pasir Putih paket Perunggu">Pilih Template Ini</a>
+            <a class="v2-btn v2-btn-brand" href="#dashboard?pilih=pantai-pasir-putih" aria-label="Pilih template Pantai Pasir Putih paket Perunggu">Pilih template</a>
           </div>
         </div>
       </article>
@@ -5336,7 +5385,7 @@ header.v2-header{scroll-margin-top:0}
           <ul class="v2-template-features"><li>Link undangan polosan setelah pembayaran lunas</li><li>Hingga 8 foto galeri</li><li>Kisah berfoto, lagu bisa diunggah, amplop digital dan QRIS</li></ul>
           <div class="v2-template-actions">
             <a class="v2-btn v2-btn-ghost" href="#demo?template=istana-songket" aria-label="Coba template Istana Songket paket Perunggu">Coba Template</a>
-            <a class="v2-btn v2-btn-brand" href="#dashboard?pilih=istana-songket" aria-label="Pilih template Istana Songket paket Perunggu">Pilih Template Ini</a>
+            <a class="v2-btn v2-btn-brand" href="#dashboard?pilih=istana-songket" aria-label="Pilih template Istana Songket paket Perunggu">Pilih template</a>
           </div>
         </div>
       </article>
@@ -5357,7 +5406,7 @@ header.v2-header{scroll-margin-top:0}
           <ul class="v2-template-features"><li>Hingga 600 Link Khusus nama tamu</li><li>Hingga 16 foto galeri</li><li>Kisah berfoto, lagu bisa diunggah, amplop digital dan QRIS</li></ul>
           <div class="v2-template-actions">
             <a class="v2-btn v2-btn-ghost" href="#demo?template=danau-teratai" aria-label="Coba template Danau Teratai paket Perak">Coba Template</a>
-            <a class="v2-btn v2-btn-brand" href="#dashboard?pilih=danau-teratai" aria-label="Pilih template Danau Teratai paket Perak">Pilih Template Ini</a>
+            <a class="v2-btn v2-btn-brand" href="#dashboard?pilih=danau-teratai" aria-label="Pilih template Danau Teratai paket Perak">Pilih template</a>
           </div>
         </div>
       </article>
@@ -5378,7 +5427,7 @@ header.v2-header{scroll-margin-top:0}
           <ul class="v2-template-features"><li>Hingga 600 Link Khusus nama tamu</li><li>Hingga 16 foto galeri</li><li>Kisah berfoto, lagu bisa diunggah, amplop digital dan QRIS</li></ul>
           <div class="v2-template-actions">
             <a class="v2-btn v2-btn-ghost" href="#demo?template=tepian-sungai-kapuas" aria-label="Coba template Tepian Sungai Kapuas paket Perak">Coba Template</a>
-            <a class="v2-btn v2-btn-brand" href="#dashboard?pilih=tepian-sungai-kapuas" aria-label="Pilih template Tepian Sungai Kapuas paket Perak">Pilih Template Ini</a>
+            <a class="v2-btn v2-btn-brand" href="#dashboard?pilih=tepian-sungai-kapuas" aria-label="Pilih template Tepian Sungai Kapuas paket Perak">Pilih template</a>
           </div>
         </div>
       </article>
@@ -5399,7 +5448,7 @@ header.v2-header{scroll-margin-top:0}
           <ul class="v2-template-features"><li>Link Khusus nama tamu tanpa batas</li><li>Hingga 30 foto galeri</li><li>Bisa sesuaikan warna undangan, tampil tanpa watermark</li></ul>
           <div class="v2-template-actions">
             <a class="v2-btn v2-btn-ghost" href="#demo?template=delima-emas" aria-label="Coba template Delima Emas paket Emas">Coba Template</a>
-            <a class="v2-btn v2-btn-brand" href="#dashboard?pilih=delima-emas" aria-label="Pilih template Delima Emas paket Emas">Pilih Template Ini</a>
+            <a class="v2-btn v2-btn-brand" href="#dashboard?pilih=delima-emas" aria-label="Pilih template Delima Emas paket Emas">Pilih template</a>
           </div>
         </div>
       </article>
@@ -5420,7 +5469,7 @@ header.v2-header{scroll-margin-top:0}
           <ul class="v2-template-features"><li>Link Khusus nama tamu tanpa batas</li><li>Hingga 30 foto galeri</li><li>Bisa sesuaikan warna undangan, tampil tanpa watermark</li></ul>
           <div class="v2-template-actions">
             <a class="v2-btn v2-btn-ghost" href="#demo?template=anggrek-emas" aria-label="Coba template Anggrek Emas paket Emas">Coba Template</a>
-            <a class="v2-btn v2-btn-brand" href="#dashboard?pilih=anggrek-emas" aria-label="Pilih template Anggrek Emas paket Emas">Pilih Template Ini</a>
+            <a class="v2-btn v2-btn-brand" href="#dashboard?pilih=anggrek-emas" aria-label="Pilih template Anggrek Emas paket Emas">Pilih template</a>
           </div>
         </div>
       </article>
@@ -5441,13 +5490,13 @@ header.v2-header{scroll-margin-top:0}
           <ul class="v2-template-features"><li>Link Khusus nama tamu tanpa batas</li><li>Hingga 30 foto galeri</li><li>Bisa sesuaikan warna undangan, tampil tanpa watermark</li></ul>
           <div class="v2-template-actions">
             <a class="v2-btn v2-btn-ghost" href="#demo?template=pendopo-taman" aria-label="Coba template Pendopo Taman paket Emas">Coba Template</a>
-            <a class="v2-btn v2-btn-brand" href="#dashboard?pilih=pendopo-taman" aria-label="Pilih template Pendopo Taman paket Emas">Pilih Template Ini</a>
+            <a class="v2-btn v2-btn-brand" href="#dashboard?pilih=pendopo-taman" aria-label="Pilih template Pendopo Taman paket Emas">Pilih template</a>
           </div>
         </div>
       </article>
     </div>
     <div class="v2-catalog-grid" id="catalogTambahanGrid" hidden></div>
-    <div class="v2-catalog-more"><button class="v2-btn v2-btn-ghost" type="button" id="catalogMoreBtn" aria-expanded="false">Lihat Semua Template (13)</button></div>
+    <div class="v2-catalog-more"><button class="v2-btn v2-btn-ghost" type="button" id="catalogMoreBtn" aria-expanded="false">Semua Template (13)</button></div>
     <p class="v2-catalog-note">Paket mengikuti template yang dipilih. Masa aktif berlaku setelah melakukan pembayaran, jadi waktu mencoba demo, memilih template, dan mengedit tidak mengurangi masa aktif.</p>
   </div></section>
 
@@ -5573,7 +5622,7 @@ header.v2-header{scroll-margin-top:0}
         <li>Musik latar dan kisah cinta kalian</li><li>Amplop digital dan QRIS</li>
         <li>Kabar Kehadiran serta ucapan dan doa</li><li>Hitung mundur, kalender, dan peta lokasi</li>
         <li>Mode tanpa foto</li></ul>
-        <a class="v2-btn v2-btn-ghost" href="#dashboard?paket=Perunggu">Mulai dengan Perunggu</a></article>
+        <a class="v2-btn v2-btn-ghost" href="#dashboard?paket=Perunggu">Pilih Perunggu</a></article>
       <article class="v2-plan hot"><span class="v2-fav">Pilihan Favorit</span><h3>Perak</h3>
         <p class="v2-sub">Paling dipilih pasangan, lengkap tanpa berlebihan.</p>
         <div class="v2-amount">Rp99.000 <small>sekali bayar</small></div>
@@ -5582,7 +5631,7 @@ header.v2-header{scroll-margin-top:0}
         <li>Video prewedding</li><li>Daftar kado anti-dobel</li>
         <li>Rekap Kabar Kehadiran dan daftar tamu</li><li>Gelembung ucapan melayang</li>
         <li>Gulir otomatis dan konfirmasi kirim hadiah</li></ul>
-        <a class="v2-btn v2-btn-brand" href="#dashboard?paket=Perak">Mulai dengan Perak</a></article>
+        <a class="v2-btn v2-btn-brand" href="#dashboard?paket=Perak">Pilih Perak</a></article>
       <article class="v2-plan"><h3>Emas</h3><p class="v2-sub">Untuk hari yang ingin terasa paling istimewa.</p>
         <div class="v2-amount">Rp149.000 <small>sekali bayar</small></div>
         <ul><li>Masa aktif 12 bulan sejak pembayaran lunas</li><li>Hingga 30 foto galeri</li>
@@ -5590,7 +5639,7 @@ header.v2-header{scroll-margin-top:0}
         <li>Semua fitur Perak</li><li>Tautan siaran langsung acara</li>
         <li>Bisa sesuaikan warna undangan</li><li>Tampilan layar lebar terbelah</li><li>Tanpa watermark</li>
         <li>Bantuan prioritas, revisi didahulukan</li></ul>
-        <a class="v2-btn v2-btn-ghost" href="#dashboard?paket=Emas">Mulai dengan Emas</a></article>
+        <a class="v2-btn v2-btn-ghost" href="#dashboard?paket=Emas">Pilih Emas</a></article>
     </div>
     <p class="v2-plan-note">Paket selalu mengikuti kategori template yang dipilih dari katalog, di dashboard, atau dibantu admin: template Perunggu berarti paket Perunggu Rp49.000, template Perak berarti Rp99.000, dan template Emas berarti Rp149.000. Sebelum pembayaran lunas, belum ada link undangan yang dibuat.</p>
     <div class="v2-compare">
@@ -5654,7 +5703,7 @@ header.v2-header{scroll-margin-top:0}
       <details><summary>Berapa lama undangannya jadi?</summary><p>Begitu daftar dan memilih template, undangan bisa langsung kamu edit dan lihat pratinjaunya. Bila minta dibantu admin sampai jadi, waktunya mengikuti antrean dan kelengkapan data serta foto. Paket Emas mendapat prioritas.</p></details>
       <details><summary>Bagaimana cara membagikan ke tamu?</summary><p>Setelah pembayaran lunas, link undangan polosan bisa dibagikan ke semua tamu. Paket Perak dan Emas juga bisa membuat Link Khusus dengan nama tiap tamu di sampul. Sebelum lunas, belum ada link undangan yang dibuat.</p></details>
       <details><summary>Bisa revisi setelah jadi?</summary><p>Bisa, dan bisa kalian ubah sendiri langsung dari dashboard tanpa menunggu admin. Nama, tanggal, foto, musik, dan susunan acara berubah saat itu juga di pratinjau, termasuk setelah undangan dibagikan. Kalau butuh bantuan, admin tetap siap membantu.</p></details>
-      <details><summary>Foto kami belum ada, bagaimana?</summary><p>Tidak masalah. Aktifkan mode tanpa foto yang tersedia di semua paket, atau pilih template berornamen. Foto juga bisa menyusul ditambahkan kemudian.</p></details>
+      <details><summary>Foto kami belum ada, bagaimana?</summary><p>Tidak masalah. Tanpa foto yang tersedia di semua paket, atau pilih template berornamen. Foto juga bisa menyusul ditambahkan kemudian.</p></details>
       <details><summary>Bagaimana cara membayarnya?</summary><p>Kalian bisa memilih template dan mengedit dulu sampai yakin. Detail pembayaran disampaikan admin setelah template dipilih, dan link undangan baru dibuat setelah pembayaran lunas.</p></details>
       <details><summary>Berapa lama masa aktif undangannya?</summary><p>Perunggu 3 bulan, Perak 6 bulan, dan Emas 12 bulan. Hitung mundur masa aktif baru mulai berjalan setelah pembayaran ditandai lunas oleh admin, bukan saat memilih template atau mengedit isi undangan.</p></details>
     </div>
@@ -5764,7 +5813,7 @@ header.v2-header{scroll-margin-top:0}
   <div class="v2-wrap v2-closing">
     <p class="v2-quote">“Kasih yang tulus selalu menemukan jalannya pulang.”</p>
     <p>Seperti tepian yang setia menanti ombak, semoga janji kalian dijaga doa, dirangkul keluarga, dan tumbuh hangat sepanjang perjalanan.</p>
-    <a class="v2-btn v2-btn-brand" href="#daftar">Mulai Buat Undangan</a>
+    <a class="v2-btn v2-btn-brand" href="#daftar">Buat Undangan</a>
   </div>
 </main>
 
@@ -5859,7 +5908,7 @@ header.v2-header{scroll-margin-top:0}
         <button class="btn terra" type="submit" id="gantiSandiBtn">Simpan kata sandi baru</button>
       </div>
     </form>
-    <p class="login-pindah" id="kirimUlangVerifikasiRow" hidden><button class="login-lupa" type="button" id="kirimUlangVerifikasiBtn">Kirim ulang email verifikasi</button></p>
+    <p class="login-pindah" id="kirimUlangVerifikasiRow" hidden><button class="login-lupa" type="button" id="kirimUlangVerifikasiBtn">Kirim ulang email</button></p>
     <p class="login-status" id="loginStatus" role="status"></p>
     <p class="login-pindah">Belum punya akun? <a href="#daftar">Daftar di sini</a></p>
     <div class="lv2-mitra-row"><p>Kamu mitra TepianKasih?</p><a class="lv2-mitra-btn" href="#mitra"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6"/><path d="M22 11h-6"/></svg>Masuk Mitra</a></div>
@@ -5930,7 +5979,7 @@ header.v2-header{scroll-margin-top:0}
       <button class="btn ghost" type="button" id="daftarGoogleBtn"><svg class="google-g" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.9 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.9 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.3-2.3 4.3-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg>Daftar dengan Google</button>
     </div>
     <p class="login-status" id="loginStatusDaftar" role="status"></p>
-    <p class="login-pindah">Sudah punya akun? <a href="#masuk">Masuk di sini</a></p>
+    <p class="login-pindah">Sudah punya akun? <a href="#masuk">Masuk</a></p>
     <p class="login-pindah">Lupa kata sandi akun lamamu? <a href="#lupa-kata-sandi?dari=user">Pulihkan di sini</a></p>
     <p class="login-pindah">Masih kesulitan daftar? Tanya admin di <a href="https://wa.me/6281200000000" target="_blank" rel="noopener">WhatsApp 0812-0000-0000</a></p>
   </div>
@@ -6016,7 +6065,7 @@ header.v2-header{scroll-margin-top:0}
     </section>
 
     <p class="login-status" id="lupaStatus" role="status"></p>
-    <p class="login-pindah">Sudah ingat kata sandinya? <a id="lupaMasukLink" href="#masuk">Masuk di sini</a></p>
+    <p class="login-pindah">Sudah ingat kata sandinya? <a id="lupaMasukLink" href="#masuk">Masuk</a></p>
     <p class="login-pindah">Masih kesulitan? Tanya admin di <a href="https://wa.me/6281200000000" target="_blank" rel="noopener">WhatsApp 0812-0000-0000</a></p>
   </div>
 </main>
@@ -6114,7 +6163,7 @@ header.v2-header{scroll-margin-top:0}
                 </button>
               </div>
               <p class="ud-limit-note" id="udPublishNote">Bisa diterbitkan setelah pembayaran lunas.</p>
-              <div class="ud-next" aria-live="polite"><span>Langkah berikutnya</span><b id="udNextTitle">Lengkapi isi undanganmu</b><p id="udNextText">Isi nama mempelai, tanggal, dan lokasi.</p><button class="btn terra" type="button" id="udNextBtn" data-next-target="udEditCard">Edit isi undangan</button></div>
+              <div class="ud-next" aria-live="polite"><span>Langkah berikutnya</span><b id="udNextTitle">Lengkapi isi undanganmu</b><p id="udNextText">Isi nama mempelai, tanggal, dan lokasi.</p><button class="btn terra" type="button" id="udNextBtn" data-next-target="udEditCard">Edit isi</button></div>
             </div>
           </div>
         </article>
@@ -6171,8 +6220,8 @@ header.v2-header{scroll-margin-top:0}
           <p class="ud-status-text" id="udPreviewStatus" role="status"></p>
           <div class="ud-final-actions">
             <button class="btn ghost" type="button" data-final-back>Kembali edit</button>
-            <button class="btn terra" type="button" data-final-save>Simpan isi undangan</button>
-            <button class="btn" type="button" data-final-pay>Selesai, lanjut ke pembayaran</button>
+            <button class="btn terra" type="button" data-final-save>Simpan</button>
+            <button class="btn" type="button" data-final-pay>Lanjut bayar</button>
           </div>
           </div>
         </article>
@@ -6199,11 +6248,11 @@ header.v2-header{scroll-margin-top:0}
           </section>
           <section class="ud-template-group" aria-label="Kategori Perak">
             <div class="ud-template-group-head"><h4>Kategori Perak</h4><span>Rp99.000 · masa aktif 6 bulan · 4 template</span></div>
-            <p><a href="#demo?template=bunga-putih&amp;dari=pilih-template">Lihat demo Bunga Putih</a> · <a href="#demo?template=danau-teratai&amp;dari=pilih-template">Lihat demo Danau Teratai</a> · <a href="#demo?template=tepian-sungai-kapuas&amp;dari=pilih-template">Lihat demo Tepian Sungai Kapuas</a> · <a href="#demo?template=mawar-merah-beludru&amp;dari=pilih-template">Lihat demo Mawar Merah Beludru</a></p>
+            <p><a href="#demo?template=bunga-putih&amp;dari=pilih-template">Demo Bunga Putih</a> · <a href="#demo?template=danau-teratai&amp;dari=pilih-template">Demo Danau Teratai</a> · <a href="#demo?template=tepian-sungai-kapuas&amp;dari=pilih-template">Demo Tepian Sungai Kapuas</a> · <a href="#demo?template=mawar-merah-beludru&amp;dari=pilih-template">Demo Mawar Merah Beludru</a></p>
           </section>
           <section class="ud-template-group" aria-label="Kategori Emas">
             <div class="ud-template-group-head"><h4>Kategori Emas</h4><span>Rp149.000 · masa aktif 12 bulan · 5 template</span></div>
-            <p><a href="#demo?template=delima-emas&amp;dari=pilih-template">Lihat demo Delima Emas</a> · <a href="#demo?template=anggrek-emas&amp;dari=pilih-template">Lihat demo Anggrek Emas</a> · <a href="#demo?template=pendopo-taman&amp;dari=pilih-template">Lihat demo Pendopo Taman</a> · <a href="#demo?template=bulan-bintang&amp;dari=pilih-template">Lihat demo Bulan Bintang</a> · <a href="#demo?template=sakura-pink-manis&amp;dari=pilih-template">Lihat demo Sakura Pink Manis</a></p>
+            <p><a href="#demo?template=delima-emas&amp;dari=pilih-template">Demo Delima Emas</a> · <a href="#demo?template=anggrek-emas&amp;dari=pilih-template">Demo Anggrek Emas</a> · <a href="#demo?template=pendopo-taman&amp;dari=pilih-template">Demo Pendopo Taman</a> · <a href="#demo?template=bulan-bintang&amp;dari=pilih-template">Demo Bulan Bintang</a> · <a href="#demo?template=sakura-pink-manis&amp;dari=pilih-template">Demo Sakura Pink Manis</a></p>
           </section>
         </div>
         <div class="ud-lock-note" id="udTemplateLock" hidden></div>
@@ -6219,7 +6268,7 @@ header.v2-header{scroll-margin-top:0}
         <div class="ud-main-grid" id="udEditGrid">
           <div class="ud-edit-stack">
           <article class="ud-card" id="udEditCard">
-            <h3>Edit isi undangan</h3>
+            <h3>Edit isi</h3>
             <p class="ud-saved-note" id="udSavedNote" role="status">Tersimpan otomatis.</p>
             <p class="ud-missing-note" id="udMissingNote" role="status"></p>
             <form id="udContentForm">
@@ -6539,7 +6588,7 @@ header.v2-header{scroll-margin-top:0}
                 <div class="hint">Format MP3, M4A, AAC, atau OGG, sekitar 3 menit lagu, supaya cepat terdengar di HP tamu. Dengarkan dulu sebelum disimpan. Dengan mengunggah lagu, kalian bertanggung jawab atas hak memakai lagu tersebut.</div>
                 <div class="ud-tools-row">
                   <button class="btn ghost" type="button" id="udMusicUploadPreviewBtn" hidden>Dengarkan dulu</button>
-                  <button class="btn" type="button" id="udMusicUploadSaveBtn" hidden>Simpan lagu unggahan</button>
+                  <button class="btn" type="button" id="udMusicUploadSaveBtn" hidden>Simpan lagu</button>
                   <button class="mini-btn" type="button" id="udMusicClearBtn" hidden>Hapus lagu sendiri</button>
                 </div>
                 <p class="ud-status-text" id="udMusicUploadStatus" role="status"></p></div>
@@ -6550,8 +6599,8 @@ header.v2-header{scroll-margin-top:0}
 
               <div class="ud-wizard-summary" id="udWizardSummary" data-edit-step="8"></div>
               <div class="ud-actions" data-edit-step="8">
-                <button class="btn" type="submit">Simpan isi undangan</button>
-                <button class="mini-btn" type="button" id="udResetContentBtn">Kosongkan isi undangan</button>
+                <button class="btn" type="submit">Simpan</button>
+                <button class="mini-btn" type="button" id="udResetContentBtn">Kosongkan isi</button>
               </div>
               <div class="ud-draft-note" data-edit-step="8"><span class="tick" aria-hidden="true">✓</span><span id="udDraftStatus" role="status">Perubahan tersimpan otomatis.</span></div>
             </form>
@@ -6587,7 +6636,7 @@ header.v2-header{scroll-margin-top:0}
             </div>
             <div class="ud-actions">
               <button class="btn" type="button" id="udSaveColorBtn">Simpan warna</button>
-              <button class="mini-btn" type="button" id="udResetColorBtn">Kembalikan warna template</button>
+              <button class="mini-btn" type="button" id="udResetColorBtn">Warna bawaan</button>
             </div>
             <p class="ud-status-text" id="udColorStatus" role="status"></p>
           </article>
@@ -6623,7 +6672,8 @@ header.v2-header{scroll-margin-top:0}
             </div>
             <div id="udTujuanBayar" hidden></div>
             <div class="ud-actions">
-              <button class="btn terra" type="button" id="udPayBtn">Selesai, lanjut bayar</button>
+              <p class="ud-pay-state" id="udPayState" role="status">Belum bayar</p>
+              <button class="btn terra" type="button" id="udPayBtn">Lanjut bayar</button>
               <button class="mini-btn" type="button" id="udBackEditBtn">Kembali edit</button>
             </div>
             <p class="ud-payment-status" id="udPaymentStatus" role="status"></p>
@@ -6674,7 +6724,7 @@ header.v2-header{scroll-margin-top:0}
             <div class="field"><label for="udBulkGuests">Daftar nama tamu</label>
               <textarea id="udBulkGuests" placeholder="&#10;Nama tamu&#10;Ibu Sari&#10;Kak Rina"></textarea></div>
             <div class="ud-tools-row">
-              <button class="btn" type="button" id="udBulkBtn">Buat link untuk semua</button>
+              <button class="btn" type="button" id="udBulkBtn">Buat semua link</button>
               <button class="mini-btn" type="button" id="udExportGuestsBtn">Unduh daftar tamu</button>
             </div>
             <p class="ud-status-text" id="udBulkStatus" role="status"></p>
@@ -6698,7 +6748,7 @@ header.v2-header{scroll-margin-top:0}
           <div data-lock="Perak" id="udRsvpRecapLock">
             <div class="ud-lock-note" data-lock-note hidden></div>
             <div class="ud-tools-row">
-              <button class="mini-btn" type="button" id="udExportRsvpBtn">Unduh rekap Kabar Kehadiran dan ucapan</button>
+              <button class="mini-btn" type="button" id="udExportRsvpBtn">Unduh rekap</button>
             </div>
           </div>
           <p class="ud-status-text" id="udRsvpStatus" role="status"></p>
@@ -6732,7 +6782,7 @@ header.v2-header{scroll-margin-top:0}
           <textarea id="udHelpMessage" placeholder="Kak, cara mengganti foto sampul bagaimana ya?"></textarea></div>
         <div class="ud-actions">
           <a class="btn terra" id="udHelpWaBtn" href="https://wa.me/6281200000000" target="_blank" rel="noopener">Chat WhatsApp Admin</a>
-          <button class="btn ghost" type="button" id="udHelpSendBtn">Kirim pesan ke admin di sini</button>
+          <button class="btn ghost" type="button" id="udHelpSendBtn">Kirim ke admin</button>
         </div>
         <p class="ud-status-text" id="udHelpStatus" role="status"></p>
         <h4 class="ud-subjudul">Pesan bantuanmu</h4>
@@ -6841,13 +6891,13 @@ header.v2-header{scroll-margin-top:0}
               </div>
               <p class="login-notice" data-login-notice role="status" hidden></p>
               <p class="admin-gate-error" id="mitraLoginError" role="alert"></p>
-              <button class="btn terra mitra-gate-submit" type="submit" id="mitraLoginBtn">Masuk dashboard mitra</button>
+              <button class="btn terra mitra-gate-submit" type="submit" id="mitraLoginBtn">Masuk mitra</button>
               <div class="login-divider" aria-hidden="true"><span>atau</span></div>
               <button class="btn ghost mitra-gate-submit" type="button" id="mitraGoogleBtn"><svg class="google-g" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.9 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.9 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.3-2.3 4.3-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg>Masuk dengan Google</button>
-              <p class="mitra-gate-note kecil" id="mitraKirimUlangRow" hidden><button class="login-lupa" type="button" id="mitraKirimUlangBtn">Kirim ulang email verifikasi</button></p>
-              <p class="mitra-gate-note kecil">Belum jadi mitra? <button class="login-lupa" type="button" id="mitraKeDaftarLink">Daftar jadi mitra di sini</button></p>
+              <p class="mitra-gate-note kecil" id="mitraKirimUlangRow" hidden><button class="login-lupa" type="button" id="mitraKirimUlangBtn">Kirim ulang email</button></p>
+              <p class="mitra-gate-note kecil">Belum jadi mitra? <button class="login-lupa" type="button" id="mitraKeDaftarLink">Daftar jadi mitra</button></p>
               <p class="mitra-gate-note kecil">Belum disetujui? Tunggu pemeriksaan admin, atau tanya admin di <a href="https://wa.me/6281200000000" target="_blank" rel="noopener">WhatsApp 0812-0000-0000</a>.</p>
-              <p class="mitra-gate-note kecil">Bukan mitra? <a href="#masuk">Masuk sebagai user di sini</a></p>
+              <p class="mitra-gate-note kecil">Bukan mitra? <a href="#masuk">Masuk sebagai user</a></p>
             </form>
 
             <form id="mitraDaftarForm" novalidate hidden>
@@ -6900,7 +6950,7 @@ header.v2-header{scroll-margin-top:0}
               <label class="login-setuju"><input type="checkbox" id="daftarSetujuMitra" aria-label="Saya setuju dihubungi admin lewat WhatsApp atau email untuk pemeriksaan pendaftaran, komisi, dan pencairan saya"> <span>Saya setuju dihubungi admin lewat WhatsApp atau email untuk pemeriksaan pendaftaran, komisi, dan pencairan saya.</span></label>
               <p class="admin-gate-error" id="mitraDaftarError" role="alert"></p>
               <button class="btn terra mitra-gate-submit" type="submit" id="mitraDaftarBtn">Kirim pendaftaran</button>
-              <p class="mitra-gate-note kecil">Sudah punya akun mitra? <button class="login-lupa" type="button" id="mitraKeMasukLink">Masuk mitra di sini</button></p>
+              <p class="mitra-gate-note kecil">Sudah punya akun mitra? <button class="login-lupa" type="button" id="mitraKeMasukLink">Masuk mitra</button></p>
               <p class="mitra-gate-note kecil">Masih kesulitan daftar? Tanya admin di <a href="https://wa.me/6281200000000" target="_blank" rel="noopener">WhatsApp 0812-0000-0000</a></p>
             </form>
 
@@ -6908,8 +6958,8 @@ header.v2-header{scroll-margin-top:0}
               <span class="ud-status draft">Menunggu persetujuan admin</span>
               <h3>Pendaftaran terkirim</h3>
               <p class="mitra-gate-note" id="mitraDaftarSuksesText">Admin akan memeriksa pendaftaran ini. Setelah disetujui, mitra bisa masuk dari halaman ini dan mendapat link promosi sendiri.</p>
-              <a class="btn ghost mitra-gate-submit" href="https://wa.me/6281200000000" target="_blank" rel="noopener">Kabari admin di WhatsApp</a>
-              <button class="mini-btn mitra-gate-plain" type="button" id="mitraKembaliMasukBtn">Kembali ke masuk mitra</button>
+              <a class="btn ghost mitra-gate-submit" href="https://wa.me/6281200000000" target="_blank" rel="noopener">Chat admin</a>
+              <button class="mini-btn mitra-gate-plain" type="button" id="mitraKembaliMasukBtn">Kembali masuk</button>
             </div>
           </div>
           <div class="lv2-bantuan">
@@ -6980,7 +7030,7 @@ header.v2-header{scroll-margin-top:0}
               <p id="mitraSaldoDetail">Dari pembeli yang sudah lunas dan komisinya belum dicairkan.</p>
               <div class="mitra-saldo-actions">
                 <button class="btn mitra-btn-emas" type="button" id="mitraCairBtn">Minta pencairan</button>
-                <button class="btn ghost mitra-saldo-ghost" type="button" data-goto-mitra="komisi">Lihat rincian komisi</button>
+                <button class="btn ghost mitra-saldo-ghost" type="button" data-goto-mitra="komisi">Rincian komisi</button>
               </div>
               <p class="mitra-status-text" id="mitraCairStatus" role="status"></p>
             </div>
@@ -7143,7 +7193,7 @@ header.v2-header{scroll-margin-top:0}
             </div>
             <div class="ud-tools-row">
               <button class="btn mitra-btn-utama" type="button" data-salin-link>Salin link</button>
-              <a class="btn terra mitra-wa-btn" id="mitraWaShare" href="https://wa.me/?text=Halo%2C%20kalau%20sedang%20menyiapkan%20undangan%20pernikahan%20digital%2C%20coba%20lihat%20TepianKasih." target="_blank" rel="noopener">Bagikan lewat WhatsApp</a>
+              <a class="btn terra mitra-wa-btn" id="mitraWaShare" href="https://wa.me/?text=Halo%2C%20kalau%20sedang%20menyiapkan%20undangan%20pernikahan%20digital%2C%20coba%20lihat%20TepianKasih." target="_blank" rel="noopener">Bagikan ke WhatsApp</a>
             </div>
             <p class="mitra-status-text" data-salin-status role="status"></p>
             <div class="mitra-stats mitra-stats-tiga" aria-label="Hasil dari link promosi">
@@ -7247,7 +7297,7 @@ header.v2-header{scroll-margin-top:0}
                     <textarea id="mitraBantuanText" placeholder="Pembeli saya sudah transfer, komisinya kapan masuk?"></textarea>
                   </div>
                   <p class="admin-gate-error" id="mitraBantuanError" role="alert"></p>
-                  <button class="btn terra" type="submit">Kirim pertanyaan ke admin</button>
+                  <button class="btn terra" type="submit">Kirim ke admin</button>
                 </form>
                 <div class="mitra-bantuan-list" id="mitraBantuanList"></div>
               </article>
@@ -7256,7 +7306,7 @@ header.v2-header{scroll-margin-top:0}
                 <h3>Butuh bantuan cepat?</h3>
                 <p class="ud-sub">Untuk jawaban cepat, hubungi WhatsApp admin 0812-0000-0000.</p>
                 <a class="btn terra mitra-btn-penuh mitra-wa-btn" href="https://wa.me/6281200000000?text=Halo%20admin%20TepianKasih%2C%20saya%20mitra%20mau%20bertanya." target="_blank" rel="noopener">Chat WhatsApp admin</a>
-                <button class="btn ghost mitra-btn-penuh" type="button" id="mitraKeluarBantuanBtn">Keluar dari akun mitra</button>
+                <button class="btn ghost mitra-btn-penuh" type="button" id="mitraKeluarBantuanBtn">Keluar</button>
               </article>
             </div>
           </div>
@@ -7363,7 +7413,7 @@ header.v2-header{scroll-margin-top:0}
               <a class="login-lupa" href="#lupa-kata-sandi?dari=admin" data-lupa-dari="admin" data-email-dari="adminEmail">Lupa kata sandi admin?</a>
             </div>
             <p class="login-notice" data-login-notice role="status" hidden></p>
-            <button class="btn terra" type="submit" id="adminLoginBtn">Masuk ke dashboard admin</button>
+            <button class="btn terra" type="submit" id="adminLoginBtn">Masuk admin</button>
             <div class="login-divider" aria-hidden="true"><span>atau</span></div>
             <button class="btn ghost" type="button" id="adminGoogleBtn"><svg class="google-g" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.9 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.9 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.3-2.3 4.3-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg>Masuk dengan Google</button>
           </form>
@@ -7372,7 +7422,7 @@ header.v2-header{scroll-margin-top:0}
             <p>Jangan berikan kata sandi admin ke siapa pun. Admin TepianKasih tidak pernah memintanya lewat chat.</p>
           </div>
           <div class="lv2-pindah"><p>Bukan admin? Masuk lewat halaman kamu.</p><div class="lv2-pindah-tautan"><a href="#masuk">Masuk sebagai user</a><a href="#mitra">Masuk sebagai mitra</a></div></div>
-          <a class="admin-gate-back" href="#beranda">Kembali ke halaman utama</a>
+          <a class="admin-gate-back" href="#beranda">Kembali</a>
         </div>
       </div>
       <div id="adminContent" hidden>
@@ -7493,8 +7543,8 @@ header.v2-header{scroll-margin-top:0}
             <select id="rsvpUndangan"></select></div>
           <div id="rsvpList"></div>
           <div class="oi-actions">
-            <button class="mini-btn" type="button" id="adminExportRsvp">Unduh rekap Kabar Kehadiran</button>
-            <button class="mini-btn" type="button" id="adminExportTamu">Unduh daftar tamu dan link</button>
+            <button class="mini-btn" type="button" id="adminExportRsvp">Unduh rekap</button>
+            <button class="mini-btn" type="button" id="adminExportTamu">Unduh daftar tamu</button>
           </div>
         </div>
 
@@ -7568,12 +7618,12 @@ header.v2-header{scroll-margin-top:0}
             <div class="tpl-unggah-aksi">
               <label for="tplFile"><b>Pilih file template (.html)</b></label>
               <input id="tplFile" type="file" accept=".html,.htm,text/html" aria-label="Pilih file template HTML">
-              <a class="mini-btn" id="tplUnduhContoh" href="assets/template/contoh-melati-tepian.html" download="contoh-melati-tepian.html">Unduh contoh file template</a>
-              <a class="mini-btn" id="tplUnduhBungaPutih" href="assets/template/bunga-putih-perak.html" download="bunga-putih-perak.html">Unduh template Bunga Putih Perak</a>
-              <a class="mini-btn" id="tplPanduanFormat" href="assets/template/README.txt" target="_blank" rel="noopener">Panduan format file</a>
+              <a class="mini-btn" id="tplUnduhContoh" href="assets/template/contoh-melati-tepian.html" download="contoh-melati-tepian.html">Unduh contoh</a>
+              <a class="mini-btn" id="tplUnduhBungaPutih" href="assets/template/bunga-putih-perak.html" download="bunga-putih-perak.html">Unduh Bunga Putih</a>
+              <a class="mini-btn" id="tplPanduanFormat" href="assets/template/README.txt" target="_blank" rel="noopener">Panduan format</a>
             </div>
             <details class="tpl-panduan">
-              <summary>Panduan format file template</summary>
+              <summary>Panduan format template</summary>
               <ol>
                 <li>Selesaikan template dan demonya dulu.</li>
                 <li>Unggah gambar dan lagunya ke Cloudinary, lalu ganti di file dengan link https://res.cloudinary.com/. Gambar cuma PNG, JPG, atau WebP. SVG ditolak.</li>
@@ -7651,12 +7701,12 @@ header.v2-header{scroll-margin-top:0}
             <textarea id="tplIsi" rows="6" placeholder="Tempel isi template di sini, lengkap dengan keterangan tag fiturnya."></textarea>
             <p class="atur-hint">Contoh keterangan di dalam template: &lt;!-- tag-fitur: sampul-foto, foto-mempelai, kisah, kisah-foto, galeri, lagu, unggah-lagu, amplop, qris, kabar-kehadiran, ucapan, hitung-mundur, peta, dress-code --&gt;. Yang salah ditunjukkan barisnya, dan tombol Simpan terkunci sampai diperbaiki.</p>
             <div class="oi-actions">
-              <button class="mini-btn" type="button" id="tplContohBtn">Isi contoh template kisah berfoto</button>
+              <button class="mini-btn" type="button" id="tplContohBtn">Isi contoh kisah</button>
             </div>
           </div>
           <div id="tplPeringatan" role="status"></div>
           <h4 class="atur-pratinjau-judul">Pratinjau sebelum disimpan</h4>
-          <div id="tplPratinjau"><p class="sub">Tekan Periksa dan pratinjau dulu.</p></div>
+          <div id="tplPratinjau"><p class="sub">Tekan Periksa dulu.</p></div>
           <div class="field full" style="margin-top:18px">
             <label for="tplPrompt">Prompt siap salin untuk jet</label>
             <textarea id="tplPrompt" rows="9" readonly placeholder="Prompt untuk jet muncul di sini setelah diperiksa."></textarea>
@@ -7668,7 +7718,7 @@ header.v2-header{scroll-margin-top:0}
           </div>
           <p class="admin-status" id="tplStatus" role="status"></p>
           <div class="oi-actions">
-            <button class="btn ghost" type="button" id="tplPeriksaBtn">Periksa dan pratinjau</button>
+            <button class="btn ghost" type="button" id="tplPeriksaBtn">Periksa</button>
             <button class="btn terra" type="submit" id="tplSimpanBtn" disabled>Simpan template</button>
             <button class="mini-btn" type="button" id="tplBatalUbahBtn" hidden>Batal mengubah</button>
           </div>
@@ -7722,7 +7772,7 @@ header.v2-header{scroll-margin-top:0}
           <div id="aturPratinjau"></div>
           <p class="admin-status" id="aturStatus" role="status"></p>
           <div class="oi-actions">
-            <button class="btn terra" type="submit" id="aturSimpanBtn">Simpan rekening dan QRIS</button>
+            <button class="btn terra" type="submit" id="aturSimpanBtn">Simpan</button>
           </div>
         </form>
       </div>
@@ -7742,7 +7792,7 @@ header.v2-header{scroll-margin-top:0}
 
 <main class="demo-page">
   <p class="demo-loading" id="demoLoading">Menyiapkan pratinjau template…</p>
-  <p class="demo-loading"><a href="#katalog-template">Kembali ke Katalog</a></p>
+  <p class="demo-loading"><a href="#katalog-template">Kembali</a></p>
 </main>
 </div>
 
@@ -7757,7 +7807,7 @@ header.v2-header{scroll-margin-top:0}
   <h1 id="judul404">Halaman ini tidak ditemukan</h1>
   <p class="tk404-catatan">Tautan yang kamu buka mungkin sudah berubah, salah ketik, atau undangannya belum diterbitkan. Akun dan undanganmu tetap aman, kembali saja lewat tombol di bawah ini.</p>
   <div class="tk404-aksi">
-    <a class="tk404-btn" id="keBeranda" href="#beranda">Kembali ke Beranda</a>
+    <a class="tk404-btn" id="keBeranda" href="#beranda">Ke Beranda</a>
     <a class="tk404-btn ghost" id="keTemplate" href="#harga">Lihat Harga</a>
     <a class="tk404-btn ghost" id="keMasuk" href="#masuk">Masuk ke Akunmu</a>
   </div>
@@ -7773,8 +7823,8 @@ header.v2-header{scroll-margin-top:0}
     <div class="guest-bar">
       <span class="tk-logo tk-logo-kecil" id="demoLogo" aria-hidden="true" hidden><svg viewBox="196 4 408 644" focusable="false"><path d="M 244 560 L 244 300 Q 244 128 400 84 Q 556 128 556 300 L 556 560" fill="none" stroke="#C9A227" stroke-width="16" stroke-linecap="round"/><path d="M 272 552 L 272 308 Q 272 158 400 116 Q 528 158 528 308 L 528 552" fill="none" stroke="#A8C3A0" stroke-width="8" stroke-linecap="round"/><line x1="292" y1="252" x2="508" y2="252" stroke="#C9A227" stroke-width="38" stroke-linecap="round"/><line x1="360" y1="252" x2="360" y2="500" stroke="#E9EFE2" stroke-width="44" stroke-linecap="round"/><line x1="360" y1="372" x2="496" y2="260" stroke="#C96F4A" stroke-width="36" stroke-linecap="round"/><line x1="368" y1="388" x2="508" y2="500" stroke="#C96F4A" stroke-width="36" stroke-linecap="round"/><g fill="#F2C4A0"><circle cx="400" cy="52" r="26"/><circle cx="438" cy="80" r="26"/><circle cx="424" cy="122" r="26"/><circle cx="376" cy="122" r="26"/><circle cx="362" cy="80" r="26"/></g><circle cx="400" cy="88" r="18" fill="#C9A227"/><path d="M 272 522 Q 314 500 356 522 T 440 522 T 524 522" fill="none" stroke="#A8C3A0" stroke-width="11" stroke-linecap="round"/></svg></span>
       <b id="guestBarTitle">Undangan untuk tamu</b>
-      <a class="mini-btn solid" id="demoPickBtn" href="#dashboard" hidden>Pilih Template Ini</a>
-      <a class="mini-btn" id="demoBackBtn" href="#katalog-template" hidden>Kembali ke Katalog</a>
+      <a class="mini-btn solid" id="demoPickBtn" href="#dashboard" hidden>Pilih template</a>
+      <a class="mini-btn" id="demoBackBtn" href="#katalog-template" hidden>Kembali</a>
       <button class="close-btn" type="button" id="guestCloseBtn" aria-label="Tutup undangan">✕</button>
     </div>
     <div class="guest-banner" id="guestBanner" hidden></div>
@@ -7966,7 +8016,7 @@ header.v2-header{scroll-margin-top:0}
               <h4>Mode tanpa foto</h4>
               <p>Satu sakelar menyembunyikan galeri dan video. Coba aktifkan, galeri di atas akan hilang.</p>
               <div class="feat-actions">
-                <button class="feat-btn" type="button" id="tanpaFotoBtn" aria-pressed="false">Aktifkan mode tanpa foto</button>
+                <button class="feat-btn" type="button" id="tanpaFotoBtn" aria-pressed="false">Tanpa foto</button>
               </div>
             </div>
 
@@ -7989,7 +8039,7 @@ header.v2-header{scroll-margin-top:0}
               <h4>Gulir otomatis</h4>
               <p>Biarkan undangan berjalan sendiri dari atas sampai penutup, seperti menonton film pendek.</p>
               <div class="feat-actions">
-                <button class="feat-btn" type="button" id="gulirBtn" aria-pressed="false">Mulai gulir otomatis</button>
+                <button class="feat-btn" type="button" id="gulirBtn" aria-pressed="false">Gulir otomatis</button>
               </div>
             </div>
           </div>
@@ -8000,7 +8050,7 @@ header.v2-header{scroll-margin-top:0}
     </div>
     <div class="preview-foot">
       <button class="btn ghost" type="button" id="previewBack">Kembali</button>
-      <button class="btn terra" type="button" id="previewPick">Pilih Template Ini</button>
+      <button class="btn terra" type="button" id="previewPick">Pilih template</button>
     </div>
   </div>
 </div>
@@ -8154,7 +8204,7 @@ header.v2-header{scroll-margin-top:0}
       "font-size:.8rem;color:#e7d6ae}" +
       ".tk-mode-tes-nav{display:flex;flex-wrap:wrap;gap:6px;margin-left:auto}" +
       ".tk-mode-tes-nav a,.tk-mode-tes-nav button{display:inline-flex;" +
-      "align-items:center;min-height:40px;padding:7px 13px;border-radius:99px;" +
+      "align-items:center;justify-content:center;min-height:38px;padding:6px 12px;border-radius:10px;" +
       "border:1.5px solid #e7d6ae;background:#f6f0e2;color:#0b2e25;" +
       "font:inherit;font-size:.86rem;font-weight:700;text-decoration:none;" +
       "cursor:pointer;line-height:1.2}" +
@@ -8167,9 +8217,10 @@ header.v2-header{scroll-margin-top:0}
       "background:#0b2e25;color:#fbf7ec;border:2px solid #c9a227;" +
       "border-radius:16px;padding:13px 16px;font-size:.92rem;" +
       "font-weight:600;line-height:1.5;box-shadow:0 18px 44px rgba(0,0,0,.45)}" +
-      "@media (max-width:640px){.tk-mode-tes-nav{margin-left:0}" +
-      ".tk-mode-tes-nav a,.tk-mode-tes-nav button{flex:1 1 auto;" +
-      "justify-content:center}}";
+      "@media (max-width:640px){.tk-mode-tes-nav{margin-left:0;width:100%;" +
+      ".tk-mode-tes-nav a,.tk-mode-tes-nav button{min-height:38px;" +
+      "display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}" +
+    "padding:5px 3px;font-size:.78rem;text-align:center;white-space:nowrap}}";
     document.head.appendChild(style);
 
     var halamanAwal = (document.body &&
@@ -8200,7 +8251,7 @@ header.v2-header{scroll-margin-top:0}
       '<a href="' + tautan("admin.html") + '"' + kini("admin.html") + '>Admin</a>' +
       '<a href="' + tautan("masuk.html") + '"' + kini("masuk.html") + '>Masuk</a>' +
       '<a href="' + tautan("daftar.html") + '"' + kini("daftar.html") + '>Daftar</a>' +
-      '<button type="button" id="tkModeTesReset">Reset data contoh</button>' +
+      '<button type="button" id="tkModeTesReset">Reset contoh</button>' +
       "</nav></div>";
     document.body.insertBefore(bar, document.body.firstChild);
     function ukurBar(){
@@ -8259,7 +8310,7 @@ header.v2-header{scroll-margin-top:0}
         reset.textContent = "Tekan lagi, data contoh diulang";
         window.setTimeout(function(){
           siapReset = false;
-          reset.textContent = "Reset data contoh";
+          reset.textContent = "Reset contoh";
         }, 4000);
         return;
       }
@@ -8725,7 +8776,7 @@ header.v2-header{scroll-margin-top:0}
     return sbFetch("/auth/v1/recover?redirect_to=" + encodeURIComponent(kembali),
       { method: "POST", body: { email: email } });
   }
-  /* Kirim ulang email verifikasi untuk akun yang baru daftar
+  /* Kirim ulang email untuk akun yang baru daftar
      tetapi tautan verifikasinya belum dibuka atau sudah hilang. */
   function kirimUlangVerifikasi(email){
     return sbFetch("/auth/v1/resend",
@@ -13450,7 +13501,7 @@ header.v2-header{scroll-margin-top:0}
       " template kini tampil di katalog yang sama, dari Perunggu sampai Emas. Coba demonya seperti tamu membuka undangan, lalu pilih yang paling cocok untuk hari kalian.";
     var tombol=document.getElementById("catalogMoreBtn");
     if(tombol&&tombol.getAttribute("aria-expanded")!=="true")
-      tombol.textContent="Lihat Semua Template ("+total+")";
+      tombol.textContent="Semua Template ("+total+")";
     document.querySelectorAll("[data-catalog-template]").forEach(function(card){
       var id=card.getAttribute("data-catalog-template");
       var tpl=TK.templateById(id);
@@ -13514,7 +13565,7 @@ header.v2-header{scroll-margin-top:0}
           '<a class="v2-btn v2-btn-ghost" href="#demo?template='+encodeURIComponent(tpl.id)+
           '" aria-label="Coba template '+TK.esc(tpl.name)+" paket "+TK.esc(atur.package)+'">Coba Template</a>'+
           '<a class="v2-btn v2-btn-brand" href="#dashboard?pilih='+encodeURIComponent(tpl.id)+
-          '" aria-label="Pilih template '+TK.esc(tpl.name)+" paket "+TK.esc(atur.package)+'">Pilih Template Ini</a>'+
+          '" aria-label="Pilih template '+TK.esc(tpl.name)+" paket "+TK.esc(atur.package)+'">Pilih template</a>'+
           "</div></div>";
         grid.appendChild(card);
       });
@@ -13541,7 +13592,7 @@ header.v2-header{scroll-margin-top:0}
         return t.pilihanUser&&!t.terhapus;
       }).length:13;
       catalogMore.textContent=terbuka
-        ?"Lihat Semua Template ("+totalKatalog+")"
+        ?"Semua Template ("+totalKatalog+")"
         :"Tampilkan Lebih Sedikit";
     });
   }
@@ -13845,7 +13896,7 @@ header.v2-header{scroll-margin-top:0}
     var card = document.getElementById("cardTransisi");
     var open = card.classList.toggle("open");
     doorBtn.setAttribute("aria-pressed", open ? "true" : "false");
-    doorBtn.textContent = open ? "Tutup gerbangnya" : "Coba buka gerbangnya";
+    doorBtn.textContent = open ? "Tutup gerbang" : "Buka gerbang";
   });
   var detailDemo = document.getElementById("detailDemo");
   if(detailDemo) detailDemo.addEventListener("click", function(){
@@ -13933,7 +13984,7 @@ header.v2-header{scroll-margin-top:0}
     if(pratinjauLevel < 3) return;
     var on = document.getElementById("invFeatures").classList.toggle("tanpa-foto");
     tanpaFotoBtn.setAttribute("aria-pressed", on ? "true" : "false");
-    tanpaFotoBtn.textContent = on ? "Tampilkan foto lagi" : "Aktifkan mode tanpa foto";
+    tanpaFotoBtn.textContent = on ? "Tampilkan foto" : "Tanpa foto";
   });
 
   document.getElementById("kalenderBtn").addEventListener("click", function(){
@@ -13968,7 +14019,7 @@ header.v2-header{scroll-margin-top:0}
     if(gulirTimer){ clearInterval(gulirTimer); gulirTimer = null; }
     if(gulirBtn){
       gulirBtn.setAttribute("aria-pressed","false");
-      gulirBtn.textContent = "Mulai gulir otomatis";
+      gulirBtn.textContent = "Gulir otomatis";
     }
   }
   gulirBtn.addEventListener("click", function(){
@@ -14584,17 +14635,17 @@ window.TkInit.lupa = function(){
     user:{ akun:"akunmu", emailLabel:"Email akunmu",
       small:"Pemulihan akunmu",
       back:"#masuk", backText:"← Kembali masuk",
-      masukText:"Masuk di sini",
+      masukText:"Masuk",
       tujuan:"#dashboard", tujuanText:"dashboard undanganmu" },
     mitra:{ akun:"akun mitramu", emailLabel:"Email akun mitra",
       small:"Khusus mitra dan Teman TepianKasih",
       back:"#mitra", backText:"← Kembali ke halaman mitra",
-      masukText:"Masuk mitra di sini",
+      masukText:"Masuk mitra",
       tujuan:"#mitra", tujuanText:"dashboard mitra" },
     admin:{ akun:"akun admin", emailLabel:"Email admin",
       small:"Panel admin",
       back:"#admin", backText:"← Kembali ke halaman admin",
-      masukText:"Masuk admin di sini",
+      masukText:"Masuk admin",
       tujuan:"#admin", tujuanText:"panel admin" }
   };
   var jenis=JENIS[dari]||JENIS.user;
@@ -15360,9 +15411,11 @@ window.TkInit.dashboard = function(){
     var back=document.getElementById("udWizardBack"),next=document.getElementById("udWizardNext");
     if(back){
       back.disabled=n<=1;
-      back.textContent=n>1?"Kembali: "+EDIT_STEPS[n-2].title:"Kembali";
+      back.textContent="Kembali";
+    back.setAttribute("aria-label",n>1?"Kembali ke "+EDIT_STEPS[n-2].title:"Kembali");
     }
-    if(next) next.textContent=n>=EDIT_STEPS.length?"Selesai, lanjut ke pembayaran":"Lanjut: "+EDIT_STEPS[n].title;
+    if(next){ next.textContent=n>=EDIT_STEPS.length?"Lanjut bayar":"Lanjut";
+    next.setAttribute("aria-label",n>=EDIT_STEPS.length?"Selesai, lanjut ke pembayaran":"Lanjut ke "+EDIT_STEPS[n].title); }
     var stNow=draft?editStepStatus(draft,n):{done:false,optional:false};
     setText("udWizardNavNote",n>=EDIT_STEPS.length
       ?(stNow.done?"Sudah lengkap.":"Masih ada yang kurang.")
@@ -15919,11 +15972,11 @@ window.TkInit.dashboard = function(){
         demo.className="btn ghost";
         demo.href=previewLink.href;
         demo.textContent="Lihat Demo";
-        demo.setAttribute("aria-label","Lihat demo template "+tpl.name);
+        demo.setAttribute("aria-label","Demo template "+tpl.name);
         var pick=document.createElement("button");
         pick.type="button";
         pick.className="btn terra ud-template-pick";
-        pick.textContent=selected&&draft.templateChosen?"Template Terpilih":"Pilih Template Ini";
+        pick.textContent=selected&&draft.templateChosen?"Terpilih ✓":"Pilih template";
         pick.disabled=!!(selected&&draft.templateChosen);
         pick.setAttribute("aria-label","Pilih template "+tpl.name+", kategori "+tpl.package+
           ", "+aturTpl.priceText+", masa aktif "+
@@ -16486,7 +16539,7 @@ window.TkInit.dashboard = function(){
       '<a class="mini-btn solid" href="'+esc(url)+'" id="udPlainOpen">Buka undangan</a>'+
       '<button class="mini-btn" type="button" id="udPlainShare">Bagikan</button>'+
       '<button class="mini-btn" type="button" id="udPlainCopy">Salin link</button>'+
-      '<button class="mini-btn" type="button" id="udPlainWa">Salin teks WhatsApp</button></div>';
+      '<button class="mini-btn" type="button" id="udPlainWa">Salin teks</button></div>';
     box.querySelector("#udPlainOpen").addEventListener("click",function(event){
       var terbuka=openGuestInvitation({kind:"account",id:account.id,draft:draft,localDraft:draft,guestName:"",linkSlug:"",countOpen:false},this);
       if(terbuka) event.preventDefault();
@@ -16585,7 +16638,7 @@ window.TkInit.dashboard = function(){
           (terkunci?' aria-disabled="true" tabindex="-1" style="pointer-events:none"':"")+'>Buka undangan</a>'+
         '<button class="mini-btn" type="button" data-link-action="share"'+(terkunci?" disabled":"")+'>Bagikan</button>'+
         '<button class="mini-btn" type="button" data-link-action="copy"'+(terkunci?" disabled":"")+'>Salin link</button>'+
-        '<button class="mini-btn" type="button" data-link-action="wa"'+(terkunci?" disabled":"")+'>Salin teks WhatsApp</button>'+
+        '<button class="mini-btn" type="button" data-link-action="wa"'+(terkunci?" disabled":"")+'>Salin teks</button>'+
         '<button class="mini-btn" type="button" data-link-action="edit"'+(habis?" disabled":"")+'>Edit nama</button>'+
         '<button class="mini-btn bahaya" type="button" data-link-action="delete">Hapus</button></div>'+
         '<form class="ud-link-edit" hidden><div class="field"><label>Nama tamu baru</label>'+
@@ -16696,9 +16749,9 @@ window.TkInit.dashboard = function(){
         (r.createdAt?"Masuk "+esc(TK.formatDateTime(r.createdAt)):"Waktu masuk belum tercatat")+'</p>'+
         (r.message?'<p>“'+esc(r.message)+'”</p>':'')+
         '<div class="rsvp-aksi">'+
-        (r.message?'<button class="mini-btn kecil" type="button" data-rsvp-aksi="sembunyi">'+(r.hidden?"Tampilkan ucapan":"Sembunyikan ucapan")+'</button>'+
+        (r.message?'<button class="mini-btn kecil" type="button" data-rsvp-aksi="sembunyi">'+(r.hidden?"Tampilkan":"Sembunyikan")+'</button>'+
                    '<button class="mini-btn kecil bahaya" type="button" data-rsvp-aksi="hapus-ucapan">Hapus ucapan</button>':'')+
-        '<button class="mini-btn kecil bahaya" type="button" data-rsvp-aksi="hapus">Hapus Kabar Kehadiran</button></div>';
+        '<button class="mini-btn kecil bahaya" type="button" data-rsvp-aksi="hapus">Hapus kabar</button></div>';
       el.querySelectorAll("[data-rsvp-aksi]").forEach(function(btn){
         btn.addEventListener("click",function(){
           var aksi=btn.getAttribute("data-rsvp-aksi");
@@ -16852,16 +16905,16 @@ window.TkInit.dashboard = function(){
     var lengkap=!!(c.bride&&c.groom&&c.akadDate&&(c.resepsiVenue||c.akadVenue)&&(c.resepsiCity||c.akadCity));
     var step=2,title="Lengkapi isi undanganmu",
       text="Isi nama mempelai, tanggal, dan lokasi.",
-      btn="Edit isi undangan",target="udEditCard";
+      btn="Edit isi",target="udEditCard";
     if(key==="habis"){ step=5; title="Masa aktif undanganmu sudah habis";
       text="Hubungi admin untuk memperpanjang masa aktif.";
-      btn="Minta bantuan admin"; target="udHelpCard"; }
+      btn="Chat admin"; target="udHelpCard"; }
     else if(key==="menunggu"){ step=4; title="Tinggal menunggu pembayaran lunas";
       text="Link dibuat setelah pembayaran lunas.";
       btn="Lihat pembayaran"; target="udPaymentCard"; }
     else if(key==="sembunyi"){ step=5; title="Undanganmu sedang disembunyikan";
       text="Nyalakan sakelar terbit bila sudah siap.";
-      btn="Ke sakelar terbit"; target="udSummaryCard"; }
+      btn="Terbitkan"; target="udSummaryCard"; }
     else if(key==="aktif"||key==="selesai"){ step=5;
       if(draft.package!=="Perunggu"&&draft.links.length){ title="Undangan siap dibagikan";
         text=draft.links.length+" Link Khusus siap dibagikan.";
@@ -16871,7 +16924,7 @@ window.TkInit.dashboard = function(){
         btn="Buat Link Khusus"; }
       else{ title="Bagikan link polosan undanganmu";
         text="Link polosan siap dibagikan ke semua tamu.";
-        btn="Bagikan Link Polosan"; }
+        btn="Bagikan link"; }
       target="udGuestCard"; }
     else if(!draft.templateChosen&&draft.payment==="belum"){ step=1; title="Pilih template dulu";
       text="Masa aktif berlaku setelah melakukan pembayaran.";
@@ -16910,7 +16963,7 @@ window.TkInit.dashboard = function(){
     if(btn.getAttribute("data-confirm-hapus")==="1"){ action(); return; }
     var asli=btn.textContent;
     btn.setAttribute("data-confirm-hapus","1");
-    btn.textContent="Yakin hapus "+label+"? Klik lagi";
+    btn.textContent="Yakin? Klik lagi";
     btn.setAttribute("aria-label","Konfirmasi hapus "+label+". Klik lagi untuk menghapus.");
     window.setTimeout(function(){
       if(document.body.contains(btn)&&btn.getAttribute("data-confirm-hapus")==="1"){
@@ -17157,9 +17210,12 @@ window.TkInit.dashboard = function(){
       :limits.priceText);
     muatTujuanBayar(); renderTujuanBayar();
     var payBtn=document.getElementById("udPayBtn");
-    payBtn.textContent=active.expired?"Masa aktif habis, minta admin memperpanjang":
-      draft.payment==="dibayar"?"Sudah dibayar ✓ masa aktif berjalan":
-      draft.payment==="menunggu"?"Menunggu pembayaran, kirim bukti ke admin":"Selesai, lanjut bayar";
+    payBtn.textContent=active.expired?"Minta perpanjang":
+      draft.payment==="dibayar"?"Sudah dibayar ✓":
+      draft.payment==="menunggu"?"Kirim bukti bayar":"Lanjut bayar";
+    setText("udPayState",active.expired?"Masa aktif habis":
+      draft.payment==="dibayar"?"Sudah dibayar, masa aktif berjalan":
+      draft.payment==="menunggu"?"Menunggu pembayaran, kirim bukti ke admin":"Belum bayar");
 
     renderTemplateFeatures(draft);
     renderTemplates(); renderPackageRow(); renderPresets(); renderLocks(); renderColorLock(); renderFeatureAccess(); refreshTemplateLock(); renderWizard();
@@ -17194,7 +17250,7 @@ window.TkInit.dashboard = function(){
   function setPreviewPanel(open,focus){
     previewPanel.hidden=!open;
     previewFab.setAttribute("aria-expanded",open?"true":"false");
-    previewFab.setAttribute("aria-label",open?"Tutup pratinjau undangan":"Lihat pratinjau undangan"); previewFab.lastChild.textContent=open?"Tutup Pratinjau":"Lihat Pratinjau";
+    previewFab.setAttribute("aria-label",open?"Tutup pratinjau undangan":"Lihat undangan"); previewFab.lastChild.textContent=open?"Tutup Pratinjau":"Lihat Pratinjau";
     if(open){ syncPreviewPanel(); if(focus) document.getElementById("udPreviewPanelClose").focus(); }
     else if(focus) previewFab.focus();
   }
@@ -18428,7 +18484,7 @@ window.TkInit.mitra = function(){
       })
       .then(function(){
         sibukGate(["mitraLoginBtn", "mitraGoogleBtn"], false);
-        $("mitraLoginBtn").textContent = "Masuk dashboard mitra";
+        $("mitraLoginBtn").textContent = "Masuk mitra";
       });
   });
 
@@ -18907,7 +18963,7 @@ window.TkInit.admin = function(){
         card.classList.remove("goyang"); void card.offsetWidth; card.classList.add("goyang");
       }
     }).then(function(){
-      btn.disabled=false; btn.removeAttribute("aria-busy"); btn.textContent="Masuk panel admin";
+      btn.disabled=false; btn.removeAttribute("aria-busy"); btn.textContent="Masuk admin";
       var gb2=document.getElementById("adminGoogleBtn"); if(gb2) gb2.disabled=false;
     });
   });
@@ -19299,9 +19355,9 @@ window.TkInit.admin = function(){
       (r.createdAt?"Masuk "+esc(TK.formatDateTime(r.createdAt)):"Waktu masuk belum tercatat")+'</p>'+
       (r.message?'<p>“'+esc(r.message)+'”</p>':'')+
       '<div class="rsvp-aksi">'+
-      (r.message?'<button class="mini-btn kecil" type="button" data-moderasi="sembunyi" data-kind="'+invKind+'" data-inv="'+esc(invId)+'" data-rsvp="'+esc(r.id)+'">'+(r.hidden?"Tampilkan ucapan":"Sembunyikan ucapan")+'</button>'+
+      (r.message?'<button class="mini-btn kecil" type="button" data-moderasi="sembunyi" data-kind="'+invKind+'" data-inv="'+esc(invId)+'" data-rsvp="'+esc(r.id)+'">'+(r.hidden?"Tampilkan":"Sembunyikan")+'</button>'+
                  '<button class="mini-btn kecil bahaya" type="button" data-moderasi="hapus-ucapan" data-kind="'+invKind+'" data-inv="'+esc(invId)+'" data-rsvp="'+esc(r.id)+'">Hapus ucapan</button>':'')+
-      '<button class="mini-btn kecil bahaya" type="button" data-moderasi="hapus" data-kind="'+invKind+'" data-inv="'+esc(invId)+'" data-rsvp="'+esc(r.id)+'">Hapus Kabar Kehadiran</button>'+
+      '<button class="mini-btn kecil bahaya" type="button" data-moderasi="hapus" data-kind="'+invKind+'" data-inv="'+esc(invId)+'" data-rsvp="'+esc(r.id)+'">Hapus kabar</button>'+
       '</div></div>';
   }
   function findInv(kind,id){
@@ -19360,18 +19416,18 @@ window.TkInit.admin = function(){
     draft.rsvp.forEach(function(r){ if(counts[r.status]!==undefined) counts[r.status]++; });
     var ucapan=draft.rsvp.filter(function(r){ return r.message&&!r.hidden; });
     var active=TK.activeInfo(draft);
-    var actions='<button class="mini-btn solid" type="button" data-pantau-preview="'+esc(row.id)+'">Lihat pratinjau undangan</button>';
+    var actions='<button class="mini-btn solid" type="button" data-pantau-preview="'+esc(row.id)+'">Lihat undangan</button>';
     if(draft.payment!=="dibayar")
-      actions+='<button class="mini-btn" type="button" data-pantau-bayar="dibayar" data-pantau-id="'+esc(row.id)+'">Tandai lunas, mulai masa aktif &amp; terbitkan</button>';
+      actions+='<button class="mini-btn" type="button" data-pantau-bayar="dibayar" data-pantau-id="'+esc(row.id)+'">Tandai lunas</button>';
     if(draft.payment==="dibayar"){
       if(!active.expired)
         actions+='<button class="mini-btn" type="button" data-pantau-terbit="'+(draft.published?"sembunyi":"terbit")+'" data-pantau-id="'+esc(row.id)+'">'+
-          (draft.published?"Sembunyikan undangan":"Terbitkan undangan")+'</button>';
-      actions+='<button class="mini-btn" type="button" data-pantau-perpanjang="'+esc(row.id)+'">Perpanjang masa aktif (+'+active.months+' bulan)</button>';
+          (draft.published?"Sembunyikan":"Terbitkan")+'</button>';
+      actions+='<button class="mini-btn" type="button" data-pantau-perpanjang="'+esc(row.id)+'">Perpanjang +'+active.months+' bulan)</button>';
       var emailLunas=tautanEmailPembayaranBerhasil(row.account.email,row.account.name,draft,row.account.slug);
       if(emailLunas)
-        actions+='<a class="mini-btn" href="'+esc(emailLunas)+'">Kirim email pembayaran berhasil</a>';
-      actions+='<button class="mini-btn" type="button" data-pantau-bayar="menunggu" data-pantau-id="'+esc(row.id)+'">Ubah ke menunggu pembayaran</button>';
+        actions+='<a class="mini-btn" href="'+esc(emailLunas)+'">Kirim email lunas</a>';
+      actions+='<button class="mini-btn" type="button" data-pantau-bayar="menunggu" data-pantau-id="'+esc(row.id)+'">Tandai belum lunas</button>';
     }
     return '<article class="pantau-item">'+
       '<div><div class="pantau-user"><span class="pantau-avatar" aria-hidden="true">'+esc(row.account.initial)+'</span>'+
@@ -19425,7 +19481,7 @@ window.TkInit.admin = function(){
     var visible=rows.filter(matches);
     if(!visible.length){
       pantauList.innerHTML='<div class="pantau-empty"><p>Tidak ada user yang cocok dengan pencarian atau saringan ini.</p>'+
-        '<button class="mini-btn solid" type="button" id="pantauReset">Tampilkan semua user</button></div>';
+        '<button class="mini-btn solid" type="button" id="pantauReset">Semua user</button></div>';
       document.getElementById("pantauReset").addEventListener("click",function(){
         searchEl.value=""; setFilter("semua"); renderPantau(false); searchEl.focus();
       });
@@ -19537,18 +19593,18 @@ window.TkInit.admin = function(){
         '<button class="mini-btn" type="button" data-aksi="preview">Lihat undangan</button>'+
         '<button class="mini-btn" type="button" data-aksi="tautan">Link undangan</button>'+
         (inv.payment!=="dibayar"
-          ?'<button class="mini-btn" type="button" data-aksi="lunas">Tandai lunas &amp; mulai masa aktif</button>'
-          :'<button class="mini-btn" type="button" data-aksi="perpanjang">Perpanjang masa aktif (+'+active.months+' bulan)</button>'+
-           (active.expired?"":'<button class="mini-btn" type="button" data-aksi="terbit">'+(inv.published?"Sembunyikan undangan":"Terbitkan undangan")+'</button>')+
-           (emailLunas?'<a class="mini-btn" href="'+esc(emailLunas)+'">Kirim email pembayaran berhasil</a>':"")+
-           '<button class="mini-btn" type="button" data-aksi="menunggu">Ubah ke menunggu pembayaran</button>')+
+          ?'<button class="mini-btn" type="button" data-aksi="lunas">Tandai lunas</button>'
+          :'<button class="mini-btn" type="button" data-aksi="perpanjang">Perpanjang +'+active.months+' bulan)</button>'+
+           (active.expired?"":'<button class="mini-btn" type="button" data-aksi="terbit">'+(inv.published?"Sembunyikan":"Terbitkan")+'</button>')+
+           (emailLunas?'<a class="mini-btn" href="'+esc(emailLunas)+'">Kirim email lunas</a>':"")+
+           '<button class="mini-btn" type="button" data-aksi="menunggu">Tandai belum lunas</button>')+
         (row.kind==="order"?'<button class="mini-btn bahaya" type="button" data-aksi="hapus">Hapus</button>':"")+
         '</div>'+
         '<div class="oi-link"><div class="row">'+
         '<input type="text" placeholder="Nama tamu" aria-label="Nama tamu">'+
         '<button class="mini-btn solid" type="button" data-aksi="buat">Buat tautan</button>'+
         '<button class="mini-btn" type="button" data-aksi="salin">Salin link</button>'+
-        '<button class="mini-btn" type="button" data-aksi="wa">Salin teks WhatsApp</button>'+
+        '<button class="mini-btn" type="button" data-aksi="wa">Salin teks</button>'+
         '</div><output>Link akan muncul di sini setelah pembayaran lunas. Link Khusus nama tamu hanya untuk paket Perak dan Emas; Perunggu memakai link polosan.</output></div>';
       var lastLink=null,lastUrl="";
       function tautanMasihBerlaku(nama){
@@ -19697,7 +19753,7 @@ window.TkInit.admin = function(){
           var btn=this;
           if(btn.getAttribute("data-confirm-hapus")!=="1"){
             btn.setAttribute("data-confirm-hapus","1");
-            btn.textContent="Yakin hapus pesanan ini? Klik lagi";
+            btn.textContent="Yakin? Klik lagi";
             window.setTimeout(function(){
               if(document.body.contains(btn)&&btn.getAttribute("data-confirm-hapus")==="1"){
                 btn.removeAttribute("data-confirm-hapus"); btn.textContent="Hapus";
@@ -19739,9 +19795,9 @@ window.TkInit.admin = function(){
           (r.hidden&&r.message?'<span class="hadir-tag tag-sembunyi">Ucapan disembunyikan</span>':'')+
           '<p>'+esc(row.label)+(r.message?' · “'+esc(r.message)+'”':"")+'</p>'+
           '<div class="rsvp-aksi">'+
-          (r.message?'<button class="mini-btn kecil" type="button" data-moderasi="sembunyi" data-kind="'+row.kind+'" data-inv="'+esc(row.id)+'" data-rsvp="'+esc(r.id)+'">'+(r.hidden?"Tampilkan ucapan":"Sembunyikan ucapan")+'</button>'+
+          (r.message?'<button class="mini-btn kecil" type="button" data-moderasi="sembunyi" data-kind="'+row.kind+'" data-inv="'+esc(row.id)+'" data-rsvp="'+esc(r.id)+'">'+(r.hidden?"Tampilkan":"Sembunyikan")+'</button>'+
                      '<button class="mini-btn kecil bahaya" type="button" data-moderasi="hapus-ucapan" data-kind="'+row.kind+'" data-inv="'+esc(row.id)+'" data-rsvp="'+esc(r.id)+'">Hapus ucapan</button>':'')+
-          '<button class="mini-btn kecil bahaya" type="button" data-moderasi="hapus" data-kind="'+row.kind+'" data-inv="'+esc(row.id)+'" data-rsvp="'+esc(r.id)+'">Hapus Kabar Kehadiran</button>'+
+          '<button class="mini-btn kecil bahaya" type="button" data-moderasi="hapus" data-kind="'+row.kind+'" data-inv="'+esc(row.id)+'" data-rsvp="'+esc(r.id)+'">Hapus kabar</button>'+
           '</div></div>';
       });
     });
@@ -20030,7 +20086,7 @@ window.TkInit.admin = function(){
           '">Kirim email</a>';
       if(row.draft&&row.draft.serverSlug)
         aksi+='<button class="mini-btn" type="button" data-user-preview="'+
-          esc(row.id)+'">Lihat pratinjau undangan</button>';
+          esc(row.id)+'">Lihat undangan</button>';
       if(row.draft&&row.draft.payment!=="dibayar"&&row.total)
         aksi+='<button class="mini-btn solid" type="button" data-user-lunas="'+
           esc(row.id)+'">Tandai lunas</button>';
@@ -20039,7 +20095,7 @@ window.TkInit.admin = function(){
           row.account.name,row.draft,row.account.slug);
         if(emailLunas)
           aksi+='<a class="mini-btn" href="'+esc(emailLunas)+
-            '">Kirim email pembayaran berhasil</a>';
+            '">Kirim email lunas</a>';
       }
       return '<article class="order-item user-item">'+
         '<details class="user-detail" data-user-detail="'+esc(row.id)+'"'+
@@ -21284,7 +21340,7 @@ window.TkInit.admin = function(){
       btn.addEventListener("click",function(){
         if(btn.getAttribute("data-yakin")!=="1"){
           btn.setAttribute("data-yakin","1");
-          btn.textContent="Yakin hapus template ini?";
+          btn.textContent="Yakin? Klik lagi";
           window.setTimeout(function(){
             btn.removeAttribute("data-yakin");
             btn.textContent="Hapus";
@@ -21337,7 +21393,7 @@ window.TkInit.admin = function(){
     elTpl("tplSimpanBtn").textContent="Simpan template";
     elTpl("tplSimpanBtn").disabled=true;
     elTpl("tplPeringatan").innerHTML="";
-    elTpl("tplPratinjau").innerHTML='<p class="sub">Tekan Periksa dan pratinjau dulu. Di sini terlihat tampilan katalognya dan menu edit user yang akan muncul.</p>';
+    elTpl("tplPratinjau").innerHTML='<p class="sub">Tekan Periksa dulu.</p>';
     hintPaketAdmin();
   }
   function initTemplateAdmin(){
@@ -21388,7 +21444,7 @@ window.TkInit.admin = function(){
         penandaTempelTerlihat=false;
         elTpl("tplPeringatan").innerHTML="";
         elTpl("tplStatus").textContent=
-          "Isi tempelan berubah. Tekan Periksa dan pratinjau dulu sebelum menyimpan.";
+          "Isi tempelan berubah. Tekan Periksa dulu sebelum menyimpan.";
       }
     }
     ["input","change","paste"].forEach(function(namaAcara){
@@ -21547,7 +21603,7 @@ window.TkInit.admin = function(){
         .then(function(hasil){
           document.getElementById("aturQrisUrl").value=hasil.url;
           pratinjauAturBayar();
-          status.textContent="Gambar QRIS terpasang ✓ Jangan lupa tekan Simpan rekening dan QRIS supaya tampil ke pembeli.";
+          status.textContent="Gambar QRIS terpasang ✓ Jangan lupa tekan Simpan supaya tampil ke pembeli.";
         }).catch(function(err){
           status.textContent=err.message;
         }).then(function(){ aturFile.value=""; });
@@ -21588,7 +21644,7 @@ window.TkInit.admin = function(){
           "Belum bisa menyimpan",
           "Rekening dan QRIS belum tersimpan. Periksa koneksi internetmu, lalu tekan Simpan lagi.");
       }).then(function(){
-        btn.disabled=false; btn.textContent="Simpan rekening dan QRIS";
+        btn.disabled=false; btn.textContent="Simpan";
       });
     });
     pratinjauAturBayar();
@@ -21635,7 +21691,7 @@ window.TkInit.demo = function(){
     if(back){
       back.hidden=false;
       back.href=dariPilihTemplate?"#dashboard?kembali=pilih-template":"#katalog-template";
-      back.textContent=dariPilihTemplate?"Kembali ke Pilih Template":"Kembali ke Katalog";
+      back.textContent="Kembali";
     }
     var logo=document.getElementById("demoLogo");
     if(logo) logo.hidden=false;
