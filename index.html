@@ -3875,6 +3875,7 @@ font-size:12px;font-weight:800;letter-spacing:.04em}
 .tpl-unggah p{margin:0;color:var(--muted);line-height:1.6}
 .tpl-unggah-aksi{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
 .tpl-unggah-aksi input[type=file]{max-width:100%}
+.tpl-unggah-aksi a.mini-btn{flex:0 1 auto;white-space:normal;text-align:center}
 .tpl-file-status{margin-top:12px;font-weight:700;line-height:1.55}
 .tpl-panduan{margin-top:14px;padding:13px 16px;border:1px solid var(--line);border-radius:14px;background:#fffdf6}
 .tpl-panduan summary{cursor:pointer;font-weight:700;line-height:1.5}
@@ -3888,7 +3889,7 @@ font-size:12px;font-weight:800;letter-spacing:.04em}
 .guest-demo-frame{height:min(78dvh,760px)}
 .guest-demo-wrap[hidden]{display:none}
 .tpl-catalog-cover{position:absolute!important;inset:0;width:100%;height:100%;object-fit:cover;opacity:.25;z-index:1!important}
-@media (max-width:760px){.tpl-unggah{padding:15px}.tpl-demo-frame{height:58dvh}.guest-demo-frame{height:72dvh}}
+@media (max-width:760px){.tpl-unggah{padding:15px}.tpl-unggah-aksi label,.tpl-unggah-aksi input[type=file],.tpl-unggah-aksi a.mini-btn{flex:1 1 100%}.tpl-demo-frame{height:58dvh}.guest-demo-frame{height:72dvh}}
 .ud-template-choice-features{margin-top:12px;padding:11px 13px;border-radius:12px;background:rgba(185,146,76,.12);font-size:.9rem;line-height:1.55;color:var(--ink)}
 @media (max-width:760px){.tpl-fitur-grid,.tpl-pratinjau-grid{grid-template-columns:1fr}}
 .ud-template-choice-actions{display:grid;grid-template-columns:1fr 1.15fr;gap:10px;margin-top:auto;padding-top:19px}
@@ -7556,9 +7557,9 @@ header.v2-header{scroll-margin-top:0}
             <div class="tpl-unggah-aksi">
               <label for="tplFile"><b>Pilih file template (.html)</b></label>
               <input id="tplFile" type="file" accept=".html,.htm,text/html" aria-label="Pilih file template HTML">
-              <a class="mini-btn" href="assets/template/contoh-melati-tepian.html" download>Unduh contoh file template</a>
-              <a class="mini-btn" href="assets/template/bunga-putih-perak.html" download>Unduh template Bunga Putih Perak</a>
-              <a class="mini-btn" href="assets/template/README.txt" target="_blank" rel="noopener">Panduan format file</a>
+              <a class="mini-btn" id="tplUnduhContoh" href="assets/template/contoh-melati-tepian.html" download="contoh-melati-tepian.html">Unduh contoh file template</a>
+              <a class="mini-btn" id="tplUnduhBungaPutih" href="assets/template/bunga-putih-perak.html" download="bunga-putih-perak.html">Unduh template Bunga Putih Perak</a>
+              <a class="mini-btn" id="tplPanduanFormat" href="assets/template/README.txt" target="_blank" rel="noopener">Panduan format file</a>
             </div>
             <details class="tpl-panduan">
               <summary>Panduan format file template</summary>
@@ -7639,7 +7640,7 @@ header.v2-header{scroll-margin-top:0}
           <div class="field full" style="margin-top:16px">
             <label for="tplIsi">Atau tempel isi template beserta keterangan fiturnya</label>
             <textarea id="tplIsi" rows="6" placeholder="Tempel isi template di sini. Keterangan fiturnya ditulis seperti contoh di bawah ini, web yang membacanya."></textarea>
-            <p class="atur-hint">Contoh keterangan di dalam template: &lt;!-- tag-fitur: sampul-foto, foto-mempelai, kisah, kisah-foto, galeri, lagu, unggah-lagu, amplop, qris, kabar-kehadiran, ucapan, hitung-mundur, peta, dress-code --&gt;. Isi tempelan tidak dijalankan sebagai kode, hanya keterangan fiturnya yang dibaca, jadi aman.</p>
+            <p class="atur-hint">Contoh keterangan di dalam template: &lt;!-- tag-fitur: sampul-foto, foto-mempelai, kisah, kisah-foto, galeri, lagu, unggah-lagu, amplop, qris, kabar-kehadiran, ucapan, hitung-mundur, peta, dress-code --&gt;. Isi tempelan diperiksa sama ketatnya dengan unggah file dan tidak dijalankan sebagai kode. Tag yang salah, script, dan tulisan GANTI_LINK_CLOUDINARY ditunjukkan barisnya dan mengunci tombol Simpan sampai diperbaiki.</p>
             <div class="oi-actions">
               <button class="mini-btn" type="button" id="tplContohBtn">Isi contoh template kisah berfoto</button>
             </div>
@@ -10281,12 +10282,15 @@ header.v2-header{scroll-margin-top:0}
     s.sections.push("penutup");
     return s;
   }
-  /* Memeriksa tag dari isi template yang ditempel admin. Hanya tag
-     baku yang diterima, tag asing dikumpulkan sebagai peringatan,
-     dan isi template tidak pernah dijalankan sebagai kode. */
+  /* Memeriksa isi template yang ditempel admin, sama ketatnya
+     dengan unggah file. Tag asing, kode, tag yang tidak sesuai
+     paket, dan penanda link Cloudinary yang belum diganti adalah
+     kesalahan yang mengunci tombol Simpan, masing masing
+     ditunjukkan barisnya. Isi tempelan tidak pernah dijalankan
+     sebagai kode. */
   function periksaTagTemplate(teks,paketPilihan){
     var mentah=String(teks||"");
-    var ditemukan=[],asing=[],adaKode=false;
+    var ditemukan=[],asing=[],adaKode=false,galat=[];
     function barisKe(cari){
       var i=typeof cari==="number"?cari:mentah.toLowerCase()
         .indexOf(String(cari||"").toLowerCase());
@@ -10294,50 +10298,106 @@ header.v2-header{scroll-margin-top:0}
     }
     function awalanBaris(cari){
       var b=barisKe(cari);
-      return b?"Baris "+b+": ":"";
+      return "Baris "+(b||1)+": ";
     }
-    var polaKode=/<\s*(script|iframe|object|embed|form|link|meta)\b|\bon\w+\s*=|javascript\s*:/gi;
-    var barisKode=[],mk;
-    while((mk=polaKode.exec(mentah))!==null){
+    function awalanBanyakBaris(baris){
+      var bersih=[];
+      (baris||[]).forEach(function(b){
+        if(b&&bersih.indexOf(b)<0) bersih.push(b);
+      });
+      bersih.sort(function(a,b){ return a-b; });
+      return "Baris "+(bersih.length?bersih.join(", "):"1")+": ";
+    }
+    /* Penanda link yang belum diganti bukan tag, jadi dibaca
+       sebagai kesalahan link Cloudinary, bukan tag tidak dikenal. */
+    var polaPenanda=/ganti[_-]link[_-]cloudinary[^\s"'<>) ]*/gi,mp,barisPenanda=[];
+    while((mp=polaPenanda.exec(mentah))!==null){
+      var bp=barisKe(mp.index);
+      if(barisPenanda.indexOf(bp)<0) barisPenanda.push(bp);
+    }
+    if(barisPenanda.length) galat.push(awalanBanyakBaris(barisPenanda)+
+      "masih ada tulisan GANTI_LINK_CLOUDINARY. Unggah gambar dan lagunya ke Cloudinary dulu, lalu ganti tulisan itu di semua baris ini dengan link Cloudinary asli yang diawali https://res.cloudinary.com/. Template belum bisa disimpan sebelum diganti.");
+    var polaKode=[
+      [/<\s*script\b/gi,"ada kode script di isi tempelan. Hapus script itu, template hanya boleh berisi tampilan, tag fitur, penanda isi, gambar, dan lagu."],
+      [/<\s*iframe\b/gi,"ada iframe di isi tempelan. Hapus iframe itu supaya demo tetap aman."],
+      [/<\s*(object|embed)\b/gi,"ada object atau embed di isi tempelan. Hapus bagian itu supaya demo tetap aman."],
+      [/<\s*form\b/gi,"ada form di isi tempelan. Hapus form itu, Kabar Kehadiran dan ucapan diatur web TepianKasih."],
+      [/<\s*base\b/gi,"ada base di isi tempelan. Hapus base itu supaya alamat gambar dan lagu tidak berubah."],
+      [/<meta\b[^>]*http-equiv\s*=\s*["']refresh["']/gi,"ada pengalihan halaman di isi tempelan. Hapus meta refresh itu."],
+      [/\bon[a-z]+\s*=/gi,"ada perintah klik atau sentuh di isi tempelan. Hapus atribut on... itu, template tidak boleh menjalankan kode."],
+      [/javascript\s*:/gi,"ada alamat javascript di isi tempelan. Hapus alamat itu supaya demo tetap aman."],
+      [/@import\b/gi,"ada @import di gaya tampilan. Tulis gayanya langsung di dalam template, jangan memanggil file gaya dari luar."],
+      [/<\s*svg\b/gi,"format SVG ditolak. Ganti elemen SVG dengan gambar PNG, JPG, atau WebP yang diunggah ke Cloudinary."],
+      [/data:image\/svg/gi,"format SVG ditolak. Ganti gambar SVG dengan gambar PNG, JPG, atau WebP yang diunggah ke Cloudinary."],
+      [/\.svg(?:[?#"'\)\s]|$)/gi,"format SVG ditolak. Ganti gambar SVG dengan gambar PNG, JPG, atau WebP yang diunggah ke Cloudinary."]
+    ];
+    polaKode.forEach(function(pasangan){
+      var cocok,baris=[];
+      pasangan[0].lastIndex=0;
+      while((cocok=pasangan[0].exec(mentah))!==null){
+        adaKode=true;
+        var b=barisKe(cocok.index);
+        if(baris.indexOf(b)<0) baris.push(b);
+        if(cocok.index===pasangan[0].lastIndex) pasangan[0].lastIndex++;
+      }
+      if(baris.length) galat.push(awalanBanyakBaris(baris)+pasangan[1]);
+    });
+    var polaLink=/<link\b[^>]*>/gi,ml,barisLink=[];
+    while((ml=polaLink.exec(mentah))!==null){
+      if(/fonts\.googleapis\.com/i.test(ml[0])) continue;
       adaKode=true;
-      var bk=barisKe(mk.index);
-      if(barisKode.indexOf(bk)<0) barisKode.push(bk);
+      var bl=barisKe(ml.index);
+      if(barisLink.indexOf(bl)<0) barisLink.push(bl);
     }
+    if(barisLink.length) galat.push(awalanBanyakBaris(barisLink)+
+      "ada file luar yang dipanggil dari isi tempelan. Hapus link itu, tulis gaya tampilan di dalam template dan pakai link Cloudinary untuk gambar serta lagu.");
     var potongan=[];
     var m;
     var polaAttr=/data-tag-fitur\s*=\s*["']([^"']*)["']/gi;
-    while((m=polaAttr.exec(mentah))!==null) potongan.push(m[1]);
+    while((m=polaAttr.exec(mentah))!==null)
+      potongan.push({teks:m[1],index:m.index});
     var polaKomentar=/tag-fitur\s*:\s*([^\-][^]*?)(?:-->|$)/gi;
-    while((m=polaKomentar.exec(mentah))!==null) potongan.push(m[1]);
+    while((m=polaKomentar.exec(mentah))!==null)
+      potongan.push({teks:m[1],index:m.index});
     if(!potongan.length&&mentah.trim()&&mentah.indexOf("<")<0)
-      potongan.push(mentah);
-    potongan.join(" ").toLowerCase().split(/[^a-z0-9-]+/).forEach(function(t){
-      t=t.trim();
-      if(!t) return;
-      if(TAG_FITUR_BAKU[t]){
-        if(ditemukan.indexOf(t)<0) ditemukan.push(t);
-      }else if(asing.indexOf(t)<0) asing.push(t);
+      potongan.push({teks:mentah,index:0});
+    var posisiAsing={};
+    potongan.forEach(function(p){
+      var bersih=p.teks.replace(/ganti[_-]link[_-]cloudinary[^\s,;]*/gi," ");
+      bersih.toLowerCase().split(/[^a-z0-9-]+/).forEach(function(t){
+        t=t.trim();
+        if(!t) return;
+        if(TAG_FITUR_BAKU[t]){
+          if(ditemukan.indexOf(t)<0) ditemukan.push(t);
+        }else if(asing.indexOf(t)<0){
+          asing.push(t);
+          var i=p.teks.toLowerCase().indexOf(t);
+          posisiAsing[t]=p.index+(i<0?0:i);
+        }
+      });
     });
     var pkg=normalizePackageName(paketPilihan,"Perunggu");
     var peringatan=[];
-    if(adaKode) peringatan.push(
-      "Baris "+barisKode.join(", ")+": isi template mengandung kode yang tidak dijalankan. Web hanya membaca tag fiturnya, jadi template tetap aman dipakai. Hapus kode di baris itu kalau mau bersih.");
     asing.forEach(function(t){
-      peringatan.push(awalanBaris(t)+
-        "tag \""+t+"\" tidak dikenal dan diabaikan. Ganti dengan tag baku TepianKasih, atau hapus tag itu dari baris ini.");
+      galat.push(awalanBaris(posisiAsing[t])+
+        "tag \""+t+"\" tidak dikenal. Ganti dengan tag baku TepianKasih, atau hapus tag itu dari baris ini. Template belum bisa disimpan sebelum tagnya benar.");
     });
     ditemukan.forEach(function(tag){
       var info=TAG_FITUR_BAKU[tag];
-      if(info.paketMinimal&&PACKAGES[pkg].rank<PACKAGES[info.paketMinimal].rank)
-        peringatan.push(awalanBaris(tag)+info.label+" hanya untuk paket "+info.paketMinimal+
-          ", jadi di paket "+pkg+" fitur itu terkunci.");
+      if(tag!=="atur-warna-terbuka"&&info.paketMinimal&&
+         PACKAGES[pkg].rank<PACKAGES[info.paketMinimal].rank)
+        galat.push(awalanBaris(tag)+info.label+" hanya untuk paket "+info.paketMinimal+
+          ", tapi form ini paket "+pkg+". Ganti paket form jadi "+info.paketMinimal+
+          " atau hapus tag "+tag+" dari baris ini.");
     });
     if(pkg==="Emas"&&ditemukan.indexOf("copyright-ada")>=0)
-      peringatan.push(awalanBaris("copyright-ada")+"Paket Emas tampil tanpa tulisan Dibuat dengan TepianKasih, jadi copyright tidak ditampilkan.");
+      galat.push(awalanBaris("copyright-ada")+"Paket Emas tampil tanpa tulisan Dibuat dengan TepianKasih. Ganti tag copyright-ada menjadi copyright-tidak-ada.");
     if(pkg!=="Emas"&&ditemukan.indexOf("copyright-tidak-ada")>=0)
-      peringatan.push(awalanBaris("copyright-tidak-ada")+"Paket "+pkg+" tetap ada tulisan Dibuat dengan TepianKasih. Tanpa tulisan itu hanya paket Emas.");
+      galat.push(awalanBaris("copyright-tidak-ada")+"Paket "+pkg+" tetap ada tulisan Dibuat dengan TepianKasih. Ganti tag copyright-tidak-ada menjadi copyright-ada, atau ganti paket jadi Emas.");
     if(pkg!=="Emas"&&ditemukan.indexOf("atur-warna-terbuka")>=0)
-      peringatan.push(awalanBaris("atur-warna-terbuka")+"Atur Warna hanya terbuka di paket Emas, jadi di paket "+pkg+" warna mengikuti template.");
+      galat.push(awalanBaris("atur-warna-terbuka")+"Atur Warna hanya terbuka di paket Emas. Ganti tag atur-warna-terbuka menjadi atur-warna-terkunci, atau ganti paket jadi Emas.");
+    if(pkg==="Emas"&&ditemukan.indexOf("atur-warna-terkunci")>=0)
+      galat.push(awalanBaris("atur-warna-terkunci")+"Paket Emas Atur Warna terbuka. Ganti tag atur-warna-terkunci menjadi atur-warna-terbuka.");
     var wajib=["sampul-foto","kisah","galeri","lagu","amplop","kabar-kehadiran"];
     var kurang=wajib.filter(function(t){ return ditemukan.indexOf(t)<0; });
     if(ditemukan.length&&kurang.length) peringatan.push(
@@ -10345,7 +10405,8 @@ header.v2-header{scroll-margin-top:0}
       "bagian yang belum ada tagnya tidak tampil di menu edit user: "+
       kurang.map(function(t){ return TAG_FITUR_BAKU[t].label; }).join(", ")+
       ". Tambahkan tagnya di baris tag-fitur kalau bagian itu memang ada.");
-    return {tags:ditemukan,asing:asing,peringatan:peringatan,adaKode:adaKode};
+    return {tags:ditemukan,asing:asing,peringatan:peringatan,
+      galat:galat,adaKode:adaKode};
   }
   function templateForPackage(packageName,preferTanpaWajah){
     var pkg=normalizePackageName(packageName,"Perunggu");
@@ -20368,7 +20429,9 @@ window.TkInit.admin = function(){
       if(potongan.indexOf(m[1].trim())<0) potongan.push(m[1].trim());
     }
     var tags=[];
-    potongan.join(" ").toLowerCase().split(/[^a-z0-9-]+/).forEach(function(t){
+    potongan.join(" ")
+      .replace(/ganti[_-]link[_-]cloudinary[^\s,;]*/gi," ")
+      .toLowerCase().split(/[^a-z0-9-]+/).forEach(function(t){
       if(!t) return;
       if(TK.tagFiturBaku[t]){
         if(tags.indexOf(t)<0) tags.push(t);
@@ -20511,6 +20574,13 @@ window.TkInit.admin = function(){
     return lagu?lagu.url:"";
   }
   function periksaKodeFile(teks,galat){
+    var polaPenanda=/ganti[_-]link[_-]cloudinary[^\s"'<>) ]*/gi,mp,barisPenanda=[];
+    while((mp=polaPenanda.exec(String(teks||"")))!==null){
+      var bp=barisKeFile(teks,mp.index);
+      if(barisPenanda.indexOf(bp)<0) barisPenanda.push(bp);
+    }
+    if(barisPenanda.length) galat.push(galatBanyakBaris(barisPenanda,
+      "masih ada tulisan GANTI_LINK_CLOUDINARY. Unggah gambar dan lagunya ke Cloudinary dulu, lalu ganti tulisan itu di semua baris ini dengan link Cloudinary asli yang diawali https://res.cloudinary.com/. File belum bisa disimpan sebelum diganti."));
     var pola=[
       [/<\s*script\b/i,"Ada kode script di file. Hapus script itu, template hanya boleh berisi tampilan, tag fitur, penanda isi, gambar, dan lagu."],
       [/<\s*iframe\b/i,"Ada iframe di file. Hapus iframe itu supaya demo tetap aman."],
@@ -20844,18 +20914,105 @@ window.TkInit.admin = function(){
     }
     var nama=elTpl("tplNama").value.trim();
     var dariFile=tplDariFile||{};
+    /* Tempelan utuh diperiksa sama ketatnya dengan unggah file:
+       keterangan nama dan paket, penanda bagian dan isi, gambar
+       dan lagu Cloudinary, sampai tampilan demonya. Tempelan yang
+       hanya berisi keterangan tag tetap diperiksa tag, kode, dan
+       penanda linknya di periksaTagTemplate. */
+    var teksTempel=elTpl("tplIsi").value;
+    var tempelPenuh=!tplDariFile&&
+      /tepiankasih-template|data-bagian\s*=|<!doctype\s+html|<html\b/i
+        .test(teksTempel);
+    var demoTempel="",sampulTempel="",laguTempel="",asetTempel=[],
+      judulTempel="",descTempel="",ornamenTempel="",gayaTempel="",
+      warnaTempel=null;
+    if(tempelPenuh){
+      if(!Array.isArray(periksa.galat)) periksa.galat=[];
+      var metaTempel=metaDariFile(teksTempel);
+      var namaMeta=String(metaTempel.nama||"").trim();
+      if(namaMeta&&nama&&namaMeta.toLowerCase()!==nama.toLowerCase())
+        periksa.galat.push(galatFile(teksTempel,namaMeta,
+          "nama di keterangan template \""+namaMeta+"\" berbeda dari nama di form \""+nama+"\". Samakan nama form dengan baris nama di isi tempelan, atau perbaiki baris itu."));
+      var paketMeta=String(metaTempel.paket||"").trim().toLowerCase();
+      var paketMetaBaku=paketMeta==="perunggu"?"Perunggu":
+        paketMeta==="perak"?"Perak":paketMeta==="emas"?"Emas":"";
+      if(paketMeta&&!paketMetaBaku)
+        periksa.galat.push(galatFile(teksTempel,metaTempel.paket,
+          "paket template belum terbaca. Tulis baris paket: Perunggu, paket: Perak, atau paket: Emas di keterangan tepiankasih-template."));
+      else if(paketMetaBaku&&paketMetaBaku!==pkg)
+        periksa.galat.push(galatFile(teksTempel,metaTempel.paket,
+          "paket di keterangan template "+paketMetaBaku+" berbeda dari paket di form "+pkg+". Samakan paket form dengan baris paket di isi tempelan, atau perbaiki baris itu."));
+      descTempel=String(metaTempel.keterangan||"").trim().slice(0,240);
+      if(metaTempel.ornamen){
+        var ornamenMeta=String(metaTempel.ornamen).trim().toLowerCase();
+        if(ORNAMEN_FILE.indexOf(ornamenMeta)<0)
+          periksa.galat.push(galatFile(teksTempel,metaTempel.ornamen,
+            "Ornamen \""+metaTempel.ornamen+"\" tidak dikenal. Pakai salah satu: "+
+            ORNAMEN_FILE.join(", ")+"."));
+        else ornamenTempel=ornamenMeta;
+      }
+      if(metaTempel["gaya-huruf"]){
+        var gayaMeta=String(metaTempel["gaya-huruf"]).trim().toLowerCase();
+        if(GAYA_HURUF_FILE.indexOf(gayaMeta)<0)
+          periksa.galat.push(galatFile(teksTempel,metaTempel["gaya-huruf"],
+            "Gaya huruf \""+metaTempel["gaya-huruf"]+"\" tidak dikenal. Pakai salah satu: "+
+            GAYA_HURUF_FILE.join(", ")+"."));
+        else gayaTempel=gayaMeta;
+      }
+      if(metaTempel["warna-utama"]||metaTempel["warna-aksen"]||
+         metaTempel["warna-latar"]){
+        warnaTempel={
+          primary:metaTempel["warna-utama"]||elTpl("tplWarnaUtama").value,
+          accent:metaTempel["warna-aksen"]||elTpl("tplWarnaAksen").value,
+          background:metaTempel["warna-latar"]||elTpl("tplWarnaLatar").value};
+        Object.keys(warnaTempel).forEach(function(kunci){
+          if(!TK.validHex(warnaTempel[kunci]))
+            periksa.galat.push(galatFile(teksTempel,warnaTempel[kunci],
+              "Warna "+kunci+" belum benar. Tulis warna seperti #5e1224 di keterangan tepiankasih-template."));
+        });
+      }
+      periksaPenandaFile(teksTempel,penandaDariFile(teksTempel),
+        periksa.tags,periksa.galat);
+      asetTempel=asetDariFile(teksTempel,metaTempel,periksa.galat);
+      sampulTempel=gambarSampulDariFile(teksTempel,metaTempel,asetTempel);
+      laguTempel=laguDariFile(metaTempel,asetTempel);
+      judulTempel=String(metaTempel["judul-lagu"]||"").trim().slice(0,120);
+      if(periksa.tags.indexOf("sampul-foto")>=0&&!sampulTempel&&
+         !metaTempel["gambar-sampul"])
+        periksa.galat.push(galatBanyakBaris(
+          [barisKeFile(teksTempel,"gambar-sampul:")||
+            barisKeteranganFile(teksTempel)],
+          "gambar sampul belum ada link Cloudinary yang benar. Unggah gambar sampul ke Cloudinary, lalu tulis baris gambar-sampul: link Cloudinary di keterangan tepiankasih-template."));
+      if(periksa.tags.indexOf("lagu")>=0&&!laguTempel&&!metaTempel.lagu)
+        periksa.galat.push(galatBanyakBaris(
+          [barisKeFile(teksTempel,"lagu:")||barisKeteranganFile(teksTempel)],
+          "lagu template belum ada link Cloudinary yang benar. Unggah lagunya ke Cloudinary, lalu tulis baris lagu: link Cloudinary di keterangan tepiankasih-template."));
+      demoTempel=bersihkanDemoFile(teksTempel);
+      if(!demoTempel.trim()) periksa.galat.push(galatBanyakBaris([1],
+        "tampilan demo di isi tempelan kosong. Isi tempelan dengan tampilan template dan penanda bagiannya."));
+      if(demoTempel.length>600000) periksa.galat.push(
+        "Baris 1: tampilan demo di isi tempelan terlalu besar untuk disimpan. Kecilkan gaya tampilannya dan pastikan gambar serta lagu memakai link Cloudinary, bukan menempel di isi tempelan.");
+      if(teksTempel.length>750000) periksa.galat.push(
+        "Baris 1: isi tempelan lewat dari batas 750 KB. Gambar dan lagu jangan ditempel di dalam template, unggah ke Cloudinary lalu pakai linknya.");
+    }
     return {periksa:periksa,raw:{
       id:tplSedangDiubah||("tambahan-"+TK.slugify(nama||"template")),
-      name:nama,package:pkg,desc:elTpl("tplDesc").value.trim(),
-      ornament:elTpl("tplOrnamen").value,
-      fontStyle:dariFile.fontStyle||"klasik",
-      colors:{primary:elTpl("tplWarnaUtama").value,
+      name:nama,package:pkg,
+      desc:elTpl("tplDesc").value.trim()||descTempel,
+      ornament:ornamenTempel||elTpl("tplOrnamen").value,
+      fontStyle:dariFile.fontStyle||gayaTempel||"klasik",
+      colors:warnaTempel||{primary:elTpl("tplWarnaUtama").value,
         accent:elTpl("tplWarnaAksen").value,
         background:elTpl("tplWarnaLatar").value},
-      fitur:tags,demoHtml:dariFile.demoHtml||"",
-      gambarSampul:dariFile.gambarSampul||"",
-      laguUrl:dariFile.laguUrl||"",judulLagu:dariFile.judulLagu||"",
-      aset:dariFile.aset||[],namaFile:dariFile.namaFile||tplNamaFile||"",
+      fitur:tags,demoHtml:dariFile.demoHtml||demoTempel,
+      gambarSampul:dariFile.gambarSampul||sampulTempel,
+      laguUrl:dariFile.laguUrl||laguTempel,
+      judulLagu:dariFile.judulLagu||judulTempel,
+      aset:dariFile.aset&&dariFile.aset.length?dariFile.aset:
+        asetTempel.map(function(a){
+          return {jenis:a.jenis,label:a.label,url:a.url};
+        }),
+      namaFile:dariFile.namaFile||tplNamaFile||"",
       sumber:dariFile.sumber||"manual",aktif:true}};
   }
   function menuEditDariPengaturan(atur){
@@ -20911,6 +21068,10 @@ window.TkInit.admin = function(){
       baris.push("Kesalahan file yang harus diperbaiki:");
       tplGalatFile.forEach(function(x){ baris.push("- "+x); });
     }
+    if(periksa.galat&&periksa.galat.length){
+      baris.push("Kesalahan isi tempelan yang harus diperbaiki:");
+      periksa.galat.forEach(function(x){ baris.push("- "+x); });
+    }
     if(raw.aset&&raw.aset.length){
       baris.push("Link gambar dan lagu Cloudinary di file:");
       raw.aset.forEach(function(a){
@@ -20965,6 +21126,10 @@ window.TkInit.admin = function(){
     if(tplGalatFile.length)
       galat="File template belum lulus pemeriksaan. Perbaiki "+tplGalatFile.length+
         " hal yang ditunjukkan di bagian Unggah file template, lalu unggah lagi filenya.";
+    else if(hasil.periksa.galat&&hasil.periksa.galat.length)
+      galat="Isi tempelan belum lulus pemeriksaan. Perbaiki "+
+        hasil.periksa.galat.length+
+        " hal yang ditunjukkan barisnya di bawah ini, lalu periksa lagi. Tombol Simpan dikunci sampai semuanya benar.";
     else if(!hasil.raw.name) galat="Nama template belum diisi.";
     else if(!tagDariCentang().length&&!hasil.periksa.tags.length)
       galat="Fitur template belum dipilih dan keterangan fitur di isi template belum terbaca. Centang fiturnya atau tempel isi template yang ada keterangan tag fiturnya.";
@@ -20982,7 +21147,8 @@ window.TkInit.admin = function(){
     hasil.tpl=tpl;
     tplHasilPeriksa=galat?null:hasil;
     var kotakPeringatan=elTpl("tplPeringatan");
-    var semuaPeringatan=(galat?[galat]:[]).concat(hasil.periksa.peringatan);
+    var semuaPeringatan=(galat?[galat]:[])
+      .concat(hasil.periksa.galat||[],hasil.periksa.peringatan);
     kotakPeringatan.innerHTML=semuaPeringatan.length
       ?'<div class="tpl-peringatan"><b>Periksa dulu ya</b>'+
         semuaPeringatan.map(function(x){
