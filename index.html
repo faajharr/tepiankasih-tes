@@ -5206,6 +5206,117 @@ header.v2-header{scroll-margin-top:0}
   .ud-template-chosen-actions{flex:1 1 100%}
   .ud-template-chosen-actions .btn,.ud-template-chosen-actions .mini-btn{flex:1 1 130px}
 }
+/* HP terasa sempit dan terlalu ramai: penyebabnya margin tepi
+   16-20px ditambah padding kartu 16-28px ditambah kotak di dalam
+   kartu, pola diagonal songket di semua latar, ornamen sudut, dan
+   bayangan di tiap kotak. Di HP isi dilebarkan sampai 12px dari
+   tepi, padding kartu ditipiskan, kotak dalam lepas bayangan dan
+   bingkai ganda, pola latar dimatikan. Desktop tidak berubah,
+   katalog tetap dua sejajar, tombol tetap ringkas. */
+@media (max-width:980px){
+  .wrap,.v2-wrap{width:calc(100% - 32px)}
+}
+@media (max-width:680px){
+  .wrap,.v2-wrap{width:calc(100% - 24px)}
+  body,body.landing-v2,#dashboardUser.dashboard-user-v2,.mitra-page{
+    background-image:none}
+  .landing-v2 .v2-section::before,.landing-v2 .v2-section::after,
+  .landing-v2 .v2-hero::before,.landing-v2 .v2-hero::after,
+  .landing-v2 .v2-sec-head::after,.ud-awan{display:none}
+  .v2-nav nav{left:-12px;right:-12px;padding:10px 12px 14px}
+
+  /* landing: judul dan jarak antar bagian lebih lega, kartu tipis */
+  .landing-v2 section.v2-section{padding:42px 0}
+  .landing-v2 section.v2-section-tight{padding-top:0}
+  .v2-hero{padding-top:28px;padding-bottom:44px}
+  .v2-hero h1{font-size:40px}
+  .v2-sec-head{margin-bottom:22px}
+  .v2-sec-head h2{font-size:30px}
+  .v2-grid3,.v2-price-grid,.v2-steps,.v2-link-grid,.v2-edit-grid,
+  .v2-vs-grid,.v2-pay-steps{gap:12px}
+  .v2-card,.v2-link-card,.v2-editor,.v2-vs,.v2-step,.v2-plan,
+  .v2-pay,.v2-compare,.order-card{
+    padding:18px 14px;border-radius:16px;box-shadow:none}
+  .v2-pay-step{padding:14px;box-shadow:none}
+  .v2-mitra{padding:24px 16px;border-radius:18px}
+  .v2-faq details{box-shadow:none}
+  .v2-faq summary{padding:15px 14px}
+  .v2-faq details p{padding:0 14px 16px}
+  .v2-template-card,.ud-template-choice{box-shadow:none}
+  .v2-template-meta,.ud-template-choice-meta{padding:12px 10px 13px}
+  .v2-closing{padding-top:52px;padding-bottom:56px}
+
+  /* dashboard user, mitra, admin: satu lapis kartu saja */
+  #dashboardUser .app-bar,.mitra-page .app-bar{margin-bottom:12px}
+  .ud-head{gap:12px;margin-bottom:14px}
+  .ud-account,#dashboardUser.dashboard-user-v2 .ud-account{
+    padding:10px 12px;border-radius:16px;box-shadow:none}
+  .ud-card,#dashboardUser.dashboard-user-v2 .ud-card,
+  #dashboardUser.dashboard-user-v2 #udSummaryCard>.ud-card,
+  .admin-card,.pantau-card{
+    padding:18px 14px;border-radius:16px;box-shadow:none}
+  #dashboardUser.dashboard-user-v2 #udSummaryCard>.ud-card::after{
+    display:none}
+  .ud-summary,.ud-lower-grid,.admin-grid,.admin-duo,.mitra-duo,
+  .mitra-saldo-grid,.mitra-stack{gap:12px}
+  .ud-summary{margin-bottom:12px}
+  .ud-stats,.admin-stats,.pantau-stats,.mitra-stats{gap:10px}
+  .ud-stat,.stat,.pantau-stat,#dashboardUser.dashboard-user-v2 .ud-stat,
+  #dashboardUser.dashboard-user-v2 .ud-top-card{
+    padding:13px;border-radius:14px;box-shadow:none}
+  .ud-step,#dashboardUser.dashboard-user-v2 .ud-step,
+  .ud-wizard-step{box-shadow:none}
+  .ud-flow{gap:8px}
+  .ud-fieldset,#dashboardUser.dashboard-user-v2 .ud-fieldset{
+    border:0;background:transparent;border-radius:0;box-shadow:none;
+    padding:14px 0 2px;margin-top:14px}
+  .ud-fieldset legend{padding:0}
+  .ud-link-item,.ud-choice,.ud-preset,.ud-color-row,.ud-next,
+  .ud-payment-summary,.ud-template-chosen,.ud-wizard-summary-row,
+  .order-item,.pantau-item,.mitra-item,.mitra-riwayat-item,.feat,
+  .tpl-unggah,.tpl-tambahan-item,.mitra-faq details{
+    padding:13px;border-radius:14px;box-shadow:none}
+  .mitra-saldo{padding:20px 16px;border-radius:18px;box-shadow:none}
+  .mitra-link-code{padding:12px 13px}
+  .admin-menu{padding:5px;gap:3px}
+  .pantau-card{margin:16px 0 14px}
+  .field input,.field select,.field textarea{padding-inline:12px}
+
+  /* edit dan pratinjau penuh: tepi sama 12px */
+  #dashboardUser.dashboard-user-v2 .ud-page[data-ud-page="edit"] .ud-card,
+  #dashboardUser.dashboard-user-v2 .ud-page[data-ud-page="preview"] .ud-card{
+    padding:18px 12px}
+  #dashboardUser .ud-wizard-nav{padding:12px}
+  .ud-live-preview-head{padding-inline:12px}
+  #dashboardUser.ud-lebar-penuh .app-bar.wrap,
+  #dashboardUser.ud-lebar-penuh .ud-head{padding-inline:12px}
+  .ud-menu,.mitra-menu{width:calc(100% - 16px);padding:5px}
+
+  /* masuk, daftar, gerbang mitra dan admin */
+  .login-v2 .login-card,.login-v2 .admin-gate-card{
+    width:calc(100% - 24px);padding:22px 16px;margin:16px auto 28px;
+    border-radius:16px;box-shadow:none}
+  .lv2-panel{padding:22px 16px}
+  .mitra-gate-card{padding:20px 14px;box-shadow:none}
+  .admin-gate{padding:6px 0 20px}
+
+  /* undangan tamu dan demo: kartu mendekati tepi */
+  .guest-overlay{padding:14px 10px max(28px,env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+  .guest-cover{padding-inline:22px}
+  .guest-body{padding:32px 18px 38px}
+  .guest-event{padding:16px 13px;box-shadow:none}
+  .overlay{padding:10px}
+  .tk-popup-card{padding:20px 16px;border-radius:18px}
+
+  /* bilah mode tes ikut ringkas supaya isi halaman yang menonjol */
+  body .tk-mode-tes-bar{padding:8px 12px;border-bottom-width:2px}
+  body .tk-mode-tes-isi{gap:6px 10px}
+  body .tk-mode-tes-judul{font-size:.88rem;line-height:1.3}
+  body .tk-mode-tes-judul small{font-size:.74rem}
+  body .tk-mode-tes-nav{gap:5px}
+  body .tk-mode-tes-nav a,body .tk-mode-tes-nav button{
+    min-height:36px;padding:5px 3px;font-size:.76rem;border-radius:9px}
+}
 </style>
 </head>
 <body data-page="landing" class="landing-v2">
