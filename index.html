@@ -5072,6 +5072,7 @@ header.v2-header{scroll-margin-top:0}
 .template-delima-emas .guest-body,#udPreviewScreen.template-delima-emas .ud-screen-body{background-image:linear-gradient(rgba(251,243,230,.96),rgba(251,243,230,.96)),var(--tkbg-delima-bunga-sudut-webp);background-size:cover}
 .template-anggrek-emas .guest-body,#udPreviewScreen.template-anggrek-emas .ud-screen-body{background-image:linear-gradient(rgba(248,244,236,.96),rgba(248,244,236,.96)),var(--tkbg-anggrek-sudut-webp);background-size:cover}
 .template-pendopo-taman .guest-body,#udPreviewScreen.template-pendopo-taman .ud-screen-body{background-image:linear-gradient(rgba(248,243,231,.96),rgba(248,243,231,.96)),var(--tkbg-pendopo-taman-webp);background-size:cover}
+
 /* Tombol ringkas di semua halaman dan semua lebar layar:
    tinggi wajar, teks pendek, sejajar di tengah. Status panjang
    tampil sebagai teks status, bukan isi tombol, dan tombol
@@ -5131,6 +5132,79 @@ header.v2-header{scroll-margin-top:0}
   .nav .btn,.v2-nav-actions .v2-btn{min-height:42px;padding:8px 14px}
   .mitra-page .mitra-saldo-actions>.btn,.mitra-page .ud-tools-row>.btn{
     flex:1 1 132px;min-width:0}
+}
+
+/* Template sudah dipilih: halaman edit tidak lagi memenuhi layar
+   dengan katalog. Langkah template tinggal ringkasan ringkas
+   dengan tombol Ganti template; katalog baru tampil lagi bila
+   tombol itu ditekan. */
+#udTemplateCard [hidden]{display:none!important}
+.ud-template-chosen{display:flex;flex-wrap:wrap;gap:12px;align-items:center;
+  border:1.5px solid var(--line);border-radius:16px;background:var(--paper);
+  color:var(--ink);padding:14px 16px;margin-top:14px}
+.ud-template-chosen-text{flex:1 1 220px;min-width:0}
+.ud-template-chosen-text b{display:block;font-family:var(--serif);font-weight:400;
+  font-size:1.25rem;line-height:1.25}
+.ud-template-chosen-text small{display:block;color:var(--muted);line-height:1.45;margin-top:3px}
+.ud-template-chosen-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ud-template-chosen-actions .btn,.ud-template-chosen-actions .mini-btn{
+  min-height:44px;padding:9px 16px;font-size:.92rem}
+
+/* Katalog template di HP: dua template sejajar, berlaku katalog
+   landing dan Pilih Template sebelum memilih. Kartu diringkas
+   supaya tetap terbaca, tombol demo dan pilih tetap jelas. */
+@media (max-width:980px){
+  .v2-catalog-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  .v2-template-preview{min-height:360px}
+}
+@media (max-width:680px){
+  .v2-catalog-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .v2-template-card{border-radius:18px}
+  .v2-template-preview{min-height:248px;padding:18px 12px 14px}
+  .v2-template-frame{inset:8px;border-radius:90px 90px 12px 12px}
+  .v2-template-preview small{font-size:12px}
+  .v2-template-orn{width:38px;height:38px;margin:8px auto 0}
+  .v2-template-names{font-size:27px;line-height:1.05}
+  .v2-template-names span{font-size:15px}
+  .v2-template-preview-sakura .v2-template-names{font-size:24px}
+  .v2-template-date{margin-top:5px;font-size:10px;letter-spacing:1.2px}
+  .v2-template-guest{padding-top:8px;font-size:10.5px;line-height:1.45}
+  .v2-template-guest b{font-size:13px}
+  .v2-template-open{min-height:34px;margin-top:8px;padding:6px 12px;font-size:11.5px}
+  .v2-template-arch{width:60px;margin:8px auto 4px}
+  .v2-template-sakura-corner{width:62px;height:62px}
+  .v2-template-meta{padding:13px 12px 14px}
+  .v2-template-brand{gap:6px;font-size:12px}
+  .v2-template-brand>span:nth-child(2){display:none}
+  .v2-template-brand .tk-logo-kecil{width:26px;height:26px;border-radius:8px}
+  .v2-package-tag{padding:3px 7px;font-size:10px}
+  .v2-template-meta h3{font-size:19px;margin-top:9px;line-height:1.2}
+  .v2-template-meta>p{font-size:12.5px;line-height:1.45;margin-top:5px;
+    display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .v2-template-price{margin-top:9px;font-size:17px}
+  .v2-template-price span{display:block;font-size:11px;margin-top:2px}
+  .v2-template-features{display:none}
+  .v2-template-actions{grid-template-columns:1fr;gap:7px;padding-top:12px}
+  .v2-template-actions .v2-btn{min-height:44px;padding:8px 6px;font-size:.86rem}
+  .ud-template-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .ud-template-groups{gap:22px;margin-top:14px}
+  .ud-template-group-head{margin-bottom:10px}
+  .ud-template-group-head h4{font-size:1.25rem}
+  .ud-template-group-head span{font-size:.82rem}
+  .ud-template-choice{border-radius:18px}
+  .ud-template-choice-meta{padding:13px 12px 14px}
+  .ud-template-choice-tags{gap:5px}
+  .ud-template-choice-tags .paket-tag{font-size:.58rem;letter-spacing:.08em;padding:4px 7px}
+  .ud-template-choice-meta h5{font-size:1.12rem;margin-top:9px}
+  .ud-template-choice-meta p{font-size:.82rem;line-height:1.45;margin-top:5px;
+    display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .ud-template-choice-price{margin-top:9px;font-size:1.02rem}
+  .ud-template-choice-price span{font-size:.76rem}
+  .ud-template-choice-features{display:none}
+  .ud-template-choice-actions{grid-template-columns:1fr;gap:7px;padding-top:12px}
+  .ud-template-choice-actions .btn{min-height:44px;padding:8px 6px;font-size:.86rem}
+  .ud-template-chosen-actions{flex:1 1 100%}
+  .ud-template-chosen-actions .btn,.ud-template-chosen-actions .mini-btn{flex:1 1 130px}
 }
 </style>
 </head>
@@ -6189,7 +6263,7 @@ header.v2-header{scroll-margin-top:0}
       </div>
 
       <nav class="ud-flow" aria-label="Langkah membuat undangan">
-        <button class="ud-step" type="button" data-ud-target="udTemplateCard"><span class="ud-step-no">1</span><span><b>Pilih template</b></span></button>
+        <button class="ud-step" type="button" data-ud-target="udTemplateCard"><span class="ud-step-no">1</span><span><b id="udStepTemplateTitle">Pilih template</b></span></button>
         <button class="ud-step" type="button" data-ud-target="udEditCard"><span class="ud-step-no">2</span><span><b>Edit isi</b></span></button>
         <button class="ud-step" type="button" data-ud-target="udPreviewCard"><span class="ud-step-no">3</span><span><b>Pratinjau</b></span></button>
         <button class="ud-step" type="button" data-ud-target="udPaymentCard"><span class="ud-step-no">4</span><span><b>Bayar</b></span></button>
@@ -6247,8 +6321,15 @@ header.v2-header{scroll-margin-top:0}
         <nav class="ud-wizard-steps" id="udWizardSteps" aria-label="Langkah edit undangan"></nav>
       </article>
       <article class="ud-card ud-template-card" id="udTemplateCard" data-edit-step="1">
-        <h3>Pilih template undanganmu</h3>
-        <p class="ud-sub">Paket mengikuti template. <strong>Masa aktif berlaku setelah melakukan pembayaran.</strong></p>
+        <h3 id="udTemplateCardTitle">Pilih template undanganmu</h3>
+        <p class="ud-sub" id="udTemplateCardSub">Paket mengikuti template. <strong>Masa aktif berlaku setelah melakukan pembayaran.</strong></p>
+        <div class="ud-template-chosen" id="udTemplateChosen" hidden>
+          <span class="ud-template-chosen-text"><b id="udTemplateChosenName">Template terpilih</b><small id="udTemplateChosenMeta"></small></span>
+          <span class="ud-template-chosen-actions">
+            <a class="mini-btn" id="udTemplateChosenDemo" href="#katalog-template">Lihat Demo</a>
+            <button class="btn terra" type="button" id="udTemplateChangeBtn" aria-expanded="false" aria-controls="udTemplateGrid">Ganti template</button>
+          </span>
+        </div>
         <p class="ud-sub" id="udTemplateEditNote" role="status"></p>
         <div class="ud-template-categories" id="udTemplateCategories" role="group" aria-label="Kategori template"></div>
         <p class="ud-template-legacy-note" id="udTemplateLegacyNote" role="status" hidden></p>
@@ -6267,7 +6348,7 @@ header.v2-header{scroll-margin-top:0}
           </section>
         </div>
         <div class="ud-lock-note" id="udTemplateLock" hidden></div>
-        <div class="field" style="margin-top:20px">
+        <div class="field" id="udTemplatePackageField" style="margin-top:20px">
           <label>Paket undanganmu</label>
           <div class="ud-package-row" id="udPackageRow" role="group" aria-label="Paket mengikuti template terpilih"></div>
           <p class="ud-limit-note" id="udPackageNote"></p>
@@ -6565,9 +6646,23 @@ header.v2-header{scroll-margin-top:0}
 
               <fieldset class="ud-fieldset" data-edit-step="7" data-section="musik">
                 <legend>Edit lagu undangan</legend>
-                <p class="ud-sub">Pilih lagu yang tersedia atau unggah lagu sendiri maksimal 3 MB, dengarkan pratinjaunya, lalu atur detik mulai, volume, dan hidup atau mati. Lagu terdengar setelah tamu menekan Buka Undangan.</p>
+                <p class="ud-sub">Unggah lagu sendiri maksimal 3 MB, atau pilih lagu yang tersedia dari TepianKasih di bawahnya. Dengarkan pratinjaunya, lalu atur detik mulai, volume, dan hidup atau mati. Lagu terdengar setelah tamu menekan Buka Undangan.</p>
+              <div class="field" data-fitur="unggah-lagu"><label for="udMusicUpload">Unggah lagu sendiri, maksimal 3 MB</label>
+                <div class="ud-upload"><input id="udMusicUpload" type="file" accept="audio/mpeg,audio/mp4,audio/aac,audio/ogg,.mp3,.m4a,.aac,.ogg" aria-label="Unggah lagu sendiri maksimal 3 MB"></div>
+                <div class="hint">Format MP3, M4A, AAC, atau OGG, sekitar 3 menit lagu, supaya cepat terdengar di HP tamu. Dengarkan dulu sebelum disimpan. Dengan mengunggah lagu, kalian bertanggung jawab atas hak memakai lagu tersebut.</div>
+                <div class="ud-tools-row">
+                  <button class="btn ghost" type="button" id="udMusicUploadPreviewBtn" hidden>Dengarkan dulu</button>
+                  <button class="btn" type="button" id="udMusicUploadSaveBtn" hidden>Simpan lagu</button>
+                  <button class="mini-btn" type="button" id="udMusicClearBtn" hidden>Hapus lagu sendiri</button>
+                </div>
+                <p class="ud-status-text" id="udMusicUploadStatus" role="status"></p></div>
+              <div class="field" data-fitur="unggah-lagu"><label for="udMusicUrl">Atau tempel tautan berkas mp3 sendiri (boleh kosong)</label>
+                <input id="udMusicUrl" type="url" autocomplete="off" placeholder="Tempel tautan berkas mp3 yang ringan">
+                <div class="hint">Bila diisi, lagu ini yang diputar menggantikan lagu yang tersedia di bawah. Kalian bertanggung jawab atas hak memakai lagu tersebut.</div></div>
+              <div class="field"><label for="udMusicTitle">Judul lagu pilihanmu (boleh kosong)</label>
+                <input id="udMusicTitle" type="text" autocomplete="off" placeholder="Lagu favorit kami berdua"></div>
               <div class="field">
-                <label>Pilihan lagu</label>
+                <label>Lagu yang tersedia dari TepianKasih</label>
                 <div class="ud-choice-grid">
                   <label class="ud-choice"><input type="radio" name="udMusic" value="melayu">
                     <span><b>Instrumental Melayu lembut</b></span></label>
@@ -6592,20 +6687,6 @@ header.v2-header{scroll-margin-top:0}
                   <button class="btn ghost" type="button" id="udMusicPreviewBtn" data-inv-action="musik" aria-pressed="false">Putar pratinjau</button>
                   <p class="ud-status-text" id="udMusicStatus" role="status"></p></div>
               </div>
-              <div class="field"><label for="udMusicTitle">Judul lagu pilihanmu (boleh kosong)</label>
-                <input id="udMusicTitle" type="text" autocomplete="off" placeholder="Lagu favorit kami berdua"></div>
-              <div class="field" data-fitur="unggah-lagu"><label for="udMusicUpload">Unggah lagu sendiri, maksimal 3 MB</label>
-                <div class="ud-upload"><input id="udMusicUpload" type="file" accept="audio/mpeg,audio/mp4,audio/aac,audio/ogg,.mp3,.m4a,.aac,.ogg" aria-label="Unggah lagu sendiri maksimal 3 MB"></div>
-                <div class="hint">Format MP3, M4A, AAC, atau OGG, sekitar 3 menit lagu, supaya cepat terdengar di HP tamu. Dengarkan dulu sebelum disimpan. Dengan mengunggah lagu, kalian bertanggung jawab atas hak memakai lagu tersebut.</div>
-                <div class="ud-tools-row">
-                  <button class="btn ghost" type="button" id="udMusicUploadPreviewBtn" hidden>Dengarkan dulu</button>
-                  <button class="btn" type="button" id="udMusicUploadSaveBtn" hidden>Simpan lagu</button>
-                  <button class="mini-btn" type="button" id="udMusicClearBtn" hidden>Hapus lagu sendiri</button>
-                </div>
-                <p class="ud-status-text" id="udMusicUploadStatus" role="status"></p></div>
-              <div class="field" data-fitur="unggah-lagu"><label for="udMusicUrl">Atau tempel tautan berkas mp3 sendiri (boleh kosong)</label>
-                <input id="udMusicUrl" type="url" autocomplete="off" placeholder="Tempel tautan berkas mp3 yang ringan">
-                <div class="hint">Bila diisi, lagu ini yang diputar menggantikan pilihan lagu di atas. Kalian bertanggung jawab atas hak memakai lagu tersebut.</div></div>
               </fieldset>
 
               <div class="ud-wizard-summary" id="udWizardSummary" data-edit-step="8"></div>
@@ -15284,7 +15365,7 @@ window.TkInit.dashboard = function(){
       document.title=dashboardTitle(page);
     ["udTemplateStatus","udColorStatus","udGuestStatus","udBulkStatus","udRsvpStatus","udHelpStatus","udPaymentStatus","udPreviewStatus","udGalleryStatus"].forEach(function(id){ setText(id,""); });
     if(page==="edit"){
-      goEditStep(options.editStep||1,{scroll:false,focus:false});
+      goEditStep(options.editStep||langkahEditAwal(),{scroll:false,focus:false});
       if(typeof autoGrowAll==="function") window.requestAnimationFrame(autoGrowAll);
     }else{
       setPreviewGuestMode(page==="preview");
@@ -15296,9 +15377,12 @@ window.TkInit.dashboard = function(){
     var page=UD_PAGE_OF[id];
     var behavior=window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth";
     if(page==="edit"){
-      /* masuk menu Edit selalu mulai dari langkah pertama, kecuali
-         diarahkan ke langkah tertentu, misalnya kolom yang masih kosong */
-      showUdPage("edit",{scroll:false,editStep:options.editStep||(id==="udColorCard"?7:1)});
+      /* masuk menu Edit mulai dari memilih template bila belum
+         dipilih, dan langsung edit isi bila template sudah terpilih,
+         kecuali diarahkan ke langkah tertentu, misalnya kolom yang
+         masih kosong atau ringkasan template terpilih */
+      showUdPage("edit",{scroll:false,editStep:options.editStep||
+        (id==="udColorCard"?7:id==="udTemplateCard"?1:langkahEditAwal())});
       var tujuan=id==="udColorCard"?document.getElementById(id):document.getElementById("udPreviewCard");
       if(tujuan) tujuan.scrollIntoView({behavior:behavior,block:"start"});
       return;
@@ -15329,6 +15413,18 @@ window.TkInit.dashboard = function(){
     {title:"Selesai & pratinjau",desc:"Undangan tampil seperti yang dibuka tamu. Periksa, simpan, lalu bayar."}
   ];
   var currentEditStep=1,wizardSummaryHTML="";
+  /* Katalog pilihan template hanya tampil sebelum user memilih,
+     atau setelah user sendiri menekan Ganti template. Sesudah
+     memilih, halaman edit langsung ke isi undangan. */
+  var katalogTemplateTerbuka=false;
+  function langkahEditAwal(){
+    var draft=currentDraft();
+    return draft&&draft.templateChosen?2:1;
+  }
+  function judulLangkahEdit(k,draft){
+    if(k===1&&draft&&draft.templateChosen) return "Template terpilih";
+    return EDIT_STEPS[k-1].title;
+  }
   function editStepStatus(draft,n){
     var c={};
     if(draft&&draft.content) Object.keys(draft.content).forEach(function(k){
@@ -15398,10 +15494,15 @@ window.TkInit.dashboard = function(){
   function renderWizard(){
     buildWizardSteps();
     var draft=currentDraft(),n=currentEditStep,step=EDIT_STEPS[n-1];
-    setText("udWizardProgressText","Langkah "+n+" dari "+EDIT_STEPS.length+": "+step.title);
+    setText("udWizardProgressText","Langkah "+n+" dari "+EDIT_STEPS.length+": "+judulLangkahEdit(n,draft));
     var fill=document.getElementById("udWizardBarFill");
     if(fill) fill.style.width=(n/EDIT_STEPS.length*100)+"%";
     var descLangkah=step.desc;
+    if(draft&&n===1&&draft.templateChosen)
+      descLangkah=katalogTemplateTerbuka
+        ?"Pilih template pengganti, atau tekan Tutup pilihan untuk tetap memakai template sekarang."
+        :"Template "+templateById(draft.templateId).name+" kategori "+draft.package+
+         " sudah terpilih. Tekan Lanjut untuk edit isi, atau Ganti template bila ingin pindah.";
     if(draft&&n===7) descLangkah=pengaturanTemplate(draft).aturWarna
       ?"Edit lagu dan Atur Warna. Warna template ini bisa diubah."
       :"Edit lagu. Atur Warna terkunci, warna mengikuti template.";
@@ -15413,20 +15514,22 @@ window.TkInit.dashboard = function(){
       if(k===n) b.setAttribute("aria-current","step"); else b.removeAttribute("aria-current");
       var no=b.querySelector(".ud-wizard-no");
       if(no) no.textContent=st.done?"\u2713":String(k);
+      var judulBtn=b.querySelector("b");
+      if(judulBtn) judulBtn.textContent=judulLangkahEdit(k,draft);
       var small=b.querySelector("small");
       if(small) small.textContent=(k===n?"Sekarang \u00b7 ":"")+
         (st.done?"Sudah lengkap":st.optional?"Boleh dilewati":"Belum lengkap");
-      b.setAttribute("aria-label","Langkah "+k+": "+EDIT_STEPS[k-1].title+
+      b.setAttribute("aria-label","Langkah "+k+": "+judulLangkahEdit(k,draft)+
         (k===n?", langkah yang sedang dibuka":st.done?", sudah lengkap":st.optional?", boleh dilewati":", belum lengkap"));
     });
     var back=document.getElementById("udWizardBack"),next=document.getElementById("udWizardNext");
     if(back){
       back.disabled=n<=1;
       back.textContent="Kembali";
-      back.setAttribute("aria-label",n>1?"Kembali ke "+EDIT_STEPS[n-2].title:"Kembali");
+      back.setAttribute("aria-label",n>1?"Kembali ke "+judulLangkahEdit(n-1,draft):"Kembali");
     }
     if(next){ next.textContent=n>=EDIT_STEPS.length?"Lanjut bayar":"Lanjut";
-      next.setAttribute("aria-label",n>=EDIT_STEPS.length?"Selesai, lanjut ke pembayaran":"Lanjut ke "+EDIT_STEPS[n].title); }
+      next.setAttribute("aria-label",n>=EDIT_STEPS.length?"Selesai, lanjut ke pembayaran":"Lanjut ke "+judulLangkahEdit(n+1,draft)); }
     var stNow=draft?editStepStatus(draft,n):{done:false,optional:false};
     setText("udWizardNavNote",n>=EDIT_STEPS.length
       ?(stNow.done?"Sudah lengkap.":"Masih ada yang kurang.")
@@ -15475,6 +15578,7 @@ window.TkInit.dashboard = function(){
     if(grid) grid.hidden=n===1||n>=EDIT_STEPS.length;
     var awal=document.getElementById("udAwalGrid");
     if(awal) awal.hidden=!(n===2||n===3||n===5);
+    if(n===1&&draftStep) renderTemplates();
     renderWizard();
     if(draftStep) renderPhotoThumbs(draftStep);
     var liveCard=document.getElementById("udPreviewCard");
@@ -15595,12 +15699,12 @@ window.TkInit.dashboard = function(){
     if(!draft) return;
     if(pendingLockTemplate){
       var tpl=pendingLockTemplate; pendingLockTemplate=null;
-      showUdPage("edit",{scroll:false});
+      showUdPage("edit",{scroll:false,editStep:1});
       showTemplateLock(tpl);
       return;
     }
     if(!draft.templateChosen){
-      showUdPage("edit",{scroll:false});
+      showUdPage("edit",{scroll:false,editStep:1});
       var card=document.getElementById("udTemplateCard");
       if(card) card.scrollIntoView({behavior:"auto",block:"start"});
       setText("udTemplateStatus",(choiceMessage?choiceMessage+" ":"")+
@@ -15896,6 +16000,48 @@ window.TkInit.dashboard = function(){
     var draft=currentDraft(),grid=document.getElementById("udTemplateGrid");
     var cats=document.getElementById("udTemplateCategories");
     if(!draft||!grid||!cats) return;
+    /* Sudah memilih template: pilihan katalog tidak ditampilkan
+       lagi di halaman edit. Yang tampil hanya ringkasan template
+       terpilih dan tombol Ganti template; katalog muncul lagi
+       hanya bila tombol itu ditekan. */
+    var sudahPilih=!!draft.templateChosen;
+    var tampilKatalog=!sudahPilih||katalogTemplateTerbuka;
+    var tplTerpilih=templateById(draft.templateId);
+    setText("udTemplateCardTitle",sudahPilih?"Template terpilih":"Pilih template undanganmu");
+    setText("udStepTemplateTitle",sudahPilih?"Template terpilih":"Pilih template");
+    ["udTemplateCardSub","udTemplateEditNote","udTemplateCategories",
+     "udTemplateGrid","udTemplatePackageField","udFeatureAccess"].forEach(function(id){
+      var el=document.getElementById(id);
+      if(el) el.hidden=!tampilKatalog;
+    });
+    var ringkasan=document.getElementById("udTemplateChosen");
+    if(ringkasan){
+      ringkasan.hidden=!sudahPilih;
+      if(sudahPilih){
+        setText("udTemplateChosenName",tplTerpilih.name);
+        setText("udTemplateChosenMeta","Kategori "+tplTerpilih.package+" · "+
+          PACKAGES[tplTerpilih.package].priceText+" · masa aktif "+
+          PACKAGES[tplTerpilih.package].activeMonths+
+          " bulan setelah pembayaran lunas.");
+        var demoTerpilih=document.getElementById("udTemplateChosenDemo");
+        if(demoTerpilih){
+          demoTerpilih.href="#demo?template="+encodeURIComponent(tplTerpilih.id)+
+            "&dari=pilih-template";
+          demoTerpilih.setAttribute("aria-label","Lihat demo template "+tplTerpilih.name);
+        }
+        var btnGanti=document.getElementById("udTemplateChangeBtn");
+        if(btnGanti){
+          btnGanti.textContent=katalogTemplateTerbuka?"Tutup pilihan":"Ganti template";
+          btnGanti.setAttribute("aria-expanded",katalogTemplateTerbuka?"true":"false");
+          btnGanti.onclick=function(){
+            katalogTemplateTerbuka=!katalogTemplateTerbuka;
+            renderTemplates(); renderWizard();
+            var btn=document.getElementById("udTemplateChangeBtn");
+            if(btn) btn.focus({preventScroll:true});
+          };
+        }
+      }
+    }
     var pilihan=TEMPLATES.filter(function(tpl){ return tpl.pilihanUser; });
     var kategori=["Semua","Perunggu","Perak","Emas"];
     cats.innerHTML="";
@@ -15919,7 +16065,7 @@ window.TkInit.dashboard = function(){
     var legacy=document.getElementById("udTemplateLegacyNote");
     if(legacy){
       var tplSekarang=templateById(draft.templateId);
-      legacy.hidden=!!tplSekarang.pilihanUser;
+      legacy.hidden=!!tplSekarang.pilihanUser||!tampilKatalog;
       legacy.textContent=tplSekarang.pilihanUser?"":
         "Template yang sekarang terpasang sudah tidak ditawarkan. Pilih salah satu template di bawah untuk menggantinya.";
     }
@@ -16105,9 +16251,16 @@ window.TkInit.dashboard = function(){
     draft.templateId=tpl.id; draft.templateChosen=true;
     draft.package=tpl.package;
     draft.colors=clone(tpl.colors);
+    katalogTemplateTerbuka=false;
     saveState(); syncColorInputs(); renderDynamic();
     setLivePreviewSection("sampul","Sampul template "+tpl.name,"",{scroll:true,expand:true});
     setActiveMenu("udEditCard");
+    /* Template sudah dipilih: katalog pilihan hilang dari halaman
+       edit dan user langsung lanjut mengedit isi undangan. */
+    goEditStep(2,{scroll:true,focus:true});
+    setText("udWizardDesc","Template "+tpl.name+" terpilih · Paket "+
+      tpl.package+" "+PACKAGES[tpl.package].priceText+
+      ". Lanjut isi data mempelai di bawah ini. Ganti template ada di langkah 1.");
     setText("udTemplateStatus","Template "+tpl.name+" dipilih · Paket "+
       tpl.package+" "+PACKAGES[tpl.package].priceText+" · masa aktif "+
       PACKAGES[tpl.package].activeMonths+" bulan. "+
@@ -17511,7 +17664,7 @@ window.TkInit.dashboard = function(){
     draft.content.musicUrl="";
     markDraftSaved("Lagu sendiri dihapus, kembali ke pilihan lagu.");
     renderForm(); renderDynamic(); segarkanTombolLagu();
-    setText("udMusicUploadStatus","Lagu sendiri dihapus. Undangan memakai pilihan lagu di atas.");
+    setText("udMusicUploadStatus","Lagu sendiri dihapus. Undangan memakai lagu yang tersedia di bawah.");
   });
   document.getElementById("udContentForm").addEventListener("submit",function(e){
     e.preventDefault();
@@ -18004,6 +18157,9 @@ window.TkInit.dashboard = function(){
       showDashboard(false);
       if(kembaliKePilihTemplate){
         kembaliKePilihTemplate=false;
+        /* Kembali dari demo ke pilihan template memang untuk
+           melihat katalog lagi, jadi katalog dibuka kembali. */
+        katalogTemplateTerbuka=true;
         showUdPage("edit",{scroll:false,editStep:1});
         if(choiceMessage) setText("udTemplateStatus",choiceMessage);
         [80,350].forEach(function(jeda){
